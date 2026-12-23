@@ -91,6 +91,7 @@ export function Footer() {
           <h2>Explore</h2>
           <a href="/integrations">Integrations</a>
           <a href="/guides">Prompt guides</a>
+          <a href="/guides/reduce-ai-token-costs">Token costs</a>
           <a href="/workspace">Try the preview</a>
         </nav>
         <nav aria-label="Company">

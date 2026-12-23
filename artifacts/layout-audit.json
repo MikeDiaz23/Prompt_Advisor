@@ -52,6 +52,11 @@
       "issues": []
     },
     {
+      "route": "/guides/reduce-ai-token-costs",
+      "width": 320,
+      "issues": []
+    },
+    {
       "route": "/guides/write-better-ai-prompts",
       "width": 320,
       "issues": []
@@ -137,6 +142,11 @@
       "issues": []
     },
     {
+      "route": "/guides/reduce-ai-token-costs",
+      "width": 390,
+      "issues": []
+    },
+    {
       "route": "/guides/write-better-ai-prompts",
       "width": 390,
       "issues": []
@@ -222,6 +232,11 @@
       "issues": []
     },
     {
+      "route": "/guides/reduce-ai-token-costs",
+      "width": 768,
+      "issues": []
+    },
+    {
       "route": "/guides/write-better-ai-prompts",
       "width": 768,
       "issues": []
@@ -307,6 +322,11 @@
       "issues": []
     },
     {
+      "route": "/guides/reduce-ai-token-costs",
+      "width": 1024,
+      "issues": []
+    },
+    {
       "route": "/guides/write-better-ai-prompts",
       "width": 1024,
       "issues": []
@@ -392,6 +412,11 @@
       "issues": []
     },
     {
+      "route": "/guides/reduce-ai-token-costs",
+      "width": 1440,
+      "issues": []
+    },
+    {
       "route": "/guides/write-better-ai-prompts",
       "width": 1440,
       "issues": []
@@ -482,6 +507,12 @@
     },
     {
       "route": "/for/perplexity",
+      "width": 1280,
+      "textSize": "200% with increased spacing",
+      "issues": []
+    },
+    {
+      "route": "/guides/reduce-ai-token-costs",
       "width": 1280,
       "textSize": "200% with increased spacing",
       "issues": []

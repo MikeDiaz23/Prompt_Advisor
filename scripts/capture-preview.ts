@@ -18,6 +18,7 @@ try {
     ['/why-brio', 'why-brio'],
     ['/for/claude', 'claude-landing'],
     ['/guides/write-better-ai-prompts', 'guide'],
+    ['/guides/reduce-ai-token-costs', 'token-cost-guide'],
     ['/pricing', 'pricing'],
   ]) {
     await page.goto('http://127.0.0.1:5173' + route);

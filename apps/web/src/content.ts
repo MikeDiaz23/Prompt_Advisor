@@ -139,6 +139,68 @@ export const platforms = [
 
 export const guides = [
   {
+    slug: 'reduce-ai-token-costs',
+    title: 'How clearer prompts can reduce AI token costs',
+    description:
+      'Use relevant context, clear constraints, and focused outputs to reduce avoidable retries and token waste. Learn when a richer prompt can cost less across a whole task.',
+    intro:
+      'A useful brief can take more tokens upfront and still be the better use of your budget if it avoids a long, off-target answer or repeated corrections. Aim for the useful result with less wasted work.',
+    sections: [
+      [
+        'Count the whole task',
+        'For usage-based AI, the bill depends on what you send and what the model generates, not just the length of your opening request. Compare the complete workflow: the first attempt, follow-ups, revisions, and any tool or review costs. Input and output can have different rates. A short request that leads to several unused drafts may cost more than a focused brief, but a longer prompt can also add cost without improving the result.',
+      ],
+      [
+        'Make the brief richer in useful detail',
+        'Include the goal, audience, source facts, and boundaries that would change the answer. Leave out background that does not affect the task. If a request is already clear and sufficient, keep it. More role descriptions, repeated instructions, and generic advice are not automatically helpful context.',
+      ],
+      [
+        'Ask for an answer you can actually use',
+        'Specify the format and scope that serve your next step: three subject lines, a short comparison table, or a draft under a word limit. Avoid asking for a long explanation when you only need a decision or a small edit. Appropriate output limits can help manage cost and response time. A length instruction is a preference, not an exact token cap; provider controls and model behavior vary.',
+      ],
+      [
+        'Resolve expensive ambiguity early',
+        'A missing audience, budget, or success criterion can change an entire deliverable. One useful clarification may be worth an extra turn if it prevents a larger wrong answer. Keep the question focused, and do not invent details to make the brief look complete. When the choice is harmless and exploratory, asking for options may be enough.',
+      ],
+      [
+        'Improve relevance, then verify correctness',
+        'Clearer instructions help communicate what a good answer should do. That can reduce editing and repeated explanations, but it does not guarantee factual accuracy. Check important claims against reliable sources and test code before relying on it. Judge the useful result, not how confident or polished the response sounds.',
+      ],
+      [
+        'Distinguish token billing from a subscription',
+        'Lower usage has a direct money benefit when your product bills for that usage. A fixed chatbot subscription does not automatically become cheaper because you use fewer tokens. The benefit there may be less time re-prompting or more room within your usage allowance. ChatGPT and the OpenAI API, for example, use separate billing systems; other providers and plans have their own rules.',
+      ],
+      [
+        'Measure the outcome across the whole task',
+        'Use the provider’s actual usage and billing records, and compare similar tasks with the same success criteria. Include the review step or subscription price when evaluating a prompt tool. Brio’s prepared examples show the workflow; this preview does not measure your usage or report verified token savings. Judge cost alongside usefulness: a cheaper answer that misses the job still needs more work.',
+      ],
+    ],
+    before: 'Write a launch email.',
+    after:
+      'Draft a friendly launch email for freelance designers introducing Orbit. Use only the confirmed product facts below. Keep it under 150 words and end with one clear next step. If the feature list or launch date is missing, ask before drafting rather than inventing them.',
+    takeaway:
+      'The revised brief adds detail so the answer has a clearer target. It may avoid a wrong audience, unwanted length, or invented facts that would need correcting. The trade-off is more useful detail upfront in exchange for a clearer target. The actual cost depends on the output and follow-ups that result.',
+    sources: [
+      {
+        title: 'OpenAI: understanding and counting tokens',
+        href: 'https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens',
+      },
+      {
+        title: 'OpenAI: controlling response length',
+        href: 'https://help.openai.com/en/articles/5072518-controlling-the-length-of-openai-model-responses',
+      },
+      {
+        title: 'OpenAI: clear prompt instructions',
+        href: 'https://developers.openai.com/api/docs/guides/prompt-engineering',
+      },
+      {
+        title: 'OpenAI: ChatGPT and API billing',
+        href: 'https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform',
+      },
+    ],
+  },
+
+  {
     slug: 'write-better-ai-prompts',
     title: 'How to write better AI prompts without making them longer',
     description:
@@ -253,7 +315,7 @@ export function pageMeta(path: string) {
   const base: Record<string, [string, string]> = {
     '/': [
       'Prompt Brio — Clearer AI prompts. Still your voice.',
-      'A thoughtful prompt companion for ChatGPT, Claude, Gemini, and Perplexity. Explore practical guides, browser integrations in development, and a free sample preview.',
+      'Clearer prompts, less back-and-forth, and a better use of your AI budget. Explore Prompt Brio’s sample preview and guides for ChatGPT, Claude, Gemini, and Perplexity.',
     ],
     '/how-it-works': [
       'How Prompt Brio works',

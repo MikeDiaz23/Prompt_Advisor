@@ -17,6 +17,7 @@ The navigation uses page URLs rather than links to sections on the homepage.
 | `/for/gemini` | Workshop brainstorming example and usable constraints |
 | `/for/perplexity` | Research scope, evidence expectations, and verification |
 | `/guides` | Practical prompt-writing guide directory |
+| `/guides/reduce-ai-token-costs` | Relevant context, retries, whole-task cost, and billing differences |
 | `/guides/write-better-ai-prompts` | Task, context, constraints, and output format |
 | `/guides/when-to-ask-a-clarifying-question` | Consequential unknowns and useful questions |
 | `/guides/keep-your-voice-in-ai-prompts` | Tone preservation and sufficient requests |
@@ -41,7 +42,7 @@ Each public route has a unique title and description, social metadata, and
 internal links. With a public origin configured, the build also includes:
 
 - Absolute, route-specific canonical URLs and Open Graph URLs.
-- A sitemap containing the 16 public routes, with no workspace/account URLs.
+- A sitemap containing the 17 public routes, with no workspace/account URLs.
 - A `robots.txt` that points to that sitemap.
 - WebPage or Article JSON-LD, plus breadcrumb structured data on interior pages.
 

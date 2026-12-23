@@ -71,3 +71,11 @@ link names. Apply this convention to new buttons and cards by default.
 
 Use play/pause icons only for controls that actually start or pause media or
 an animation. Links to written guides or steps should use navigation icons.
+
+## Cost and quality messaging
+
+Explain how useful context can reduce retries, unwanted output, and whole-task
+cost for usage-billed AI. Keep the benefit visible without claiming guaranteed
+savings or factual accuracy. A richer prompt may add input tokens; compare the
+full workflow, including review costs. Distinguish token-based API charges from
+a fixed chatbot subscription, and cite current provider sources in guides.

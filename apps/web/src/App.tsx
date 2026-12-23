@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowRight, Check, ShieldCheck, X } from 'lucide-react';
 import { Spark } from '../../../packages/ui/Brand';
 import { Workspace } from '../../../packages/ui/Workspace';
 import { HeroDemo } from './HeroDemo';
+import { TokenValue } from './TokenValue';
 import { Nav, Footer } from './SiteChrome';
 import { MarketingPage, HomeExplore } from './MarketingPages';
 import { pageMeta, marketingRoutes } from './content';
@@ -118,8 +119,8 @@ function Landing({ account }: { account: () => void }) {
               <span className="hero-italic">A little brio.</span>
             </h1>
             <p className="hero-description">
-              Turn a first thought into a clearer request. A thoughtful companion for the AI tools
-              you already use, with your voice at the center.
+              Turn a first thought into a clearer request. Useful context can mean fewer retries,
+              less wasted output, and a better use of your AI budget.
             </p>
             <div className="hero-actions">
               <a className="button button-primary button-large" href="/workspace">
@@ -196,6 +197,7 @@ function Landing({ account }: { account: () => void }) {
           <p>Browser integrations in development. Compatibility testing is underway.</p>
         </section>
 
+        <TokenValue />
         <HomeExplore />
         <section className="closing-section">
           <div className="page-width">

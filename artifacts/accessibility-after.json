@@ -103,6 +103,16 @@
       "incomplete": []
     },
     {
+      "name": "Desktop /guides/reduce-ai-token-costs",
+      "url": "http://127.0.0.1:5173/guides/reduce-ai-token-costs",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
       "name": "Desktop /guides/write-better-ai-prompts",
       "url": "http://127.0.0.1:5173/guides/write-better-ai-prompts",
       "viewport": {

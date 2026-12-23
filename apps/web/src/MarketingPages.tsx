@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, ExternalLink } from 'lucide-react';
 import { Nav, Footer } from './SiteChrome';
 import { HowSection, WhySection, PlansSection, FaqSection } from './PageSections';
 import { BrioCompanion } from './BrioCompanion';
@@ -326,6 +326,24 @@ export function MarketingPage({ path, account }: { path: string; account: () => 
                 ))}
               </div>
               <Example before={guide.before} after={guide.after} reason={guide.takeaway} />
+              {guide.sources && (
+                <aside className="guide-references">
+                  <h2>Further reading</h2>
+                  <p>Provider documentation for token usage, response length, and billing.</p>
+                  <ul>
+                    {guide.sources.map((source) => (
+                      <li key={source.href}>
+                        <a href={source.href} target="_blank" rel="noreferrer">
+                          <span>{source.title}</span>
+                          <ExternalLink size={16} aria-hidden="true" />
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </aside>
+              )}
+
               <section className="editorial-note">
                 <h2>Try the workflow, then use your judgment.</h2>
                 <p>
@@ -388,8 +406,14 @@ export function MarketingPage({ path, account }: { path: string; account: () => 
                 save them.
               </p>
               <p>
-                A clearer request can help communicate what you need. It cannot guarantee accurate
-                answers, measured token savings, or better performance on every task.
+                A clearer request can reduce avoidable corrections and unwanted output. For
+                usage-based AI, that can mean a lower total cost across a task. Useful context helps
+                the answer fit your goal; important results still need your review.
+              </p>
+              <p>
+                <a className="text-link" href="/guides/reduce-ai-token-costs">
+                  How clearer prompts can reduce token costs <ArrowRight size={18} />
+                </a>
               </p>
               <a className="text-link" href="/privacy">
                 Read the preview privacy notes <ArrowRight size={18} />

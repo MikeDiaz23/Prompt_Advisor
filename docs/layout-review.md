@@ -16,11 +16,11 @@ badges can wrap within their containers.
 With `npm run dev` running, run `npm run audit:layout`. The report at
 [`artifacts/layout-audit.json`](../artifacts/layout-audit.json) covers:
 
-- All 16 public routes and the workspace at 320, 390, 768, 1024, and 1440px.
-- Those same 17 routes at 1280px with 200% text sizing and increased line,
+- All 17 public routes and the workspace at 320, 390, 768, 1024, and 1440px.
+- Those same 18 routes at 1280px with 200% text sizing and increased line,
   letter, word, and paragraph spacing.
 
-All **102 checks** report zero overflow findings. The audit checks element
+All **108 checks** report zero overflow findings. The audit checks element
 scroll dimensions as well as document width, so overflow inside a column is not
 missed merely because the whole page has no horizontal scrollbar. It excludes
 screen-reader-only content and intentional scrolling inputs. Vertical checks
@@ -30,7 +30,7 @@ an unboxed line-height is not automatically treated as clipping.
 Six browser regressions cover route layouts, enlarged text, the numeric markers
 with their visual layout enabled, a 30-item saved count, long unbroken saved
 text, preferences, and the account dialog. The actual extension panel also runs
-the shared containment check. All **76 browser tests** pass, along with the
+the shared containment check. All **84 browser tests** pass, along with the
 production build, type checking, format checking, and whitespace validation.
 
 New layouts should use intrinsic sizing, text-relative number markers, and

@@ -1187,3 +1187,150 @@ p {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+/* The cost benefit is visible on the homepage; detail lives in its own guide. */
+.token-value {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 4rem;
+  align-items: center;
+  padding-block: 5.5rem 1rem;
+}
+.token-value-copy h2 {
+  font-family: var(--serif);
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin: 1rem 0 1.5rem;
+}
+.token-value-copy h2 em {
+  color: var(--coral);
+}
+.token-value-copy > p {
+  color: var(--muted);
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  max-width: 42ch;
+}
+.token-value-copy .text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: 100%;
+  margin-top: 0.75rem;
+  line-height: 1.7;
+}
+.token-value-card {
+  min-width: 0;
+  background: #f0f3e9;
+  border: 1px solid #d9e1cf;
+  border-radius: 1rem;
+  padding: 1.5rem 2rem;
+}
+.token-value-card-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.token-value-card-heading p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+.token-value-card-heading strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+.token-value-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.25rem;
+}
+.token-value-list li {
+  border-top: 1px solid #d2dbc6;
+  padding-top: 1rem;
+}
+.token-value-list h3 {
+  font-family: 'DM Sans Variable', Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 600;
+  margin: 0 0 0.375rem;
+}
+.token-value-list p {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.75;
+  margin: 0;
+}
+.token-value-note {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  margin: 1.5rem 0 0;
+}
+.guide-references {
+  margin-block: 3rem;
+  border-top: 1px solid var(--line);
+  padding-top: 2rem;
+  max-width: 760px;
+}
+.guide-references h2 {
+  font-size: 2rem;
+}
+.guide-references p {
+  color: var(--muted);
+}
+.guide-references ul {
+  list-style: none;
+  padding: 0;
+}
+.guide-references a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  min-height: 2.75rem;
+  text-decoration: underline;
+  text-underline-offset: 0.25rem;
+  color: var(--muted);
+}
+.guide-references a > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.guide-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (max-width: 900px) {
+  .token-value {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-top: 3.5rem;
+  }
+  .token-value-copy > p {
+    max-width: 60ch;
+  }
+}
+@media (max-width: 620px) {
+  .token-value {
+    padding-top: 3rem;
+  }
+  .token-value-copy > p {
+    font-size: 1rem;
+  }
+  .token-value-card {
+    padding: 1.25rem;
+  }
+  .token-value-card-heading {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .guide-grid {
+    grid-template-columns: 1fr;
+  }
+}

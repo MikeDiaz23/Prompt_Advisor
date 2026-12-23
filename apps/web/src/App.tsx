@@ -4,6 +4,7 @@ import { Spark } from '../../../packages/ui/Brand';
 import { Workspace } from '../../../packages/ui/Workspace';
 import { HeroDemo } from './HeroDemo';
 import { TokenValue } from './TokenValue';
+import { AmbientBackdrop } from './AmbientBackdrop';
 import { Nav, Footer } from './SiteChrome';
 import { MarketingPage, HomeExplore } from './MarketingPages';
 import { pageMeta, marketingRoutes } from './content';
@@ -102,7 +103,8 @@ function AccountDialog({ close }: { close: () => void }) {
 
 function Landing({ account }: { account: () => void }) {
   return (
-    <>
+    <div className="home-landing">
+      <AmbientBackdrop />
       <Nav account={account} />
       <main id="main-content" tabIndex={-1}>
         <section className="hero page-width">
@@ -217,7 +219,7 @@ function Landing({ account }: { account: () => void }) {
         </section>
       </main>
       <Footer />
-    </>
+    </div>
   );
 }
 

@@ -44,7 +44,8 @@ read chat history or send your message automatically. Live reviews will require
 the later account and AI connections; an unconfigured service is reported
 honestly instead of returning a pretend AI review.
 
-See [token-cost and prompt-quality content](docs/token-cost-content.md),
+See [pointer-driven background](docs/ambient-motion.md),
+[token-cost and prompt-quality content](docs/token-cost-content.md),
 [interactive illustrations](docs/interactive-illustrations.md),
 [container/layout review](docs/layout-review.md),
 [website design system](docs/design-system.md),

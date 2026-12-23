@@ -88,3 +88,16 @@ test('mobile demo stays within the page and keeps a stable frame across examples
     );
   }
 });
+
+test('paused manual examples reveal their result and question text', async ({ page }) => {
+  await page.goto('/');
+  const demo = page.locator('.hero-demo');
+  await demo.getByRole('button', { name: 'Pause demo' }).click();
+  await demo.getByRole('button', { name: 'A little structure', exact: true }).click();
+  await expect(demo.locator('.demo-result')).toHaveCSS('opacity', '1');
+  await expect(demo.getByRole('button', { name: 'Use this version' })).toBeEnabled();
+  await demo.getByRole('button', { name: 'A better question', exact: true }).click();
+  await expect(demo.locator('.demo-result')).toHaveCSS('opacity', '1');
+  for (const question of await demo.locator('.demo-questions li').all())
+    await expect(question).toHaveCSS('opacity', '1');
+});

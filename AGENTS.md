@@ -85,3 +85,10 @@ a fixed chatbot subscription, and cite current provider sources in guides.
 Keep Instrument Serif and DM Sans, with natural, open spacing. Avoid negative
 letter spacing that compresses the headings or wordmark. Preserve comfortable
 word and line spacing, and verify wrapping at narrow widths when changing type.
+
+## Ambient backgrounds
+
+Keep ambient effects understated and behind the content. Use bounded, eased
+pointer response that settles when input stops, rather than an endless loop.
+Honor reduced motion, coarse/touch input, keyboard use, and print/forced colors.
+Keep text surfaces readable and verify contrast against the combined tint bound.

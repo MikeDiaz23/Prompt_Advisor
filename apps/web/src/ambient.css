@@ -1,0 +1,55 @@
+.home-landing {
+  position: relative;
+  isolation: isolate;
+}
+.ambient-wash {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+  contain: strict;
+  --wash-x: 0px;
+  --wash-y: 0px;
+}
+.ambient-tone {
+  position: absolute;
+  inset: -12%;
+  pointer-events: none;
+}
+.ambient-tone-warm {
+  background: radial-gradient(
+    ellipse 60% 64% at 77% 32%,
+    rgb(206 153 127 / 13%) 0%,
+    rgb(206 153 127 / 5%) 45%,
+    transparent 78%
+  );
+  transform: translate3d(var(--wash-x), var(--wash-y), 0);
+}
+.ambient-tone-sage {
+  background: radial-gradient(
+    ellipse 60% 64% at 24% 68%,
+    rgb(150 177 131 / 15%) 0%,
+    rgb(150 177 131 / 5%) 45%,
+    transparent 78%
+  );
+  transform: translate3d(calc(var(--wash-x) * -0.65), calc(var(--wash-y) * -0.75), 0);
+}
+.ambient-wash[data-moving='true'] .ambient-tone {
+  will-change: transform;
+}
+/* The preview remains almost white; text panels retain their solid surfaces. */
+.home-landing .hero-preview {
+  background: rgb(255 255 255 / 94%);
+}
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .ambient-tone {
+    transform: none !important;
+    will-change: auto !important;
+  }
+}
+@media print, (forced-colors: active) {
+  .ambient-wash {
+    display: none;
+  }
+}

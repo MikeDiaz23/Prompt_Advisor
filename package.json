@@ -26,7 +26,8 @@
     "preview:web": "node --import tsx scripts/serve-web-preview.ts",
     "preview:motion": "node --import tsx scripts/capture-motion.ts",
     "audit:layout": "node --import tsx scripts/audit-layout.ts",
-    "preview:companion": "node --import tsx scripts/capture-companion.ts"
+    "preview:companion": "node --import tsx scripts/capture-companion.ts",
+    "preview:ambient": "node --import tsx scripts/capture-ambient.ts"
   },
   "dependencies": {
     "@clerk/backend": "^3.41.0",

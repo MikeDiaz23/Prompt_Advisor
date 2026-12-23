@@ -537,3 +537,8 @@
   width: 1em;
   height: 1em;
 }
+/* Manual steps must reveal their content even while playback is paused. */
+.hero-demo[data-paused='true'] .demo-result,
+.hero-demo[data-paused='true'] .demo-questions > li {
+  animation: none;
+}

@@ -10,6 +10,7 @@ import '@fontsource/instrument-serif/latin-400.css';
 import '@fontsource/instrument-serif/latin-400-italic.css';
 import './site-theme.css';
 import './companion.css';
+import './ambient.css';
 import './page-motion.css';
 
 const root = document.getElementById('root')!;

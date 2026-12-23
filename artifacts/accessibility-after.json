@@ -26,8 +26,118 @@
       ]
     },
     {
-      "name": "Desktop /workspace",
-      "url": "http://127.0.0.1:5173/workspace",
+      "name": "Desktop /how-it-works",
+      "url": "http://127.0.0.1:5173/how-it-works",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "name": "Desktop /why-brio",
+      "url": "http://127.0.0.1:5173/why-brio",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "name": "Desktop /pricing",
+      "url": "http://127.0.0.1:5173/pricing",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "name": "Desktop /integrations",
+      "url": "http://127.0.0.1:5173/integrations",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "name": "Desktop /guides",
+      "url": "http://127.0.0.1:5173/guides",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "name": "Desktop /for/chatgpt",
+      "url": "http://127.0.0.1:5173/for/chatgpt",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "name": "Desktop /for/claude",
+      "url": "http://127.0.0.1:5173/for/claude",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "name": "Desktop /for/gemini",
+      "url": "http://127.0.0.1:5173/for/gemini",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "name": "Desktop /for/perplexity",
+      "url": "http://127.0.0.1:5173/for/perplexity",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "name": "Desktop /guides/write-better-ai-prompts",
+      "url": "http://127.0.0.1:5173/guides/write-better-ai-prompts",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "name": "Desktop /guides/when-to-ask-a-clarifying-question",
+      "url": "http://127.0.0.1:5173/guides/when-to-ask-a-clarifying-question",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "name": "Desktop /guides/keep-your-voice-in-ai-prompts",
+      "url": "http://127.0.0.1:5173/guides/keep-your-voice-in-ai-prompts",
       "viewport": {
         "width": 1440,
         "height": 1100
@@ -58,6 +168,16 @@
     {
       "name": "Desktop /terms",
       "url": "http://127.0.0.1:5173/terms",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "name": "Desktop /workspace",
+      "url": "http://127.0.0.1:5173/workspace",
       "viewport": {
         "width": 1440,
         "height": 1100

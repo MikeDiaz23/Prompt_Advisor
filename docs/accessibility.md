@@ -43,15 +43,15 @@ The baseline scan of five desktop routes found 92 contrast and 10 accessible-nam
 element/rule instances (repeated shared elements count on each route).
 [Baseline report](../artifacts/accessibility-before.json).
 
-The final report scans 12 route/state/viewport combinations: five desktop routes,
-a review result, saved prompt, preferences, account dialog, mobile homepage,
-mobile navigation, and mobile workspace. No automatic violations were reported.
+After the multipage website update, the report scans 24 route/state/viewport
+combinations: 16 public routes, the workspace, a review result, saved prompt,
+preferences, account dialog, mobile homepage, mobile navigation, and mobile workspace. No automatic violations were reported.
 [Final report](../artifacts/accessibility-after.json).
 
 Browser coverage includes 10 dedicated accessibility regressions and checks on
 the actual unpacked extension at 320px, before and after reviewing a sample.
 Existing tests also exercise reduced motion and pause/replay behavior.
-All 27 browser tests and 12 unit tests passed, along with type checking,
+All 46 browser tests and 12 unit tests passed, along with type checking,
 format checking, production builds, and whitespace validation.
 
 The scanner requests human review for a decorative non-text star on desktop.

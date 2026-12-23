@@ -15,13 +15,17 @@ test('small copy is readable and keyboard skip navigation reaches main content',
   page,
 }) => {
   await page.goto('/');
-  for (const selector of ['.launch-label', '.hero-fine', '.step-example']) {
+  for (const selector of ['.launch-label', '.hero-fine']) {
     expect(
       await page
         .locator(selector)
         .evaluate((element) => parseFloat(getComputedStyle(element).fontSize)),
     ).toBeGreaterThanOrEqual(14);
   }
+  await page.goto('/how-it-works');
+  expect(
+    await page.locator('.step-example').evaluate((e) => parseFloat(getComputedStyle(e).fontSize)),
+  ).toBeGreaterThanOrEqual(14);
   await page.keyboard.press('Tab');
   await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
   await page.keyboard.press('Enter');
@@ -102,7 +106,11 @@ test('small-screen controls are large enough and mobile menu returns focus', asy
   await page.goto('/');
   const toggle = page.getByRole('button', { name: 'Toggle navigation' });
   await toggle.click();
-  await expect(page.getByRole('link', { name: 'How it works', exact: true })).toBeFocused();
+  await expect(
+    page
+      .getByRole('navigation', { name: 'Main', exact: true })
+      .getByRole('link', { name: 'How it works', exact: true }),
+  ).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(toggle).toBeFocused();
   for (const selector of ['.mobile-menu', '.demo-controls button', '.preview-switcher button']) {

@@ -13,16 +13,17 @@
     "dev": "node --import tsx scripts/dev.ts",
     "dev:web": "vite --config apps/web/vite.config.ts",
     "build": "npm run build:web && npm run build:extension",
-    "build:web": "vite build --config apps/web/vite.config.ts",
+    "build:web": "vite build --config apps/web/vite.config.ts && node --import tsx scripts/prerender-web.ts",
     "build:extension": "node --import tsx scripts/build-extension.ts",
     "typecheck": "tsc --noEmit",
     "test": "node --import tsx --test tests/*.test.ts",
-    "test:browser": "npm run build:extension && playwright test",
+    "test:browser": "npm run build && playwright test",
     "api:dev": "npm run dev --workspace prompt-brio-api",
     "api:build": "npm run build --workspace prompt-brio-api",
     "preview:screenshots": "node --import tsx scripts/capture-preview.ts",
     "audit:accessibility": "node --import tsx scripts/audit-accessibility.ts",
-    "format:check": "prettier --check apps packages scripts/*.ts tests/**/*.ts package.json tsconfig.json playwright.config.ts .prettierrc.json"
+    "format:check": "prettier --check apps packages scripts/*.ts tests/**/*.ts package.json tsconfig.json playwright.config.ts .prettierrc.json",
+    "preview:web": "node --import tsx scripts/serve-web-preview.ts"
   },
   "dependencies": {
     "@clerk/backend": "^3.41.0",

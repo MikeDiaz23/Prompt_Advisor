@@ -13,6 +13,15 @@ try {
   await page.getByRole('heading', { level: 1 }).waitFor();
   await page.screenshot({ path: 'artifacts/prompt-brio-website.png', fullPage: true });
   await page.screenshot({ path: 'artifacts/prompt-brio-hero.png' });
+  for (const [route, name] of [
+    ['/integrations', 'integrations'],
+    ['/for/claude', 'claude-landing'],
+    ['/guides/write-better-ai-prompts', 'guide'],
+    ['/pricing', 'pricing'],
+  ]) {
+    await page.goto('http://127.0.0.1:5173' + route);
+    await page.screenshot({ path: `artifacts/prompt-brio-${name}.png`, fullPage: true });
+  }
   await page.goto('http://127.0.0.1:5173/workspace');
   await page.getByRole('button', { name: 'Give it a little brio' }).click();
   await page.getByRole('region', { name: 'Review result' }).waitFor();

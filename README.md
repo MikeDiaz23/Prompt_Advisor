@@ -44,7 +44,8 @@ read chat history or send your message automatically. Live reviews will require
 the later account and AI connections; an unconfigured service is reported
 honestly instead of returning a pretend AI review.
 
-See [local setup](docs/brio-development.md),
+See [website pages and SEO setup](docs/seo-pages.md),
+[local setup](docs/brio-development.md),
 [backend connection plan](docs/brio-backend.md), and
 [validation evidence](docs/brio-validation.md).
 
@@ -59,7 +60,10 @@ npm run build
 npm run api:build
 ```
 
-`npm run build` creates `dist/web` and `dist/extension`. The API build uses the
+`npm run build` creates prerendered pages in `dist/web` and the extension in `dist/extension`.
+`npm run preview:web` serves the static pages locally at port 4173. Set
+`PUBLIC_SITE_URL` in the build environment when the public domain is chosen;
+default builds stay noindex previews. The API build uses the
 official Cloudflare CLI and Vite plugin; it does not deploy anything. Browser
 checks use local fixtures and an isolated Chromium extension profile, not your
 real chat accounts. Design previews are in [artifacts](artifacts/).

@@ -1,4 +1,5 @@
 import { chromium, type Page } from '@playwright/test';
+import { publicRoutes } from '../apps/web/src/content';
 import AxeBuilder from '@axe-core/playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
 
@@ -42,7 +43,7 @@ async function audit(page: Page, name: string) {
   );
 }
 try {
-  for (const path of ['/', '/workspace', '/extension', '/privacy', '/terms']) {
+  for (const path of [...publicRoutes, '/workspace']) {
     const page = await context.newPage();
     await page.goto(`http://127.0.0.1:5173${path}`);
     await audit(page, `Desktop ${path}`);

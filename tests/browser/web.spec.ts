@@ -71,7 +71,11 @@ test('mobile layouts do not overflow and navigation works', async ({ page }) => 
     true,
   );
   await page.getByRole('button', { name: 'Toggle navigation' }).click();
-  await expect(page.getByRole('link', { name: 'How it works', exact: true })).toBeVisible();
+  await expect(
+    page
+      .getByRole('navigation', { name: 'Main', exact: true })
+      .getByRole('link', { name: 'How it works', exact: true }),
+  ).toBeVisible();
   await page.goto('/workspace');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(
     true,

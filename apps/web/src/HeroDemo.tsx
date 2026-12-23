@@ -59,12 +59,11 @@ export function demoPhase(elapsed: number): Phase {
 }
 
 function useReducedMotion() {
-  const [reduced, setReduced] = useState(
-    () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  );
+  const [reduced, setReduced] = useState(false);
   useEffect(() => {
     const media = window.matchMedia('(prefers-reduced-motion: reduce)');
     const update = () => setReduced(media.matches);
+    update();
     media.addEventListener('change', update);
     return () => media.removeEventListener('change', update);
   }, []);
@@ -77,7 +76,7 @@ export function HeroDemo() {
   const [elapsed, setElapsed] = useState(() => (reducedMotion ? demoTiming.revealed : 0));
   const [paused, setPaused] = useState(false);
   const [focused, setFocused] = useState(false);
-  const [visible, setVisible] = useState(!document.hidden);
+  const [visible, setVisible] = useState(true);
   const [inView, setInView] = useState(true);
   const card = useRef<HTMLDivElement>(null);
   const elapsedRef = useRef(elapsed);

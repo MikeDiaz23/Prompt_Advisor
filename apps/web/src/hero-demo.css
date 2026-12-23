@@ -185,10 +185,13 @@
   gap: 5px;
   padding: 7px 8px;
   color: var(--paper);
-  background: var(--ink);
+  background: var(--coral);
   border-radius: 4px;
   font-size: 1rem;
   min-height: 27px;
+}
+.hero-demo .mini-result-footer > button:hover:not(:disabled) {
+  background: var(--coral-hover);
 }
 .hero-demo .mini-result-footer > button:disabled {
   opacity: 1;

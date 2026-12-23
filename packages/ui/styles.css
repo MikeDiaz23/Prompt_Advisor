@@ -10,6 +10,7 @@
   --paper: #fbf7ef;
   --ink: #292e29;
   --coral: #a83d2c;
+  --coral-hover: #8c3022;
   --sage: #e4e9dd;
   --muted: #535d49;
   --line: #deded2;
@@ -125,14 +126,19 @@ em {
 .button:hover:not(:disabled) {
   transform: translateY(-2px);
 }
-.button-dark {
-  background: var(--ink);
+.button-primary {
+  background: var(--coral);
   color: var(--paper);
-  border: 1px solid var(--ink);
+  border: 1px solid var(--coral);
 }
-.button-dark:hover:not(:disabled) {
-  background: #414b3c;
-  box-shadow: 0 4px 12px #292e2912;
+.button-primary:hover:not(:disabled) {
+  background: var(--coral-hover);
+  border-color: var(--coral-hover);
+  box-shadow: 0 4px 12px #a83d2c24;
+}
+.button-primary:active:not(:disabled),
+.mini-result-footer a:hover {
+  background: var(--coral-hover);
 }
 .button-outline {
   border: 1px solid var(--line);
@@ -537,7 +543,7 @@ em {
   color: #56604e;
 }
 .mini-result-footer a {
-  background: var(--ink);
+  background: var(--coral);
   color: var(--paper);
   border-radius: 4px;
   padding: 7px 8px;
@@ -1100,7 +1106,7 @@ em {
   color: #58614b;
   line-height: 1.6;
 }
-.account-dialog > .button-dark {
+.account-dialog > .button-primary {
   width: 100%;
 }
 .account-dialog > .account-fine {

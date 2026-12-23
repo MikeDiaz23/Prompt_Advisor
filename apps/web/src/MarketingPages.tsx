@@ -140,7 +140,7 @@ function NextStep() {
         <h2>A little practice?</h2>
         <p>Explore three prepared reviews. No sign-up needed.</p>
       </div>
-      <a className="button button-dark" href="/workspace">
+      <a className="button button-primary" href="/workspace">
         Try the sample preview <ArrowUpRight size={18} />
       </a>
     </section>
@@ -252,7 +252,7 @@ export function MarketingPage({ path, account }: { path: string; account: () => 
                 <span>Browser integration in development</span>
               </div>
               <div className="editorial-actions">
-                <a className="button button-dark" href="/workspace">
+                <a className="button button-primary" href="/workspace">
                   Try a sample review <ArrowUpRight size={18} />
                 </a>
                 <a className="text-link" href="/extension">

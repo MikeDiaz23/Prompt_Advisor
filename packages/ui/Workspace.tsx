@@ -366,7 +366,7 @@ export function Workspace({
           </div>
         )}
         <button
-          className="button button-dark review-button"
+          className="button button-primary review-button"
           aria-busy={busy}
           disabled={busy || !prompt.trim()}
           onClick={review}
@@ -430,7 +430,7 @@ export function Workspace({
             )}
             <div className="result-actions">
               {onApply && result.status !== 'clarify' && result.source !== 'sample' && (
-                <button className="button button-dark" disabled={stale} onClick={apply}>
+                <button className="button button-primary" disabled={stale} onClick={apply}>
                   Use in {site}
                   <CornerDownLeft size={15} />
                 </button>
@@ -507,7 +507,7 @@ export function Workspace({
             <Bookmark size={34} strokeWidth={1.2} />
             <h2>A good idea deserves a second outing.</h2>
             <p>Save a prompt after a review and find it here.</p>
-            <button className="button button-dark" onClick={() => setTab('review')}>
+            <button className="button button-primary" onClick={() => setTab('review')}>
               Review a prompt
               <ArrowRight size={15} />
             </button>
@@ -601,7 +601,7 @@ export function Workspace({
           Included with live reviews. Leave out private or sensitive details.
         </p>
         <button
-          className="button button-dark"
+          className="button button-primary"
           disabled={!storageReady}
           onClick={async () => {
             if (await persist({ preferences })) setNotice('Preferences saved on this device.');

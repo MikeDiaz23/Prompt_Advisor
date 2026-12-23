@@ -89,7 +89,7 @@ function AccountDialog({ close }: { close: () => void }) {
             sample preview.
           </p>
         </div>
-        <a className="button button-dark" href="/workspace">
+        <a className="button button-primary" href="/workspace">
           Explore the preview
           <ArrowRight size={16} />
         </a>
@@ -125,7 +125,7 @@ function Landing({ account }: { account: () => void }) {
               <br className="desktop-break" /> without losing what makes them <em>you.</em>
             </p>
             <div className="hero-actions">
-              <a className="button button-dark button-large" href="/workspace">
+              <a className="button button-primary button-large" href="/workspace">
                 Try a little brio
                 <ArrowUpRight size={18} />
               </a>
@@ -228,7 +228,7 @@ function Landing({ account }: { account: () => void }) {
               <em>a little brio.</em>
               <Spark />
             </h2>
-            <a className="button button-dark button-large" href="/workspace">
+            <a className="button button-primary button-large" href="/workspace">
               Find your brio
               <ArrowUpRight size={18} />
             </a>
@@ -300,7 +300,7 @@ function ExtensionPage({ account }: { account: () => void }) {
               preferences.
             </p>
             <p>Live AI, sign-in, and subscriptions need service connections before they work.</p>
-            <a className="button button-dark" href="/workspace">
+            <a className="button button-primary" href="/workspace">
               Try the web preview
               <ArrowUpRight size={15} />
             </a>
@@ -441,7 +441,7 @@ export function App({ pathname }: { pathname?: string } = {}) {
               <span className="eyebrow">A SMALL DETOUR</span>
               <h1>That page wandered off.</h1>
               <p>Find a prompt guide, explore the integrations, or head back to Brio.</p>
-              <a className="button button-dark" href="/">
+              <a className="button button-primary" href="/">
                 Back to Brio
               </a>
             </main>

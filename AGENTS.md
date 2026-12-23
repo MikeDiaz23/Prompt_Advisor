@@ -21,3 +21,9 @@ content card; do not wait for the user to ask again.
 - Verify new page types with the progressive-motion browser regressions and
   existing accessibility checks. Update the shared rules if a new layout needs
   coverage rather than adding unrelated animation implementations per page.
+
+## Primary calls to action
+
+Use the shared `button-primary` class and Brio coral color tokens for primary
+actions across the site and extension. Preserve accessible foreground contrast,
+hover and focus treatment, and distinct disabled states.

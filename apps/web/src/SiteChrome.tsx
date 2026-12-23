@@ -47,7 +47,7 @@ export function Nav({ account, currentPath = '/' }: { account: () => void; curre
             Sign in
             <ArrowUpRight size={13} />
           </button>
-          <a className="button button-dark nav-cta" href="/workspace">
+          <a className="button button-primary nav-cta" href="/workspace">
             Find your brio
             <ArrowUpRight size={14} />
           </a>

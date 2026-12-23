@@ -186,7 +186,7 @@ export function PlansSection({ account }: { account: () => void }) {
               <Plus size={15} />A monthly allowance that’s easy to understand
             </li>
           </ul>
-          <button className="button button-dark" onClick={account}>
+          <button className="button button-primary" onClick={account}>
             See what’s coming
             <ArrowUpRight size={15} />
           </button>

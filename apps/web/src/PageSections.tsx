@@ -7,7 +7,7 @@ export function HowSection() {
     <section className="how-section page-width" id="how-it-works">
       <div className="section-top">
         <div>
-          <span className="eyebrow">THOUGHTFUL. NOT OVERTHOUGHT.</span>
+          <span className="eyebrow">Thoughtful. Not overthought.</span>
           <h2>
             From “you know what I mean”
             <br />
@@ -72,7 +72,7 @@ export function HowSection() {
           </p>
           <div className="step-ready">
             <span className="status-dot" />
-            READY WHEN YOU ARE
+            Ready when you are
             <CornerArrow />
           </div>
         </article>
@@ -93,7 +93,7 @@ export function WhySection() {
           </div>
         </div>
         <div className="manifesto-copy">
-          <span className="eyebrow">A HELPER WITH A LIGHT TOUCH</span>
+          <span className="eyebrow">A helper with a light touch</span>
           <h2>
             Your voice isn’t
             <br />a bug to <em>fix.</em>
@@ -130,7 +130,7 @@ export function PlansSection({ account }: { account: () => void }) {
     <section className="plans-section page-width" id="plans">
       <div className="section-top">
         <div>
-          <span className="eyebrow">A LITTLE NOW. MORE TO COME.</span>
+          <span className="eyebrow">A little now. More to come.</span>
           <h2>
             Room to find <em>your flow.</em>
           </h2>
@@ -143,7 +143,7 @@ export function PlansSection({ account }: { account: () => void }) {
       </div>
       <div className="plan-grid">
         <article className="plan-card">
-          <span className="eyebrow">THE FIRST SPARK</span>
+          <span className="eyebrow">The first spark</span>
           <h3>Take a look around.</h3>
           <p className="plan-price">
             Free <span>sample preview</span>
@@ -167,8 +167,8 @@ export function PlansSection({ account }: { account: () => void }) {
           </a>
         </article>
         <article className="plan-card plan-plus">
-          <div className="plan-badge">ON THE DRAWING BOARD</div>
-          <span className="eyebrow">A LITTLE EXTRA BRIO</span>
+          <div className="plan-badge">On the drawing board</div>
+          <span className="eyebrow">A little extra brio</span>
           <h3>Your everyday sidekick.</h3>
           <p className="plan-price">
             Plus <span>pricing to be announced</span>
@@ -223,7 +223,7 @@ export function FaqSection() {
   return (
     <section className="faq-section page-width">
       <div>
-        <span className="eyebrow">GOOD QUESTIONS</span>
+        <span className="eyebrow">Good questions</span>
         <h2>
           A little
           <br />

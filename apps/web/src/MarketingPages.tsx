@@ -18,7 +18,7 @@ function LinkCard({
   return (
     <a className="editorial-card" href={href}>
       <span className="eyebrow">
-        {number || 'A LITTLE DIRECTION'}
+        {number || 'A little direction'}
         <ArrowUpRight aria-hidden="true" size={20} />
       </span>
       <h3>{label}</h3>
@@ -34,7 +34,7 @@ export function HomeExplore() {
     <section className="home-explore page-width">
       <div className="section-top">
         <div>
-          <span className="eyebrow">FIND YOUR WAY TO A BETTER ASK</span>
+          <span className="eyebrow">Find your way to a better ask</span>
           <h2>
             A little more <em>to explore.</em>
           </h2>
@@ -48,19 +48,19 @@ export function HomeExplore() {
       <div className="editorial-grid">
         <LinkCard
           href="/how-it-works"
-          number="01 / THE IDEA"
+          number="01 / The idea"
           label="A draft. A nudge. Your call."
           text="See what a thoughtful prompt review looks like, from first thought to your next move."
         />
         <LinkCard
           href="/integrations"
-          number="02 / YOUR TOOLS"
+          number="02 / Your tools"
           label="Right where you think."
           text="Explore the four browser integrations and a practical prompt example for each."
         />
         <LinkCard
           href="/guides"
-          number="03 / A LITTLE KNOW-HOW"
+          number="03 / A little know-how"
           label="Good questions start here."
           text="Short, useful guides to clearer requests, fewer assumptions, and keeping your voice."
         />
@@ -74,7 +74,7 @@ function PlatformCards() {
       {platforms.map((p) => (
         <a key={p.slug} className="integration-card" href={`/for/${p.slug}`}>
           <img src={`/platform-logos/${p.logo}`} alt="" width="44" height="44" />
-          <span className="eyebrow">IN DEVELOPMENT</span>
+          <span className="eyebrow">In development</span>
           <h2>Prompt Brio for {p.name}</h2>
           <p>{p.intro}</p>
           <span className="editorial-card-action">
@@ -96,7 +96,7 @@ function GuideCards({ exclude }: { exclude?: string }) {
             href={`/guides/${g.slug}`}
             label={g.title}
             text={g.description}
-            number={`0${i + 1} / PROMPT NOTES`}
+            number={`0${i + 1} / Prompt notes`}
           />
         ))}
     </div>
@@ -106,7 +106,7 @@ function Example({ before, after, reason }: { before: string; after: string; rea
   return (
     <section className="worked-example">
       <div className="example-heading">
-        <span className="eyebrow">A WORKED EXAMPLE</span>
+        <span className="eyebrow">A worked example</span>
         <p>A practical before and after. Adapt the details to your own work.</p>
       </div>
       <div className="example-pair">
@@ -186,21 +186,21 @@ export function MarketingPage({ path, account }: { path: string; account: () => 
           </nav>
           {path === '/how-it-works' && (
             <PageIntro
-              eyebrow="A SMALL NUDGE. A CLEARER NEXT STEP."
+              eyebrow="A small nudge. A clearer next step."
               title="How Prompt Brio works."
               intro="Start with the request you would actually write. A thoughtful review can tighten the wording, ask a useful question, or tell you it is already enough."
             />
           )}
           {path === '/why-brio' && (
             <PageIntro
-              eyebrow="LESS FUSS. MORE YOU."
+              eyebrow="Less fuss. More you."
               title="Better prompts should still sound like you."
               intro="You bring the idea. Brio is being built to help you express it clearly, with a light touch and room for your own judgment."
             />
           )}
           {path === '/pricing' && (
             <PageIntro
-              eyebrow="START WITH A LITTLE CURIOSITY"
+              eyebrow="Start with a little curiosity"
               title="A preview now. Plans when they’re ready."
               intro="Explore prepared examples for free. Live reviews and paid subscriptions are planned, with pricing and allowances still to be finalized."
             />
@@ -208,7 +208,7 @@ export function MarketingPage({ path, account }: { path: string; account: () => 
           {path === '/integrations' && (
             <>
               <PageIntro
-                eyebrow="FOUR PLACES TO THINK"
+                eyebrow="Four places to think"
                 title="Your tools. A little more brio."
                 intro="Find a clearer starting point for writing, document review, brainstorming, and research. Explore the browser integrations we’re building and examples you can use today."
               />
@@ -233,7 +233,7 @@ export function MarketingPage({ path, account }: { path: string; account: () => 
           {path === '/guides' && (
             <>
               <PageIntro
-                eyebrow="PROMPT NOTES"
+                eyebrow="Prompt notes"
                 title="Good questions. Clearer beginnings."
                 intro="Practical advice for the moment before you ask AI. No elaborate formulas—just useful context, thoughtful boundaries, and examples worth adapting."
               />
@@ -243,7 +243,7 @@ export function MarketingPage({ path, account }: { path: string; account: () => 
           {platform && (
             <>
               <PageIntro
-                eyebrow={`PROMPT BRIO FOR ${platform.name.toUpperCase()}`}
+                eyebrow={`Prompt Brio for ${platform.name}`}
                 title={platform.title}
                 intro={platform.intro}
               />
@@ -260,7 +260,7 @@ export function MarketingPage({ path, account }: { path: string; account: () => 
                 </a>
               </div>
               <section className="editorial-section">
-                <span className="eyebrow">MAKE THE REQUEST USEFUL</span>
+                <span className="eyebrow">Make the request useful</span>
                 <h2>{platform.task}</h2>
                 <Example before={platform.before} after={platform.after} reason={platform.reason} />
               </section>
@@ -305,7 +305,7 @@ export function MarketingPage({ path, account }: { path: string; account: () => 
           {guide && (
             <article className="guide-article">
               <PageIntro
-                eyebrow="PROMPT NOTES / PRACTICAL GUIDE"
+                eyebrow="Prompt notes / Practical guide"
                 title={guide.title}
                 intro={guide.intro}
               />

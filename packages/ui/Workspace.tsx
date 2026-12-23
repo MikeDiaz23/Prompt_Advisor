@@ -226,7 +226,7 @@ export function Workspace({
     <div className={`workspace ${extension ? 'extension-workspace' : ''}`}>
       <header className="workspace-header">
         <Brand small href={homeUrl} />
-        <span className="version-chip">EARLY PREVIEW</span>
+        <span className="version-chip">Early preview</span>
       </header>
       <nav className="workspace-tabs" role="tablist" aria-label="Workspace" onKeyDown={moveTab}>
         <button
@@ -277,7 +277,7 @@ export function Workspace({
       >
         <div className="workspace-heading">
           <div>
-            <span className="eyebrow">A CLEARER ASK STARTS HERE</span>
+            <span className="eyebrow">A clearer ask starts here</span>
             <h1>
               A little clarity.
               <br />A lot more possibility.
@@ -351,7 +351,7 @@ export function Workspace({
         </div>
         {sampleMode && (
           <div className="sample-chips" role="group" aria-label="Sample prompts">
-            <span>TRY AN IDEA</span>
+            <span>Try an idea</span>
             {samples.map((sample, index) => (
               <button
                 aria-pressed={prompt === sample.prompt}
@@ -400,7 +400,7 @@ export function Workspace({
                 )}
               </span>
               <div>
-                <span className="eyebrow">PROMPT REVIEW</span>
+                <span className="eyebrow">Prompt review</span>
                 <h2>{label}</h2>
               </div>
             </div>
@@ -499,7 +499,7 @@ export function Workspace({
         aria-labelledby={`${workspaceId}-tab-saved`}
         tabIndex={0}
       >
-        <span className="eyebrow">KEEP THE GOOD ONES</span>
+        <span className="eyebrow">Keep the good ones</span>
         <h1>Your little library.</h1>
         <p className="muted">Only prompts you choose to save. Stored on this device.</p>
         {saved.length === 0 ? (
@@ -516,7 +516,7 @@ export function Workspace({
           <div className="saved-list">
             {saved.map((item) => (
               <article key={item.id}>
-                <span className="eyebrow">SAVED {item.date}</span>
+                <span className="eyebrow">Saved {item.date}</span>
                 <p>{item.text}</p>
                 <div>
                   <button
@@ -556,7 +556,7 @@ export function Workspace({
         aria-labelledby={`${workspaceId}-tab-preferences`}
         tabIndex={0}
       >
-        <span className="eyebrow">MAKE ROOM FOR YOUR VOICE</span>
+        <span className="eyebrow">Make room for your voice</span>
         <h1>Sound like yourself.</h1>
         <p className="muted">Small preferences, better context. Saved only when you choose.</p>
         <fieldset className="voice-fieldset">

@@ -5,7 +5,7 @@ test('landing page routes to a working sample review', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Good ideas.');
   await page.getByRole('link', { name: 'Try a little brio' }).click();
   await page.getByRole('button', { name: 'Give it a little brio' }).click();
-  await expect(page.getByRole('region', { name: 'Review result' })).toContainText('PROMPT REVIEW');
+  await expect(page.getByRole('region', { name: 'Review result' })).toContainText('Prompt review');
   await expect(page.locator('.revised-prompt')).toContainText('Do not invent features');
 });
 test('clarification and ready cases do not execute their reviewed tasks', async ({ page }) => {

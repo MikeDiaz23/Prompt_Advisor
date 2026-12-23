@@ -1135,3 +1135,15 @@ p {
   line-height: 1.45;
   letter-spacing: -0.025em;
 }
+
+/* Labels speak in the same calm sentence case as the rest of the product. */
+.eyebrow,
+.launch-label,
+.plan-badge,
+.version-chip,
+.demo-field-label,
+.platform-inner > span,
+.sample-chips > span {
+  text-transform: none;
+  letter-spacing: 0.015em;
+}

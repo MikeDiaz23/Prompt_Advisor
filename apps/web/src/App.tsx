@@ -72,7 +72,7 @@ function AccountDialog({ close }: { close: () => void }) {
           <X size={20} />
         </button>
         <Spark className="account-spark" />
-        <span className="eyebrow">A LITTLE MORE POSSIBILITY</span>
+        <span className="eyebrow">A little more possibility</span>
         <h2 id="account-title">
           Good to see
           <br />
@@ -107,7 +107,7 @@ function Landing({ account }: { account: () => void }) {
         <section className="hero page-width">
           <div className="hero-copy">
             <div className="launch-label">
-              <span className="status-dot" />A THOUGHTFUL PROMPT COMPANION
+              <span className="status-dot" />A thoughtful prompt companion
               <span className="label-line" />
             </div>
             <h1>
@@ -145,7 +145,7 @@ function Landing({ account }: { account: () => void }) {
 
         <section className="platform-band">
           <div className="page-width platform-inner">
-            <span>MADE FOR THE WAY YOU THINK</span>
+            <span>Made for the way you think</span>
             <a className="platform-name" href="/for/chatgpt">
               <span className="platform-mark">
                 <img
@@ -201,7 +201,7 @@ function Landing({ account }: { account: () => void }) {
         <HomeExplore />
         <section className="closing-section">
           <div className="page-width">
-            <span className="eyebrow">YOUR NEXT GOOD IDEA IS WAITING</span>
+            <span className="eyebrow">Your next good idea is waiting</span>
             <h2>
               Let’s give it
               <br />
@@ -226,7 +226,7 @@ function ExtensionPage({ account }: { account: () => void }) {
     <>
       <Nav account={account} />
       <main id="main-content" tabIndex={-1} className="info-page page-width">
-        <span className="eyebrow">YOUR BROWSER. A LITTLE MORE BRIO.</span>
+        <span className="eyebrow">Your browser. A little more Brio.</span>
         <h1>
           Meet your
           <br />
@@ -297,7 +297,7 @@ function PolicyPage({ type, account }: { type: 'privacy' | 'terms'; account: () 
     <>
       <Nav account={account} />
       <main id="main-content" tabIndex={-1} className="info-page policy-page page-width">
-        <span className="eyebrow">DEVELOPMENT PREVIEW</span>
+        <span className="eyebrow">Development preview</span>
         <h1>{type === 'privacy' ? 'Your ideas.\nYour choice.' : 'A little context.'}</h1>
         {type === 'privacy' ? (
           <>
@@ -418,7 +418,7 @@ export function App({ pathname }: { pathname?: string } = {}) {
           <>
             <Nav account={() => setAccount(true)} />
             <main id="main-content" tabIndex={-1} className="info-page page-width">
-              <span className="eyebrow">A SMALL DETOUR</span>
+              <span className="eyebrow">A small detour</span>
               <h1>That page wandered off.</h1>
               <p>Find a prompt guide, explore the integrations, or head back to Brio.</p>
               <a className="button button-primary" href="/">

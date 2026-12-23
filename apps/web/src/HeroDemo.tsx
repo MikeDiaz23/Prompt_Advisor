@@ -249,7 +249,7 @@ export function HeroDemo() {
         </div>
         <div className={`preview-draft demo-draft ${applied ? 'demo-draft-applied' : ''}`}>
           <div className="demo-field-label">
-            <span>{applied ? 'READY IN YOUR CHAT BOX' : 'YOUR DRAFT'}</span>
+            <span>{applied ? 'Ready in your chat box' : 'Your draft'}</span>
             {applied && <CheckCheck size={13} />}
           </div>
           <p>

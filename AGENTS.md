@@ -37,3 +37,9 @@ Keep product/card headings precise, avoid floating slogans and decorative
 clutter, and preserve the grouped footer and multipage hierarchy. Self-host
 fonts and retain their license notices. All visual changes must preserve the
 existing readability, enlarged-text reflow, keyboard access, and shared motion.
+
+## Product copy casing
+
+Use sentence case for labels, badges, eyebrow text, and UI headings. Do not
+force uppercase in CSS or transform platform names with `toUpperCase()`.
+Preserve proper brand names and standard acronyms such as AI, API, and ARR.

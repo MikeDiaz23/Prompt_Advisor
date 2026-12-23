@@ -1,0 +1,23 @@
+# Prompt Brio project conventions
+
+## Website motion is a standing product requirement
+
+The user requires elegant progressive entrances on initial page load and as the
+visitor scrolls. Apply this by default to every new website page, section, and
+content card; do not wait for the user to ask again.
+
+- Keep the shared motion controller mounted once in `apps/web/src/App.tsx`.
+  `apps/web/src/page-motion.ts` automatically sequences semantic content and
+  shared layouts; `page-motion.css` owns the visual timing.
+- Ordinary headings, paragraphs, sections, and existing card layouts inherit
+  this behavior. Use `data-motion-unit` for a new composite that should enter
+  together. Use `data-motion-skip` only for content that must update immediately,
+  such as live controls, errors, status announcements, or an interactive widget.
+- Use a small upward entrance with short, capped stagger; reveal once. Preserve
+  layout space and do not animate every word or repeatedly hide content.
+- Respect reduced motion, keyboard focus, hash links, printing, and readable
+  HTML without JavaScript. Never delay fetching/rendering SEO content to create
+  the effect. The bootstrap must fail open if application scripts fail.
+- Verify new page types with the progressive-motion browser regressions and
+  existing accessibility checks. Update the shared rules if a new layout needs
+  coverage rather than adding unrelated animation implementations per page.

@@ -6,6 +6,7 @@ import { HeroDemo } from './HeroDemo';
 import { Nav, Footer } from './SiteChrome';
 import { MarketingPage, HomeExplore } from './MarketingPages';
 import { pageMeta, marketingRoutes } from './content';
+import { usePageMotion } from './page-motion';
 
 const localStore = {
   async load() {
@@ -379,6 +380,7 @@ function PolicyPage({ type, account }: { type: 'privacy' | 'terms'; account: () 
 }
 
 export function App({ pathname }: { pathname?: string } = {}) {
+  usePageMotion();
   const path =
     pathname ||
     (typeof window === 'undefined' ? '/' : window.location.pathname.replace(/\/$/, '') || '/');

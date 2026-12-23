@@ -2,6 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <script>
+      // Prevent a flash before hydration; failed/slow app loads reveal the page.
+      if (
+        typeof window.IntersectionObserver === 'function' &&
+        !matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        document.documentElement.dataset.motion = 'boot';
+        setTimeout(function () {
+          if (document.documentElement.dataset.motion === 'boot')
+            delete document.documentElement.dataset.motion;
+        }, 1800);
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#fbf7ef" />
     <meta

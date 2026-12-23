@@ -121,14 +121,16 @@ export function HeroDemo() {
 
   useEffect(() => {
     const update = () => setVisible(!document.hidden);
+    update();
     document.addEventListener('visibilitychange', update);
-    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), {
-      threshold: 0.1,
-    });
-    if (card.current) observer.observe(card.current);
+    const observer =
+      typeof window.IntersectionObserver === 'function'
+        ? new IntersectionObserver(([entry]) => setInView(entry.isIntersecting), { threshold: 0.1 })
+        : undefined;
+    if (card.current) observer?.observe(card.current);
     return () => {
       document.removeEventListener('visibilitychange', update);
-      observer.disconnect();
+      observer?.disconnect();
     };
   }, []);
 

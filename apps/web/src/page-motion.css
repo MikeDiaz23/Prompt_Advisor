@@ -1,0 +1,43 @@
+/* Only JavaScript-enhanced pages enter these states. Static HTML stays readable. */
+html[data-motion='boot'] [data-page-content] {
+  opacity: 0;
+}
+html[data-motion='ready'] [data-reveal='pending'] {
+  opacity: 0;
+  translate: 0 18px;
+  pointer-events: none;
+}
+html[data-motion='ready'] [data-reveal='entering'] {
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
+    translate 780ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, translate;
+}
+html[data-motion] [data-reveal]:focus-within {
+  opacity: 1 !important;
+  translate: none !important;
+  pointer-events: auto !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-motion] [data-page-content],
+  html[data-motion] [data-reveal] {
+    opacity: 1 !important;
+    translate: none !important;
+    pointer-events: auto !important;
+    transition: none !important;
+    will-change: auto;
+  }
+}
+@media print {
+  html[data-motion] [data-page-content],
+  html[data-motion] [data-reveal] {
+    opacity: 1 !important;
+    translate: none !important;
+    pointer-events: auto !important;
+    transition: none !important;
+  }
+}

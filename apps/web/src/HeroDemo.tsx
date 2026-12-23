@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowRight,
-  ArrowUpRight,
+  ArrowUp,
   Check,
   CheckCheck,
   LoaderCircle,
@@ -264,7 +264,7 @@ export function HeroDemo() {
               {applied ? 'Nothing sent automatically' : 'Your words. Your starting point.'}
             </span>
             <span className={`demo-send ${applied ? 'ready' : ''}`} aria-hidden="true">
-              <ArrowUpRight size={13} />
+              <ArrowUp size={13} />
             </span>
           </div>
         </div>
@@ -348,7 +348,7 @@ export function HeroDemo() {
                 {isClarify ? (
                   <a href="/workspace">
                     Try this example
-                    <ArrowUpRight size={12} />
+                    <ArrowRight size={12} />
                   </a>
                 ) : (
                   <button

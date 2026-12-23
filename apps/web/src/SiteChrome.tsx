@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowRight, ExternalLink, Menu, X } from 'lucide-react';
 import { Brand } from '../../../packages/ui/Brand';
 
 export function Nav({ account, currentPath = '/' }: { account: () => void; currentPath?: string }) {
@@ -45,11 +45,10 @@ export function Nav({ account, currentPath = '/' }: { account: () => void; curre
         <div className="nav-actions">
           <button className="text-button sign-in" onClick={account}>
             Sign in
-            <ArrowUpRight size={13} />
           </button>
           <a className="button button-primary nav-cta" href="/workspace">
             Find your brio
-            <ArrowUpRight size={14} />
+            <ArrowRight size={14} />
           </a>
           <button
             className="icon-button mobile-menu"
@@ -99,7 +98,8 @@ export function Footer() {
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
           <a href="https://github.com/MikeDiaz23/Prompt_Advisor" target="_blank" rel="noreferrer">
-            GitHub <ArrowUpRight size={14} />
+            GitHub <ExternalLink size={14} aria-hidden="true" />
+            <span className="sr-only"> (opens in a new tab)</span>
           </a>
         </nav>
       </div>

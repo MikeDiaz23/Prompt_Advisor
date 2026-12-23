@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Check, Feather, Plus, Sparkles, X } from 'lucide-react';
+import { ArrowRight, Check, Feather, Plus, Sparkles, X } from 'lucide-react';
 import { Spark } from '../../../packages/ui/Brand';
 import { BrioCompanion } from './BrioCompanion';
 
@@ -64,7 +64,7 @@ export function HowSection() {
           <div className="step-number">
             03
             <span />
-            <ArrowUpRight size={26} />
+            <ArrowRight size={26} />
           </div>
           <h3>Make it yours. Then send.</h3>
           <p>
@@ -114,7 +114,7 @@ export function WhySection() {
           </ul>
           <a href="/workspace" className="text-link">
             Meet your new sidekick
-            <ArrowUpRight size={16} />
+            <ArrowRight size={16} />
           </a>
         </div>
       </div>
@@ -159,7 +159,7 @@ export function PlansSection({ account }: { account: () => void }) {
           </ul>
           <a className="button button-outline" href="/workspace">
             Explore the preview
-            <ArrowUpRight size={15} />
+            <ArrowRight size={15} />
           </a>
         </article>
         <article className="plan-card plan-plus">
@@ -184,7 +184,6 @@ export function PlansSection({ account }: { account: () => void }) {
           </ul>
           <button className="button button-primary" onClick={account}>
             See what’s coming
-            <ArrowUpRight size={15} />
           </button>
         </article>
       </div>

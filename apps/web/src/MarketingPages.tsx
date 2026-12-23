@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { Nav, Footer } from './SiteChrome';
 import { HowSection, WhySection, PlansSection, FaqSection } from './PageSections';
 import { BrioCompanion } from './BrioCompanion';
@@ -17,14 +17,11 @@ function LinkCard({
 }) {
   return (
     <a className="editorial-card" href={href}>
-      <span className="eyebrow">
-        {number || 'A little direction'}
-        <ArrowUpRight aria-hidden="true" size={20} />
-      </span>
+      <span className="eyebrow">{number || 'A little direction'}</span>
       <h3>{label}</h3>
       <p>{text}</p>
       <span className="editorial-card-action">
-        Take a look <span aria-hidden="true">↗</span>
+        Take a look <ArrowRight aria-hidden="true" size={16} />
       </span>
     </a>
   );
@@ -78,7 +75,7 @@ function PlatformCards() {
           <h2>Prompt Brio for {p.name}</h2>
           <p>{p.intro}</p>
           <span className="editorial-card-action">
-            Explore {p.name} prompts <ArrowUpRight size={18} aria-hidden="true" />
+            Explore {p.name} prompts <ArrowRight size={18} aria-hidden="true" />
           </span>
         </a>
       ))}
@@ -141,7 +138,7 @@ function NextStep() {
         <p>Explore three prepared reviews. No sign-up needed.</p>
       </div>
       <a className="button button-primary" href="/workspace">
-        Try the sample preview <ArrowUpRight size={18} />
+        Try the sample preview <ArrowRight size={18} />
       </a>
     </section>
   );
@@ -225,7 +222,7 @@ export function MarketingPage({ path, account }: { path: string; account: () => 
                   examples work without those services.
                 </p>
                 <a className="text-link" href="/extension">
-                  Local extension setup <ArrowUpRight size={18} />
+                  Local extension setup <ArrowRight size={18} />
                 </a>
               </section>
             </>
@@ -253,10 +250,10 @@ export function MarketingPage({ path, account }: { path: string; account: () => 
               </div>
               <div className="editorial-actions">
                 <a className="button button-primary" href="/workspace">
-                  Try a sample review <ArrowUpRight size={18} />
+                  Try a sample review <ArrowRight size={18} />
                 </a>
                 <a className="text-link" href="/extension">
-                  Explore local extension setup <ArrowUpRight size={18} />
+                  Explore local extension setup <ArrowRight size={18} />
                 </a>
               </div>
               <section className="editorial-section">
@@ -337,7 +334,7 @@ export function MarketingPage({ path, account }: { path: string; account: () => 
                   text. Any AI output still needs your review.
                 </p>
                 <a className="text-link" href="/how-it-works">
-                  See how prompt review works <ArrowUpRight size={18} />
+                  See how prompt review works <ArrowRight size={18} />
                 </a>
               </section>
               <section className="editorial-related">
@@ -395,7 +392,7 @@ export function MarketingPage({ path, account }: { path: string; account: () => 
                 answers, measured token savings, or better performance on every task.
               </p>
               <a className="text-link" href="/privacy">
-                Read the preview privacy notes <ArrowUpRight size={18} />
+                Read the preview privacy notes <ArrowRight size={18} />
               </a>
             </section>
           </>

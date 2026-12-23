@@ -60,3 +60,11 @@ character-led banners: bounded one-time greetings, varied hover/focus/tap
 expressions, and subtle pointer response. Keep the brand wordmark quiet.
 Preserve keyboard access and instant expression changes under reduced motion.
 Avoid endless decorative loops; keep artwork and labels inside their container.
+
+## Action and navigation icons
+
+Reserve external-link/up-right icons for links that actually leave the website.
+Use right arrows for internal forward navigation, left arrows for back links,
+and remove outward-link indicators from in-place actions such as sign-in,
+switching samples, or reacting to the character. Keep external/new-tab behavior clear in accessible
+link names. Apply this convention to new buttons and cards by default.

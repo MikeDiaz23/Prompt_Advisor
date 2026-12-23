@@ -147,9 +147,7 @@ export function BrioCompanion({ compact = false }: { compact?: boolean }) {
             </g>
           </svg>
         </span>
-        <span className="companion-label">
-          Say hello <span aria-hidden="true">↗</span>
-        </span>
+        <span className="companion-label">Say hello</span>
       </button>
       <span id={`${id}-help`} className="sr-only">
         A playful Brio character. Hover to get a reaction, or activate to change its expression.

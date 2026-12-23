@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, ArrowRight, Check, Play, ShieldCheck, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Play, ShieldCheck, X } from 'lucide-react';
 import { Spark } from '../../../packages/ui/Brand';
 import { Workspace } from '../../../packages/ui/Workspace';
 import { HeroDemo } from './HeroDemo';
@@ -124,7 +124,7 @@ function Landing({ account }: { account: () => void }) {
             <div className="hero-actions">
               <a className="button button-primary button-large" href="/workspace">
                 Try a little brio
-                <ArrowUpRight size={18} />
+                <ArrowRight size={18} />
               </a>
               <a className="hero-secondary" href="/how-it-works">
                 <span className="play-circle">
@@ -210,7 +210,7 @@ function Landing({ account }: { account: () => void }) {
             </h2>
             <a className="button button-primary button-large" href="/workspace">
               Find your brio
-              <ArrowUpRight size={18} />
+              <ArrowRight size={18} />
             </a>
             <p>Start with a sample. See what clicks.</p>
           </div>
@@ -282,7 +282,7 @@ function ExtensionPage({ account }: { account: () => void }) {
             <p>Live AI, sign-in, and subscriptions need service connections before they work.</p>
             <a className="button button-primary" href="/workspace">
               Try the web preview
-              <ArrowUpRight size={15} />
+              <ArrowRight size={15} />
             </a>
           </aside>
         </div>
@@ -350,8 +350,8 @@ function PolicyPage({ type, account }: { type: 'privacy' | 'terms'; account: () 
           </>
         )}
         <a className="text-link" href="/">
+          <ArrowLeft size={15} aria-hidden="true" />
           Back to Brio
-          <ArrowUpRight size={15} />
         </a>
       </main>
       <Footer />
@@ -391,7 +391,7 @@ export function App({ pathname }: { pathname?: string } = {}) {
               <p>Try a prepared example, save a favorite, or explore your voice preferences.</p>
               <a className="text-link" href="/extension">
                 Load the local extension
-                <ArrowUpRight size={15} />
+                <ArrowRight size={15} />
               </a>
               <span className="side-note">Same idea. A clearer way to ask.</span>
             </aside>

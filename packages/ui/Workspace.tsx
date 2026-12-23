@@ -2,7 +2,6 @@ import { useEffect, useId, useState, type KeyboardEvent } from 'react';
 import {
   ArrowDown,
   ArrowRight,
-  ArrowUpRight,
   Bookmark,
   Check,
   CheckCheck,
@@ -298,7 +297,6 @@ export function Workspace({
             }}
           >
             {sampleMode ? 'Use my own prompt' : 'Try samples'}
-            <ArrowUpRight size={13} />
           </button>
         </div>
         <div className="destination">
@@ -360,7 +358,6 @@ export function Workspace({
                 onClick={() => loadSample(index)}
               >
                 {sample.label}
-                <ArrowUpRight size={11} />
               </button>
             ))}
           </div>
@@ -529,7 +526,7 @@ export function Workspace({
                     }}
                   >
                     Open in reviewer
-                    <ArrowUpRight size={14} />
+                    <ArrowRight size={14} />
                   </button>
                   <button
                     className="icon-button"
@@ -642,7 +639,6 @@ export function Workspace({
         <button onClick={onAccount}>
           <UserRound size={14} />
           Connect account
-          <ArrowUpRight size={12} />
         </button>
       </footer>
     </div>

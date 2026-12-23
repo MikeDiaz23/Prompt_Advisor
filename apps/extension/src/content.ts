@@ -1,3 +1,4 @@
+import { BRIO_MARK_SVG } from '../../../packages/ui/brand-mark';
 import { findEditor, readEditor, replaceEditor, siteForUrl } from './adapters';
 
 const site = siteForUrl(location.href);
@@ -8,18 +9,18 @@ if (site && !document.querySelector('prompt-brio-launcher')) {
   const shadow = host.attachShadow({ mode: 'closed' });
   const style = document.createElement('style');
   style.textContent =
-    ':host{all:initial;position:fixed;right:24px;bottom:22px;z-index:2147483000}button{font:1rem/1.5 Arial,sans-serif;min-height:44px;color:#fbf7ef;background:#292e29;border:1px solid #565e4e;box-shadow:0 3px 14px #0002;border-radius:24px;padding:11px 15px;display:flex;align-items:center;gap:8px;cursor:pointer}button:hover{background:#414b3c}button:focus-visible{outline:3px solid #873721;outline-offset:3px}.spark{font-size:22px;line-height:16px;color:#efa28b}.notice{font:1rem/1.5 Arial,sans-serif;background:#fbf7ef;color:#59644d;box-shadow:0 2px 12px #0001;border:1px solid #dcded0;padding:10px;border-radius:6px;max-width:230px;margin-bottom:9px;display:none}.notice.visible{display:block}';
+    ':host{all:initial;position:fixed;right:24px;bottom:22px;z-index:2147483000}button{font:1rem/1.5 Arial,sans-serif;min-height:44px;color:#fbf7ef;background:#292e29;border:1px solid #565e4e;box-shadow:0 3px 14px #0002;border-radius:24px;padding:11px 15px;display:flex;align-items:center;gap:8px;cursor:pointer}button:hover{background:#414b3c}button:focus-visible{outline:3px solid #873721;outline-offset:3px}.brio-mark{width:24px;height:24px;display:block;flex-shrink:0;--brio-ink:#e9dce6}.brio-mark svg{display:block;width:100%;height:100%}.notice{font:1rem/1.5 Arial,sans-serif;background:#fbf7ef;color:#59644d;box-shadow:0 2px 12px #0001;border:1px solid #dcded0;padding:10px;border-radius:6px;max-width:230px;margin-bottom:9px;display:none}.notice.visible{display:block}';
   const notice = document.createElement('div');
   notice.className = 'notice';
   notice.setAttribute('role', 'status');
   const button = document.createElement('button');
   button.type = 'button';
   button.setAttribute('aria-label', 'A little brio: review your current draft with Prompt Brio');
-  const spark = document.createElement('span');
-  spark.className = 'spark';
-  spark.textContent = '✳';
-  spark.setAttribute('aria-hidden', 'true');
-  button.append(spark, document.createTextNode('A little brio'));
+  const mark = document.createElement('span');
+  mark.className = 'brio-mark';
+  mark.innerHTML = BRIO_MARK_SVG;
+  mark.setAttribute('aria-hidden', 'true');
+  button.append(mark, document.createTextNode('A little brio'));
   shadow.append(style, notice, button);
   document.documentElement.append(host);
   button.addEventListener('click', () => {

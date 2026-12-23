@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ArrowRight, Check, Feather, Plus, Sparkles, X } from 'lucide-react';
-import { Spark } from '../../../packages/ui/Brand';
+import { BrioMark } from '../../../packages/ui/Brand';
 import { BrioCompanion } from './BrioCompanion';
 
 export function HowSection() {
@@ -224,7 +224,7 @@ export function FaqSection() {
           <br />
           <em>more clarity.</em>
         </h2>
-        <Spark className="faq-spark" />
+        <BrioMark className="faq-spark" />
       </div>
       <div className="faq-list">
         {faqs.map(([question, answer], index) => (

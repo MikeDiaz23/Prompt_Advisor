@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, Check, ShieldCheck, X } from 'lucide-react';
-import { Spark } from '../../../packages/ui/Brand';
+import { BrioMark } from '../../../packages/ui/Brand';
 import { Workspace } from '../../../packages/ui/Workspace';
 import { HeroDemo } from './HeroDemo';
 import { TokenValue } from './TokenValue';
@@ -74,7 +74,7 @@ function AccountDialog({ close }: { close: () => void }) {
         >
           <X size={20} />
         </button>
-        <Spark className="account-spark" />
+        <BrioMark className="account-spark" />
         <span className="eyebrow">A little more possibility</span>
         <h2 id="account-title">
           Good to see
@@ -210,7 +210,7 @@ function Landing({ account }: { account: () => void }) {
               Let’s give it
               <br />
               <em>a little brio.</em>
-              <Spark />
+              <BrioMark />
             </h2>
             <a className="button button-primary button-large" href="/workspace">
               Find your brio
@@ -273,7 +273,7 @@ function ExtensionPage({ account }: { account: () => void }) {
             </ol>
           </div>
           <aside className="install-aside">
-            <Spark />
+            <BrioMark />
             <h3>
               A real interface.
               <br />
@@ -386,7 +386,7 @@ export function App({ pathname }: { pathname?: string } = {}) {
               <a href="/" className="back-home">
                 ← Back to Brio
               </a>
-              <Spark />
+              <BrioMark />
               <h2>
                 Big thought?
                 <br />

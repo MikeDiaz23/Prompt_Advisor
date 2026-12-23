@@ -1,12 +1,13 @@
-export function Spark({ className = '' }: { className?: string }) {
+import { BRIO_BOWL, BRIO_INK } from './brand-mark';
+
+export function BrioMark({ className = '' }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 40 40" fill="none" aria-hidden="true">
-      <path
-        d="M20 4v32M4 20h32M8.7 8.7l22.6 22.6M8.7 31.3 31.3 8.7"
-        stroke="currentColor"
-        strokeWidth="4.5"
-        strokeLinecap="round"
-      />
+      <g fill={`var(--brio-ink, ${BRIO_INK})`}>
+        <rect x="8" y="5" width="7" height="30" rx="3.5" />
+        <path d={BRIO_BOWL} fillRule="evenodd" />
+        <ellipse cx="26" cy="7" rx="6" ry="2.8" transform="rotate(-35 26 7)" />
+      </g>
     </svg>
   );
 }
@@ -21,7 +22,7 @@ export function Brand({ small = false, href = '/' }: { small?: boolean; href?: s
       target={external ? '_blank' : undefined}
       rel={external ? 'noreferrer' : undefined}
     >
-      <Spark />
+      <BrioMark />
       <span>
         prompt<span className="brand-brio">brio</span>
         <span className="brand-dot">.</span>

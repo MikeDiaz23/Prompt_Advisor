@@ -279,8 +279,14 @@
   padding-bottom: 15px;
 }
 .tiny-spark {
-  color: #5a5f51;
-  font-size: 2rem;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+}
+.tiny-spark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .quiet-note p {
   font-size: 1rem;

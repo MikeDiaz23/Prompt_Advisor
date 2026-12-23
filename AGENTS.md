@@ -89,6 +89,13 @@ Keep Instrument Serif and DM Sans, with natural, open spacing. Avoid negative
 letter spacing that compresses the headings or wordmark. Preserve comfortable
 word and line spacing, and verify wrapping at narrow widths when changing type.
 
+## Brand identity
+
+Use the plum lowercase b with its rising accent from `packages/ui/Brand.tsx`
+and `packages/ui/brand-mark.ts`. Keep the favicon and extension icons consistent.
+Avoid radial asterisk marks that resemble Claude. The interactive star companion
+is a separate illustration; preserve it and its existing sections.
+
 ## Ambient backgrounds
 
 Keep ambient effects understated and behind the content. Use bounded, eased

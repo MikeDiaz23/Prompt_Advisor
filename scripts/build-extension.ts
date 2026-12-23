@@ -1,3 +1,4 @@
+import { BRIO_INK } from '../packages/ui/brand-mark';
 import { build } from 'esbuild';
 import { mkdir, readFile, writeFile, copyFile, rm } from 'node:fs/promises';
 import { deflateSync } from 'node:zlib';
@@ -58,29 +59,20 @@ function chunk(type: string, data: Buffer) {
   crc.writeUInt32BE(crc32(Buffer.concat([name, data])));
   return Buffer.concat([size, name, data, crc]);
 }
-const polygon = [
-  [20, 1],
-  [24.8, 13.2],
-  [37, 8],
-  [31.8, 20],
-  [39, 27],
-  [25.6, 28.7],
-  [23, 39],
-  [16, 29.5],
-  [3, 33],
-  [8.3, 21],
-  [1, 14],
-  [14.3, 13.3],
-];
+// Rasterize the same rounded stem, open bowl, and rising accent as BrioMark.
 function inside(x: number, y: number) {
-  let hit = false;
-  for (let i = 0, j = polygon.length - 1; i < polygon.length; j = i++) {
-    const [xi, yi] = polygon[i],
-      [xj, yj] = polygon[j];
-    if (yi > y !== yj > y && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) hit = !hit;
-  }
-  return hit;
+  const stem = Math.hypot(x - 11.5, y - Math.max(8.5, Math.min(31.5, y))) <= 3.5;
+  const radius = Math.hypot(x - 21, y - 24);
+  const bowl = radius <= 11 && radius >= 4.5;
+  const angle = (35 * Math.PI) / 180;
+  const dx = x - 26,
+    dy = y - 7;
+  const leafX = dx * Math.cos(angle) - dy * Math.sin(angle);
+  const leafY = dx * Math.sin(angle) + dy * Math.cos(angle);
+  const accent = (leafX / 6) ** 2 + (leafY / 2.8) ** 2 <= 1;
+  return stem || bowl || accent;
 }
+const ink = [1, 3, 5].map((offset) => parseInt(BRIO_INK.slice(offset, offset + 2), 16));
 for (const size of [16, 32, 48, 128]) {
   const data = Buffer.alloc((size * 4 + 1) * size);
   for (let y = 0; y < size; y++) {
@@ -90,8 +82,7 @@ for (const size of [16, 32, 48, 128]) {
         for (let dx = 0; dx < 4; dx++) {
           const px = ((x + (dx + 0.5) / 4) / size) * 44 - 2;
           const py = ((y + (dy + 0.5) / 4) / size) * 44 - 2;
-          const eye = Math.hypot(px - 17, py - 19) < 1.4 || Math.hypot(px - 24, py - 18) < 1.4;
-          const color = inside(px, py) && !eye ? [212, 92, 66] : [251, 247, 239];
+          const color = inside(px, py) ? ink : [250, 249, 246];
           color.forEach((value, index) => (colors[index] += value / 16));
         }
       const offset = y * (size * 4 + 1) + 1 + x * 4;

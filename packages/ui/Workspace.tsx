@@ -21,7 +21,7 @@ import {
   UserRound,
   X,
 } from 'lucide-react';
-import { Brand, Spark } from './Brand';
+import { Brand, BrioMark } from './Brand';
 import { samples, sites, type ReviewResponse } from '../core/review';
 
 type SavedPrompt = { id: string; text: string; date: string };
@@ -282,7 +282,7 @@ export function Workspace({
               <br />A lot more possibility.
             </h1>
           </div>
-          <Spark className="workspace-spark" />
+          <BrioMark className="workspace-spark" />
         </div>
         <div className="mode-strip">
           <span className={`status-dot ${sampleMode ? '' : 'live-dot'}`} />
@@ -478,7 +478,9 @@ export function Workspace({
         )}
         {!result && !busy && (
           <div className="quiet-note">
-            <div className="tiny-spark">✳</div>
+            <div className="tiny-spark">
+              <BrioMark />
+            </div>
             <p>
               Good prompts don’t have to be longer.
               <br />

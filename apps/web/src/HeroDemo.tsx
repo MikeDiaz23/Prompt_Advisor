@@ -12,7 +12,7 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
-import { Spark } from '../../../packages/ui/Brand';
+import { BrioMark } from '../../../packages/ui/Brand';
 import { samples } from '../../../packages/core/review';
 
 const scenes = [
@@ -208,7 +208,7 @@ export function HeroDemo() {
       </p>
       <div className="preview-titlebar">
         <div className="preview-identity">
-          <Spark />
+          <BrioMark />
           <span>Brio in action</span>
           <span className="preview-session">Prompt workspace</span>
         </div>
@@ -305,7 +305,7 @@ export function HeroDemo() {
               key={`${active}-result`}
             >
               <div className="mini-result-heading">
-                <Spark />
+                <BrioMark />
                 <div>
                   <strong>{scene.title}</strong>
                   <span>
@@ -381,7 +381,7 @@ export function HeroDemo() {
             </div>
           ) : phase === 'reviewing' ? (
             <div className="demo-thinking">
-              <Spark className="demo-thinking-spark" />
+              <BrioMark className="demo-thinking-spark" />
               <strong>A little thought, before the big task.</strong>
               <span>Checking the goal, the gaps, and your voice.</span>
               <div className="demo-thinking-dots" aria-hidden="true">
@@ -392,7 +392,7 @@ export function HeroDemo() {
             </div>
           ) : (
             <div className="demo-waiting">
-              <Spark />
+              <BrioMark />
               <p>
                 Every good answer starts
                 <br />

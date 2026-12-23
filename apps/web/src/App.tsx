@@ -324,16 +324,52 @@ function Landing({ account }: { account: () => void }) {
               <strong>FOUR PLACES TO THINK.</strong>
             </span>
             <div className="platform-name">
-              <span className="platform-icon chatgpt-icon">✳</span>ChatGPT
+              <span className="platform-mark">
+                <img
+                  className="platform-logo chatgpt-logo"
+                  src="/platform-logos/chatgpt.svg"
+                  alt=""
+                  width="32"
+                  height="32"
+                />
+              </span>
+              ChatGPT
             </div>
             <div className="platform-name">
-              <span className="platform-icon claude-icon">✹</span>Claude
+              <span className="platform-mark">
+                <img
+                  className="platform-logo claude-logo"
+                  src="/platform-logos/claude.svg"
+                  alt=""
+                  width="28"
+                  height="28"
+                />
+              </span>
+              Claude
             </div>
             <div className="platform-name">
-              <span className="platform-icon gemini-icon">✦</span>Gemini
+              <span className="platform-mark">
+                <img
+                  className="platform-logo gemini-logo"
+                  src="/platform-logos/gemini.png"
+                  alt=""
+                  width="32"
+                  height="32"
+                />
+              </span>
+              Gemini
             </div>
             <div className="platform-name">
-              <span className="platform-icon perplexity-icon">⌘</span>Perplexity
+              <span className="platform-mark">
+                <img
+                  className="platform-logo perplexity-logo"
+                  src="/platform-logos/perplexity.svg"
+                  alt=""
+                  width="44"
+                  height="46"
+                />
+              </span>
+              Perplexity
             </div>
           </div>
           <p>Browser integrations in development. Compatibility testing is underway.</p>

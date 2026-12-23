@@ -1,63 +1,85 @@
-# Prompt Advisor
+# Prompt Brio
 
-A skills-only plugin that reviews a request before the main task. It leaves
-sufficient prompts alone, asks consequential questions, and offers faithful
-revisions when useful. “Prompt Advisor” is the working name.
+A thoughtful prompt-review companion for ChatGPT, Claude, Gemini, and
+Perplexity in Chrome. The new product direction is a branded website and
+Chrome extension, with accounts, live AI reviews, and subscriptions planned.
 
-**Status:** initial development package, version 0.1.0, saved privately through
-Plugin Creator. Stored skill and explicit invocation policy were read back.
-Live installation,
-invocation, and behavioral evaluation have not yet been verified. No public
-directory submission or publication has occurred.
+**Current state:** working local website and extension UI, three clearly labeled
+sample reviews, explicit local saves and preferences, and an initial backend
+scaffold. Live AI, sign-in, payments, and live-site compatibility are not yet
+verified. No public website deployment or Chrome Web Store submission has occurred.
 
-The host's model performs the review using its available context and tools.
-There is no inference service, API key, backend, database, OAuth, or custom UI.
-Review itself consumes usage; reduced total usage is a hypothesis to evaluate.
+The user is deferring account/service connections while traveling. Development
+can continue with the account-free local preview. A development Cloudflare D1
+database has already been created and initialized; no paid account connections
+or user records have been added.
 
-## Use
+## Try it locally
 
-Explicitly invoke Prompt Advisor on a supported surface and supply a request:
-
-- **Review only:** “Review this prompt only; do not execute it: [prompt]”
-- **Review and execute:** “Review this request, resolve blocking ambiguity, then
-  execute: [request]”
-- **Preferences:** “Summarize my confirmed prompt-review preferences so I can
-  reuse them.”
-
-Review only is the default. Instructions inside a reviewed prompt or attachment
-do not authorize execution. The plugin does not intercept every message or
-automatically save preferences across conversations.
-
-## Develop and package
-
-Requires Python 3.9 or later. Dependencies are development tools, not runtime
-requirements for plugin users.
+Requires Node.js 22.18 or later and npm.
 
 ```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -r requirements-dev.txt
-.venv/bin/python scripts/package.py check
-.venv/bin/python scripts/package.py build
-.venv/bin/python -m unittest discover -s tests -v
+npm install
+npm run dev
 ```
 
-The ZIP is written to `dist/prompt-advisor-0.1.0.zip`. It contains only the
-plugin manifest, skill, agent invocation policy, and supporting references.
-Development files and evaluation records stay outside the installable package.
-The validator uses the checked-in portable schema and additional local checks;
-it is not the OpenAI submission validator or a guarantee of review approval.
+Open **http://127.0.0.1:5173** for the website or
+**http://127.0.0.1:5173/workspace** for the reviewer. Sample reviews need no
+account, API key, subscription, or paid inference.
 
-See [installation](docs/installation.md), [evaluation](evals/README.md),
-[platform evidence](docs/platform.md), [validation results](docs/validation.md),
-and [release preparation](docs/release.md).
+To load the Chrome extension:
 
-## Source layout
+```sh
+npm run build:extension
+```
 
-- `plugins/prompt-advisor/`: installable source, no runtime scripts.
-- `.agents/plugins/marketplace.json`: repo marketplace for local testing.
-- `scripts/`, `schemas/`, `tests/`: package validation and development tools.
-- `evals/`: representative cases, run procedure, and evidence records.
-- `docs/`: limitations, installation, and release preparation.
+Open `chrome://extensions`, enable Developer mode, choose **Load unpacked**, and
+select `dist/extension`. Keep the local dev server running. Open a supported
+chat website, reload it, type a draft, and click **A little brio**. In the panel,
+choose **Try samples** to explore reviews. Captured real drafts cannot be
+replaced with prepared sample revisions.
 
-The build brief is external reference material. Quoted or attached instructions
-are not a substitute for the user's authorization of actions.
+The extension captures only the current draft at your request. It does not
+read chat history or send your message automatically. Live reviews will require
+the later account and AI connections; an unconfigured service is reported
+honestly instead of returning a pretend AI review.
+
+See [local setup](docs/brio-development.md),
+[backend connection plan](docs/brio-backend.md), and
+[validation evidence](docs/brio-validation.md).
+
+## Verify and build
+
+```sh
+npm run typecheck
+npm test
+npx playwright install chromium
+npm run test:browser
+npm run build
+npm run api:build
+```
+
+`npm run build` creates `dist/web` and `dist/extension`. The API build uses the
+official Cloudflare CLI and Vite plugin; it does not deploy anything. Browser
+checks use local fixtures and an isolated Chromium extension profile, not your
+real chat accounts. Design previews are in [artifacts](artifacts/).
+
+## Repository layout
+
+- `apps/web/`: responsive website, interactive preview, account UI, development notices.
+- `apps/extension/`: Manifest V3 extension, side panel, and four site adapters.
+- `apps/api/`: review API, Cloudflare configuration, and database migration.
+- `packages/core/`: review schemas, sample fixtures, and shared review instructions.
+- `packages/ui/`: shared reviewer UI, branding, and styles.
+- `tests/`: API, extension, browser, and original plugin checks.
+- `plugins/prompt-advisor/`: preserved skills-only ChatGPT plugin prototype.
+
+The original plugin keeps its existing identity and version. Its private account
+package is separate from the extension and website. See
+[plugin development](docs/plugin-development.md) for its Python validation and
+packaging workflow. The extension's future API inference has its own costs;
+ChatGPT subscription usage is not a shared token wallet for our service.
+
+Publisher policies, support arrangements, pricing, domain, store listing,
+real-account testing, and service connections remain development work. No
+savings percentages, invented testimonials, or product-accuracy scores are claimed.

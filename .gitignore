@@ -4,3 +4,15 @@ __pycache__/
 .DS_Store
 dist/
 evals/runs/*.local.json
+.tools/
+node_modules/
+**/dist/
+.env
+.env.*
+!.env.example
+**/.dev.vars
+.cloudflare/
+.cf/
+.wrangler/
+playwright-report/
+test-results/

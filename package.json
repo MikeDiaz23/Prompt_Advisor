@@ -1,0 +1,51 @@
+{
+  "name": "prompt-brio",
+  "version": "0.2.0",
+  "private": true,
+  "workspaces": [
+    "apps/api"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "node --import tsx scripts/dev.ts",
+    "dev:web": "vite --config apps/web/vite.config.ts",
+    "build": "npm run build:web && npm run build:extension",
+    "build:web": "vite build --config apps/web/vite.config.ts",
+    "build:extension": "node --import tsx scripts/build-extension.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "test:browser": "npm run build:extension && playwright test",
+    "api:dev": "npm run dev --workspace prompt-brio-api",
+    "api:build": "npm run build --workspace prompt-brio-api",
+    "preview:screenshots": "node --import tsx scripts/capture-preview.ts",
+    "format:check": "prettier --check apps packages scripts/*.ts tests/**/*.ts package.json tsconfig.json playwright.config.ts .prettierrc.json"
+  },
+  "dependencies": {
+    "@clerk/backend": "^3.41.0",
+    "lucide-react": "^1.96.0",
+    "openai": "^7.82.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "stripe": "^23.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.2.3",
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "@playwright/test": "^1.66.1",
+    "@types/chrome": "^0.3.10",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "cf": "^1.4.0",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}

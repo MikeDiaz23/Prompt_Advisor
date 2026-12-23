@@ -1,0 +1,15 @@
+{
+  "name": "prompt-brio-api",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "cf": "^1.4.0",
+    "@cloudflare/vite-plugin": "^2.0.0",
+    "vite": "^8.4.5"
+  },
+  "scripts": {
+    "dev": "cf dev --mode development",
+    "build": "cf build",
+    "deploy": "cf deploy"
+  }
+}

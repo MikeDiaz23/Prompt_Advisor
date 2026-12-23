@@ -14,8 +14,10 @@ Next preparation decisions, in order:
 1. Confirm the working name and intended verified individual or business
    publisher. Choose supported countries and confirm whether payments or
    purchases are involved. No payment mechanism is implemented.
-2. Supply or prepare public website, support, privacy-policy, and terms pages.
-   Confirm actual data and support practices before drafting policies. Verify
+2. Decide whether to add public website, support, privacy-policy, and terms pages.
+   These URLs are optional for the current skills-only public submission path;
+   the commercial extension has separate privacy/disclosure requirements.
+   Confirm actual data and support practices before drafting policies. If supplied, verify
    all four destinations and write them into the interface metadata. A repository
    URL is not automatically a completed policy or support page.
 3. Create and inspect a final icon. Proposed direction: a simple speech bubble

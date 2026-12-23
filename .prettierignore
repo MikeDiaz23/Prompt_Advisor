@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.tools/
+.venv/
+**/.cloudflare/
+**/.wrangler/
+package-lock.json
+artifacts/

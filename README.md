@@ -44,7 +44,8 @@ read chat history or send your message automatically. Live reviews will require
 the later account and AI connections; an unconfigured service is reported
 honestly instead of returning a pretend AI review.
 
-See [container/layout review](docs/layout-review.md),
+See [interactive illustrations](docs/interactive-illustrations.md),
+[container/layout review](docs/layout-review.md),
 [website design system](docs/design-system.md),
 [shared page entrances](docs/page-motion.md),
 [website pages and SEO setup](docs/seo-pages.md),

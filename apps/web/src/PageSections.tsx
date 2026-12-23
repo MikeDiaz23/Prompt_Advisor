@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight, Check, Feather, Plus, Sparkles, X } from 'lucide-react';
 import { Spark } from '../../../packages/ui/Brand';
+import { BrioCompanion } from './BrioCompanion';
 
 export function HowSection() {
   return (
@@ -85,12 +86,7 @@ export function WhySection() {
     <section className="manifesto" id="made-for-you">
       <div className="page-width manifesto-inner">
         <div className="manifesto-art">
-          <div className="large-spark-wrap">
-            <Spark />
-            <span className="spark-orbit orbit-one">a little wit</span>
-            <span className="spark-orbit orbit-two">a clear direction</span>
-            <span className="spark-orbit orbit-three">still your voice</span>
-          </div>
+          <BrioCompanion />
         </div>
         <div className="manifesto-copy">
           <span className="eyebrow">A helper with a light touch</span>

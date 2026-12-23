@@ -1,0 +1,219 @@
+.brio-companion {
+  --face-color: #fffaf0;
+  width: 100%;
+  aspect-ratio: 1;
+  position: relative;
+  min-width: 0;
+}
+.companion-button {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  justify-items: center;
+  gap: 0.25rem;
+  padding: 0.75rem 1rem 0.875rem;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.companion-button:hover {
+  background: #ffffff24;
+}
+.companion-button:focus-visible {
+  outline: 3px solid var(--coral);
+  outline-offset: 4px;
+}
+.companion-stage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  pointer-events: none;
+}
+.companion-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.companion-shadow {
+  fill: #cdd7bf;
+}
+.companion-shape {
+  fill: var(--coral);
+  stroke: var(--coral);
+  stroke-width: 2;
+}
+.companion-tilt {
+  transform-origin: 100px 100px;
+  transform: translate(var(--companion-x, 0px), var(--companion-y, 0px))
+    rotate(var(--companion-tilt, 0deg));
+  transition: transform 180ms ease-out;
+}
+.companion-welcome,
+.companion-react {
+  transform-origin: 100px 105px;
+}
+.companion-face {
+  transform: translate(var(--face-x, 0px), var(--face-y, 0px));
+  transition: transform 180ms ease-out;
+}
+.eye-dot {
+  fill: var(--face-color);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.eye-curve {
+  stroke: var(--face-color);
+  stroke-width: 5;
+  stroke-linecap: round;
+  opacity: 0;
+}
+.companion-smile {
+  stroke: var(--face-color);
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.companion-grin {
+  fill: var(--face-color);
+  opacity: 0;
+}
+.companion-cheek {
+  fill: #f0ae92;
+  opacity: 0;
+}
+.eye-dot,
+.eye-curve,
+.companion-smile,
+.companion-grin,
+.companion-cheek {
+  transition: opacity 140ms ease;
+}
+[data-expression='wink-right'] .companion-eye-right .eye-dot,
+[data-expression='wink-left'] .companion-eye-left .eye-dot,
+[data-expression='delighted'] .eye-dot,
+[data-expression='delighted'] .companion-smile {
+  opacity: 0;
+}
+[data-expression='wink-right'] .companion-eye-right .eye-curve,
+[data-expression='wink-left'] .companion-eye-left .eye-curve,
+[data-expression='delighted'] .eye-curve,
+[data-expression='delighted'] .companion-grin {
+  opacity: 1;
+}
+[data-expression='delighted'] .companion-cheek {
+  opacity: 0.75;
+}
+.companion-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 100%;
+  padding: 0.375rem 0.875rem;
+  border: 1px solid #9ba88d;
+  border-radius: 2rem;
+  background: #f8faf3;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-weight: 500;
+  color: #43513b;
+}
+.companion-button:hover .companion-label {
+  border-color: var(--coral);
+  color: var(--coral);
+}
+.brio-companion[data-intro='playing'][data-in-view='true'] .companion-welcome {
+  animation: companion-hello 2400ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+.brio-companion[data-intro='playing'][data-in-view='true'] .eye-dot {
+  animation: companion-blink 2400ms ease both;
+}
+.companion-react {
+  animation: companion-pop 600ms cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.brio-companion-compact {
+  width: 5.5rem;
+  flex: 0 0 5.5rem;
+}
+.brio-companion-compact .companion-button {
+  padding: 0.25rem;
+  grid-template-rows: minmax(0, 1fr);
+}
+.brio-companion-compact .companion-label {
+  display: none;
+}
+@keyframes companion-hello {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  20% {
+    transform: translateY(-4px) rotate(-6deg);
+  }
+  42% {
+    transform: translateY(-2px) rotate(5deg);
+  }
+  66% {
+    transform: translateY(0) rotate(-2deg);
+  }
+}
+@keyframes companion-blink {
+  0%,
+  44%,
+  52%,
+  100% {
+    transform: scaleY(1);
+  }
+  47%,
+  49% {
+    transform: scaleY(0.12);
+  }
+}
+@keyframes companion-pop {
+  0%,
+  100% {
+    transform: scale(1) rotate(0);
+  }
+  35% {
+    transform: scale(1.025) rotate(-4deg);
+  }
+  65% {
+    transform: scale(1) rotate(2deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brio-companion *,
+  .brio-companion *::before,
+  .brio-companion *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .companion-tilt,
+  .companion-face {
+    transform: none !important;
+  }
+}
+@media (forced-colors: active) {
+  .brio-companion {
+    --face-color: Canvas;
+  }
+  .companion-shape {
+    fill: CanvasText;
+    stroke: CanvasText;
+  }
+  .companion-shadow {
+    fill: GrayText;
+  }
+  .companion-label {
+    color: ButtonText;
+    background: ButtonFace;
+    border-color: ButtonText;
+  }
+  .companion-button:focus-visible {
+    outline-color: Highlight;
+  }
+}

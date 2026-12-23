@@ -51,3 +51,12 @@ shrinking. Let text wrap and grid columns stack under enlarged text. Check
 individual containers as well as whole-page scroll width with `audit:layout`
 and the layout browser tests. Do not conceal meaningful text with clipping or
 reduce text sizes to make an overflow report pass.
+
+## Illustrated banners
+
+Illustrations in marketing banners should have a thoughtful animated and
+interactive treatment rather than remain static. Reuse `BrioCompanion` for
+character-led banners: bounded one-time greetings, varied hover/focus/tap
+expressions, and subtle pointer response. Keep the brand wordmark quiet.
+Preserve keyboard access and instant expression changes under reduced motion.
+Avoid endless decorative loops; keep artwork and labels inside their container.

@@ -15,7 +15,9 @@ the shared UI/accessibility styles and before the progressive-motion styles.
 - Warm ivory backgrounds, white product surfaces, quiet borders, and restrained
   shadows establish depth. Coral remains the primary action color.
 - The mark is a simple rounded asterisk. The favicon and shared wordmark use
-  the same form. Floating slogans and extra hero decorations were removed.
+  the same form. The filled star in illustrated banners is a separate
+  [interactive companion](interactive-illustrations.md). Floating slogans and
+  extra hero decorations were removed.
 - The preview has a consistent identity bar, legible drafting/result regions,
   and stable outcome frames. Primary, secondary, and example-selection actions
   have distinct treatments.

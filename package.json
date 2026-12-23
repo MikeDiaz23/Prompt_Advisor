@@ -25,7 +25,8 @@
     "format:check": "prettier --check apps packages scripts/*.ts tests/**/*.ts package.json tsconfig.json playwright.config.ts .prettierrc.json",
     "preview:web": "node --import tsx scripts/serve-web-preview.ts",
     "preview:motion": "node --import tsx scripts/capture-motion.ts",
-    "audit:layout": "node --import tsx scripts/audit-layout.ts"
+    "audit:layout": "node --import tsx scripts/audit-layout.ts",
+    "preview:companion": "node --import tsx scripts/capture-companion.ts"
   },
   "dependencies": {
     "@clerk/backend": "^3.41.0",

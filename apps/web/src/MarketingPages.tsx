@@ -1,7 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { Nav, Footer } from './SiteChrome';
 import { HowSection, WhySection, PlansSection, FaqSection } from './PageSections';
-import { Spark } from '../../../packages/ui/Brand';
+import { BrioCompanion } from './BrioCompanion';
 import { platforms, guides } from './content';
 
 function LinkCard({
@@ -135,7 +135,7 @@ function PageIntro({ eyebrow, title, intro }: { eyebrow: string; title: string; 
 function NextStep() {
   return (
     <section className="editorial-next">
-      <Spark />
+      <BrioCompanion compact />
       <div>
         <h2>A little practice?</h2>
         <p>Explore three prepared reviews. No sign-up needed.</p>

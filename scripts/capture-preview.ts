@@ -15,6 +15,7 @@ try {
   await page.screenshot({ path: 'artifacts/prompt-brio-hero.png' });
   for (const [route, name] of [
     ['/integrations', 'integrations'],
+    ['/why-brio', 'why-brio'],
     ['/for/claude', 'claude-landing'],
     ['/guides/write-better-ai-prompts', 'guide'],
     ['/pricing', 'pricing'],

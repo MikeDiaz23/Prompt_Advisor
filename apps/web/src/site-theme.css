@@ -1164,3 +1164,31 @@ p {
   max-width: 100%;
   overflow-wrap: anywhere;
 }
+/* Text enlargement should reflow the page rather than consume its gutters. */
+.platform-page-meta {
+  flex-wrap: wrap;
+}
+.example-pair > div {
+  min-width: 0;
+}
+.editorial-card .eyebrow {
+  flex-wrap: wrap;
+}
+@media (max-width: 620px) {
+  .page-width {
+    width: calc(100% - 40px);
+  }
+  .site-nav {
+    width: calc(100% - 24px);
+  }
+  .brand {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
+  .brand > span {
+    max-width: 100%;
+  }
+  .example-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

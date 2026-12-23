@@ -12,10 +12,14 @@ other routes.
 ## Motion and performance
 
 Mouse coordinates are normalized and eased toward a bounded target using a
-180ms time constant. The maximum translation is 28px horizontally and 20px
+180ms time constant. The maximum translation is 180px horizontally and 120px
 vertically; the cyan layer moves by a smaller inverse amount. Rendering uses
 transform changes on prepainted gradients, without a canvas, shader, animation
 library, or React state updates for each pointer move.
+
+The color fields are concentrated enough to see around the preview. The larger
+travel replaces the original 28px/20px drift, which was difficult to perceive.
+Peak tint opacity is unchanged, preserving the existing contrast bound.
 
 Animation frames stop once the target is reached. Leaving the window lets the
 wash return gently to neutral; tabbing, window blur, a hidden document, inert
@@ -31,9 +35,9 @@ about 4.77:1 for muted text, 4.65:1 for violet text, and over 13:1 for the main 
 The actual radial peaks are separated; the bound assumes both are fully
 superimposed. Text-bearing cards keep their opaque backgrounds.
 
-The layout audit reports no overflow in 108 cases. All 90 browser checks pass,
-including reduced motion, pointer easing, touch access, static HTML, extension,
-and progressive entrances. The 25 accessibility scans report no violations;
+The palette refresh passed all 90 browser checks and 108 layout audit cases.
+The more visible wash passes 15 focused ambient/demo/layout checks, including
+reduced motion, pointer easing, touch access, and static HTML. The 25 accessibility scans report no violations;
 the voice banner's violet-to-cyan gradient requires manual contrast review,
 recorded in `docs/color-system.md`. Build, type, format, and whitespace checks pass.
 

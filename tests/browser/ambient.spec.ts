@@ -18,15 +18,18 @@ test('the tonal wash eases toward the pointer, stays bounded, and then rests', a
   await page.clock.runFor(120);
   const interim = await wash.evaluate((e) => parseFloat(e.style.getPropertyValue('--wash-x')));
   expect(interim).toBeGreaterThan(0);
-  expect(interim).toBeLessThan(28);
+  expect(interim).toBeLessThan(180);
   await page.clock.runFor(2000);
   await expect(wash).toHaveAttribute('data-moving', 'false');
   expect(
     await wash.evaluate((e) => Math.abs(parseFloat(e.style.getPropertyValue('--wash-x')))),
-  ).toBeLessThanOrEqual(28);
+  ).toBeLessThanOrEqual(180);
+  expect(
+    await wash.evaluate((e) => parseFloat(e.style.getPropertyValue('--wash-x'))),
+  ).toBeGreaterThan(150);
   expect(
     await wash.evaluate((e) => Math.abs(parseFloat(e.style.getPropertyValue('--wash-y')))),
-  ).toBeLessThanOrEqual(20);
+  ).toBeLessThanOrEqual(120);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.evaluate(() =>
     window.dispatchEvent(

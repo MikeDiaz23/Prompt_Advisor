@@ -15,8 +15,8 @@ export function AmbientBackdrop() {
     const allowed = () =>
       !reduced.matches && pointer.matches && !document.hidden && !node.closest('[inert]');
     const paint = () => {
-      node.style.setProperty('--wash-x', `${(current.x * 28).toFixed(3)}px`);
-      node.style.setProperty('--wash-y', `${(current.y * 20).toFixed(3)}px`);
+      node.style.setProperty('--wash-x', `${(current.x * 180).toFixed(3)}px`);
+      node.style.setProperty('--wash-y', `${(current.y * 120).toFixed(3)}px`);
     };
     const stop = () => {
       cancelAnimationFrame(frame);
@@ -27,7 +27,7 @@ export function AmbientBackdrop() {
     };
     const tick = (now: number) => {
       if (!allowed()) {
-        stop();
+        preference();
         return;
       }
       const elapsed = previous ? Math.min(now - previous, 64) : 16;
@@ -48,7 +48,11 @@ export function AmbientBackdrop() {
       frame = requestAnimationFrame(tick);
     };
     const move = (event: PointerEvent) => {
-      if (event.pointerType !== 'mouse' || !allowed()) return;
+      if (event.pointerType !== 'mouse') return;
+      // Reconcile preferences on input too, if a browser delays its media event.
+      const mode = reduced.matches || !pointer.matches ? 'static' : 'pointer';
+      if (node.dataset.mode !== mode) preference();
+      if (!allowed()) return;
       target = {
         x: Math.max(-1, Math.min(1, (event.clientX / innerWidth) * 2 - 1)),
         y: Math.max(-1, Math.min(1, (event.clientY / innerHeight) * 2 - 1)),

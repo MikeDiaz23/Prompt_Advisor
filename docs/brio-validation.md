@@ -31,3 +31,7 @@ policies, Chrome review, and measurable cost or time savings.
 
 Screenshots in `artifacts/` show the locally rendered design. Prepared sample
 reviews are illustrative, not outputs from a live AI provider.
+
+The animated hero adds four focused browser checks for playback, pause/replay,
+no API calls, alternative sample outcomes, reduced motion, and stable layout.
+See [hero walkthrough](hero-demo.md) for behavior and the recorded UI preview.

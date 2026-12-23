@@ -22,7 +22,7 @@ import {
 } from 'lucide-react';
 import { Brand, Spark } from '../../../packages/ui/Brand';
 import { Workspace } from '../../../packages/ui/Workspace';
-import { samples } from '../../../packages/core/review';
+import { HeroDemo } from './HeroDemo';
 
 const localStore = {
   async load() {
@@ -142,97 +142,6 @@ function Nav({ account }: { account: () => void }) {
   );
 }
 
-function HeroPreview() {
-  const [active, setActive] = useState(0);
-  const [show, setShow] = useState(true);
-  const sample = samples[active];
-  return (
-    <div className="hero-preview">
-      <div className="preview-titlebar">
-        <span className="window-dots">
-          <i />
-          <i />
-          <i />
-        </span>
-        <span>A LITTLE BRIO IN YOUR CHAT</span>
-        <span className="tiny-lock">
-          <ShieldCheck size={12} />
-        </span>
-      </div>
-      <div className="preview-content">
-        <div className="preview-chat-label">
-          <span className="chat-mark">✳</span> Your next good idea <span>Sample preview</span>
-        </div>
-        <div className="preview-draft">{sample.prompt}</div>
-        <div className="review-divider">
-          <span />
-          <button onClick={() => setShow(!show)}>
-            <Sparkles size={13} /> {show ? 'A little brio, added' : 'Review this sample'}{' '}
-            <ChevronDown size={12} />
-          </button>
-          <span />
-        </div>
-        {show && (
-          <div className="mini-result">
-            <div className="mini-result-heading">
-              <Spark />
-              <div>
-                <strong>
-                  {sample.review.status === 'ready'
-                    ? 'Already a great ask.'
-                    : sample.review.status === 'clarify'
-                      ? 'Let’s find the right question.'
-                      : 'Same idea. Clearer direction.'}
-                </strong>
-                <span>Your voice stays. The guesswork goes.</span>
-              </div>
-            </div>
-            <p>
-              {sample.review.revisedPrompt ||
-                (sample.review.status === 'ready'
-                  ? sample.prompt
-                  : sample.review.questions.join('\n\n'))}
-            </p>
-            <div className="mini-result-footer">
-              <span>
-                <Check size={12} />{' '}
-                {sample.review.status === 'clarify'
-                  ? 'Only the questions that matter'
-                  : 'Your intent, intact'}
-              </span>
-              <a href="/workspace">
-                Try it yourself
-                <ArrowUpRight size={12} />
-              </a>
-            </div>
-          </div>
-        )}
-        <div className="preview-switcher">
-          {['A little structure', 'A better question', 'Already enough'].map((label, index) => (
-            <button
-              key={label}
-              onClick={() => {
-                setActive(index);
-                setShow(true);
-              }}
-              className={active === index ? 'active' : ''}
-            >
-              <span />
-              {label}
-            </button>
-          ))}
-        </div>
-      </div>
-      <div className="preview-sticker sticker-round">
-        Your ideas.
-        <br />
-        <em>With oomph.</em>
-        <Spark />
-      </div>
-    </div>
-  );
-}
-
 function Landing({ account }: { account: () => void }) {
   const [faq, setFaq] = useState<number | null>(0);
   const faqs = [
@@ -309,7 +218,7 @@ function Landing({ account }: { account: () => void }) {
           <div className="hero-art">
             <div className="art-dot-grid" />
             <div className="orbit-word">a thought, well put.</div>
-            <HeroPreview />
+            <HeroDemo />
             <div className="floating-note">
               <span>✦</span> A sidekick, not a scriptwriter.
             </div>

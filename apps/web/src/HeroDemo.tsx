@@ -202,12 +202,12 @@ export function HeroDemo() {
       aria-describedby="hero-demo-description"
     >
       <p id="hero-demo-description" className="sr-only">
-        Illustrative sample, with no AI call. Watch a draft get reviewed, then choose whether to use
+        Prepared example, with no AI call. Watch a draft get reviewed, then choose whether to use
         the revision. Switch examples, pause the animation, or replay it. Brio never sends the
         message. With reduced motion, click Review and Use to step through.
       </p>
       <div className="preview-titlebar">
-        <span>Sample demo</span>{' '}
+        <span>Brio in action</span>{' '}
         <div className="demo-controls">
           <span className="sr-only">
             {reducedMotion ? 'Click through at your pace' : 'Animated example · no AI call'}

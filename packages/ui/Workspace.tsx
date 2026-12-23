@@ -400,9 +400,7 @@ export function Workspace({
                 )}
               </span>
               <div>
-                <span className="eyebrow">
-                  {result.source === 'sample' ? 'ILLUSTRATIVE SAMPLE' : 'PROMPT REVIEW'}
-                </span>
+                <span className="eyebrow">PROMPT REVIEW</span>
                 <h2>{label}</h2>
               </div>
             </div>

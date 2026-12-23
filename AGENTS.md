@@ -43,3 +43,11 @@ existing readability, enlarged-text reflow, keyboard access, and shared motion.
 Use sentence case for labels, badges, eyebrow text, and UI headings. Do not
 force uppercase in CSS or transform platform names with `toUpperCase()`.
 Preserve proper brand names and standard acronyms such as AI, API, and ARR.
+
+## Container safety
+
+Size number markers and badges relative to their text and keep them from
+shrinking. Let text wrap and grid columns stack under enlarged text. Check
+individual containers as well as whole-page scroll width with `audit:layout`
+and the layout browser tests. Do not conceal meaningful text with clipping or
+reduce text sizes to make an overflow report pass.

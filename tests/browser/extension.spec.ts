@@ -1,5 +1,6 @@
 import { test, expect, chromium } from '@playwright/test';
 import path from 'node:path';
+import { findLayoutIssues } from '../../scripts/layout-checks';
 import AxeBuilder from '@axe-core/playwright';
 
 test('unpacked extension loads and captures only the requested draft', async () => {
@@ -63,6 +64,7 @@ test('unpacked extension loads and captures only the requested draft', async () 
           .analyze()
       ).violations,
     ).toEqual([]);
+    expect(await panel.evaluate(findLayoutIssues)).toEqual([]);
     expect(errors).toEqual([]);
   } finally {
     await context.close();

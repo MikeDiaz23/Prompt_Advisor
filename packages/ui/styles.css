@@ -572,34 +572,6 @@ em {
   background: #8e9c7b;
   border-color: #8e9c7b;
 }
-.preview-sticker {
-  position: absolute;
-  right: -28px;
-  bottom: -21px;
-  background: #e8b759;
-  width: 97px;
-  height: 97px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  transform: rotate(12deg);
-  font-size: 1rem;
-  line-height: 1.3;
-  font-weight: 600;
-  border: 1px solid #dbaa50;
-  box-shadow: 0 3px 10px #292e2910;
-}
-.preview-sticker em {
-  font-size: 1.0625rem;
-}
-.preview-sticker svg {
-  width: 19px;
-  height: 19px;
-  margin-top: 4px;
-  color: #7b542e;
-}
 .floating-note {
   position: relative;
   display: flex;
@@ -1239,15 +1211,6 @@ em {
   .hero-description {
     font-size: 1rem;
   }
-  .preview-sticker {
-    right: -15px;
-    width: 82px;
-    height: 82px;
-    font-size: 1rem;
-  }
-  .preview-sticker em {
-    font-size: 1rem;
-  }
   .hand-note {
     right: 25px;
   }
@@ -1600,20 +1563,6 @@ em {
   }
   .preview-switcher button {
     font-size: 1rem;
-  }
-  .preview-sticker {
-    width: 72px;
-    height: 72px;
-    right: -10px;
-    bottom: -25px;
-    font-size: 1rem;
-  }
-  .preview-sticker em {
-    font-size: 1rem;
-  }
-  .preview-sticker svg {
-    width: 15px;
-    height: 15px;
   }
   .orbit-word {
     font-size: 1rem;

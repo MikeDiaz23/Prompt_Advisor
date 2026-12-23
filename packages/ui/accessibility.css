@@ -160,9 +160,6 @@ textarea::placeholder {
 .orbit-word,
 .floating-note,
 .spark-orbit,
-.preview-sticker {
-  transform: none;
-}
 .hero-preview {
   transform: none;
 }
@@ -612,9 +609,6 @@ textarea::placeholder {
 }
 .hero-demo .demo-waiting em {
   font-size: 1.25rem;
-}
-.hero-demo .preview-sticker {
-  display: none;
 }
 .hero-demo .demo-pointer-review {
   top: 1.5rem;

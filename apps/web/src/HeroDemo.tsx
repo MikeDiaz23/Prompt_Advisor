@@ -420,12 +420,6 @@ export function HeroDemo() {
           ))}
         </div>
       </div>
-      <div className="preview-sticker sticker-round">
-        Your ideas.
-        <br />
-        <em>With oomph.</em>
-        <Spark />
-      </div>
     </div>
   );
 }

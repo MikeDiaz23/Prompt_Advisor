@@ -462,7 +462,7 @@ p {
 }
 .site-footer {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
   gap: 3rem;
   padding-block: 4rem 1.5rem;
   align-items: start;
@@ -486,7 +486,7 @@ p {
 }
 .footer-links {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
   gap: 1.5rem;
   min-width: 0;
 }
@@ -1027,7 +1027,7 @@ p {
     padding-top: 3rem;
   }
   .footer-links {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
     gap: 2rem 1rem;
   }
   .site-footer nav h2 {
@@ -1146,4 +1146,21 @@ p {
 .sample-chips > span {
   text-transform: none;
   letter-spacing: 0.015em;
+}
+
+/* Let enlarged content determine the number of columns, rather than overflow. */
+.plan-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+}
+.plan-card {
+  min-width: 0;
+  max-width: 100%;
+}
+.plan-badge {
+  max-width: 100%;
+  white-space: normal;
+}
+.site-footer nav a {
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }

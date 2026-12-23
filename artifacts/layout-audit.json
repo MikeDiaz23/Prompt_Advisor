@@ -1,0 +1,532 @@
+{
+  "date": "2026-12-23",
+  "checks": [
+    {
+      "route": "/",
+      "width": 320,
+      "issues": []
+    },
+    {
+      "route": "/how-it-works",
+      "width": 320,
+      "issues": []
+    },
+    {
+      "route": "/why-brio",
+      "width": 320,
+      "issues": []
+    },
+    {
+      "route": "/pricing",
+      "width": 320,
+      "issues": []
+    },
+    {
+      "route": "/integrations",
+      "width": 320,
+      "issues": []
+    },
+    {
+      "route": "/guides",
+      "width": 320,
+      "issues": []
+    },
+    {
+      "route": "/for/chatgpt",
+      "width": 320,
+      "issues": []
+    },
+    {
+      "route": "/for/claude",
+      "width": 320,
+      "issues": []
+    },
+    {
+      "route": "/for/gemini",
+      "width": 320,
+      "issues": []
+    },
+    {
+      "route": "/for/perplexity",
+      "width": 320,
+      "issues": []
+    },
+    {
+      "route": "/guides/write-better-ai-prompts",
+      "width": 320,
+      "issues": []
+    },
+    {
+      "route": "/guides/when-to-ask-a-clarifying-question",
+      "width": 320,
+      "issues": []
+    },
+    {
+      "route": "/guides/keep-your-voice-in-ai-prompts",
+      "width": 320,
+      "issues": []
+    },
+    {
+      "route": "/extension",
+      "width": 320,
+      "issues": []
+    },
+    {
+      "route": "/privacy",
+      "width": 320,
+      "issues": []
+    },
+    {
+      "route": "/terms",
+      "width": 320,
+      "issues": []
+    },
+    {
+      "route": "/workspace",
+      "width": 320,
+      "issues": []
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "route": "/how-it-works",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "route": "/why-brio",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "route": "/pricing",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "route": "/integrations",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "route": "/guides",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "route": "/for/chatgpt",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "route": "/for/claude",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "route": "/for/gemini",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "route": "/for/perplexity",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "route": "/guides/write-better-ai-prompts",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "route": "/guides/when-to-ask-a-clarifying-question",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "route": "/guides/keep-your-voice-in-ai-prompts",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "route": "/extension",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "route": "/privacy",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "route": "/terms",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "route": "/workspace",
+      "width": 390,
+      "issues": []
+    },
+    {
+      "route": "/",
+      "width": 768,
+      "issues": []
+    },
+    {
+      "route": "/how-it-works",
+      "width": 768,
+      "issues": []
+    },
+    {
+      "route": "/why-brio",
+      "width": 768,
+      "issues": []
+    },
+    {
+      "route": "/pricing",
+      "width": 768,
+      "issues": []
+    },
+    {
+      "route": "/integrations",
+      "width": 768,
+      "issues": []
+    },
+    {
+      "route": "/guides",
+      "width": 768,
+      "issues": []
+    },
+    {
+      "route": "/for/chatgpt",
+      "width": 768,
+      "issues": []
+    },
+    {
+      "route": "/for/claude",
+      "width": 768,
+      "issues": []
+    },
+    {
+      "route": "/for/gemini",
+      "width": 768,
+      "issues": []
+    },
+    {
+      "route": "/for/perplexity",
+      "width": 768,
+      "issues": []
+    },
+    {
+      "route": "/guides/write-better-ai-prompts",
+      "width": 768,
+      "issues": []
+    },
+    {
+      "route": "/guides/when-to-ask-a-clarifying-question",
+      "width": 768,
+      "issues": []
+    },
+    {
+      "route": "/guides/keep-your-voice-in-ai-prompts",
+      "width": 768,
+      "issues": []
+    },
+    {
+      "route": "/extension",
+      "width": 768,
+      "issues": []
+    },
+    {
+      "route": "/privacy",
+      "width": 768,
+      "issues": []
+    },
+    {
+      "route": "/terms",
+      "width": 768,
+      "issues": []
+    },
+    {
+      "route": "/workspace",
+      "width": 768,
+      "issues": []
+    },
+    {
+      "route": "/",
+      "width": 1024,
+      "issues": []
+    },
+    {
+      "route": "/how-it-works",
+      "width": 1024,
+      "issues": []
+    },
+    {
+      "route": "/why-brio",
+      "width": 1024,
+      "issues": []
+    },
+    {
+      "route": "/pricing",
+      "width": 1024,
+      "issues": []
+    },
+    {
+      "route": "/integrations",
+      "width": 1024,
+      "issues": []
+    },
+    {
+      "route": "/guides",
+      "width": 1024,
+      "issues": []
+    },
+    {
+      "route": "/for/chatgpt",
+      "width": 1024,
+      "issues": []
+    },
+    {
+      "route": "/for/claude",
+      "width": 1024,
+      "issues": []
+    },
+    {
+      "route": "/for/gemini",
+      "width": 1024,
+      "issues": []
+    },
+    {
+      "route": "/for/perplexity",
+      "width": 1024,
+      "issues": []
+    },
+    {
+      "route": "/guides/write-better-ai-prompts",
+      "width": 1024,
+      "issues": []
+    },
+    {
+      "route": "/guides/when-to-ask-a-clarifying-question",
+      "width": 1024,
+      "issues": []
+    },
+    {
+      "route": "/guides/keep-your-voice-in-ai-prompts",
+      "width": 1024,
+      "issues": []
+    },
+    {
+      "route": "/extension",
+      "width": 1024,
+      "issues": []
+    },
+    {
+      "route": "/privacy",
+      "width": 1024,
+      "issues": []
+    },
+    {
+      "route": "/terms",
+      "width": 1024,
+      "issues": []
+    },
+    {
+      "route": "/workspace",
+      "width": 1024,
+      "issues": []
+    },
+    {
+      "route": "/",
+      "width": 1440,
+      "issues": []
+    },
+    {
+      "route": "/how-it-works",
+      "width": 1440,
+      "issues": []
+    },
+    {
+      "route": "/why-brio",
+      "width": 1440,
+      "issues": []
+    },
+    {
+      "route": "/pricing",
+      "width": 1440,
+      "issues": []
+    },
+    {
+      "route": "/integrations",
+      "width": 1440,
+      "issues": []
+    },
+    {
+      "route": "/guides",
+      "width": 1440,
+      "issues": []
+    },
+    {
+      "route": "/for/chatgpt",
+      "width": 1440,
+      "issues": []
+    },
+    {
+      "route": "/for/claude",
+      "width": 1440,
+      "issues": []
+    },
+    {
+      "route": "/for/gemini",
+      "width": 1440,
+      "issues": []
+    },
+    {
+      "route": "/for/perplexity",
+      "width": 1440,
+      "issues": []
+    },
+    {
+      "route": "/guides/write-better-ai-prompts",
+      "width": 1440,
+      "issues": []
+    },
+    {
+      "route": "/guides/when-to-ask-a-clarifying-question",
+      "width": 1440,
+      "issues": []
+    },
+    {
+      "route": "/guides/keep-your-voice-in-ai-prompts",
+      "width": 1440,
+      "issues": []
+    },
+    {
+      "route": "/extension",
+      "width": 1440,
+      "issues": []
+    },
+    {
+      "route": "/privacy",
+      "width": 1440,
+      "issues": []
+    },
+    {
+      "route": "/terms",
+      "width": 1440,
+      "issues": []
+    },
+    {
+      "route": "/workspace",
+      "width": 1440,
+      "issues": []
+    },
+    {
+      "route": "/",
+      "width": 1280,
+      "textSize": "200% with increased spacing",
+      "issues": []
+    },
+    {
+      "route": "/how-it-works",
+      "width": 1280,
+      "textSize": "200% with increased spacing",
+      "issues": []
+    },
+    {
+      "route": "/why-brio",
+      "width": 1280,
+      "textSize": "200% with increased spacing",
+      "issues": []
+    },
+    {
+      "route": "/pricing",
+      "width": 1280,
+      "textSize": "200% with increased spacing",
+      "issues": []
+    },
+    {
+      "route": "/integrations",
+      "width": 1280,
+      "textSize": "200% with increased spacing",
+      "issues": []
+    },
+    {
+      "route": "/guides",
+      "width": 1280,
+      "textSize": "200% with increased spacing",
+      "issues": []
+    },
+    {
+      "route": "/for/chatgpt",
+      "width": 1280,
+      "textSize": "200% with increased spacing",
+      "issues": []
+    },
+    {
+      "route": "/for/claude",
+      "width": 1280,
+      "textSize": "200% with increased spacing",
+      "issues": []
+    },
+    {
+      "route": "/for/gemini",
+      "width": 1280,
+      "textSize": "200% with increased spacing",
+      "issues": []
+    },
+    {
+      "route": "/for/perplexity",
+      "width": 1280,
+      "textSize": "200% with increased spacing",
+      "issues": []
+    },
+    {
+      "route": "/guides/write-better-ai-prompts",
+      "width": 1280,
+      "textSize": "200% with increased spacing",
+      "issues": []
+    },
+    {
+      "route": "/guides/when-to-ask-a-clarifying-question",
+      "width": 1280,
+      "textSize": "200% with increased spacing",
+      "issues": []
+    },
+    {
+      "route": "/guides/keep-your-voice-in-ai-prompts",
+      "width": 1280,
+      "textSize": "200% with increased spacing",
+      "issues": []
+    },
+    {
+      "route": "/extension",
+      "width": 1280,
+      "textSize": "200% with increased spacing",
+      "issues": []
+    },
+    {
+      "route": "/privacy",
+      "width": 1280,
+      "textSize": "200% with increased spacing",
+      "issues": []
+    },
+    {
+      "route": "/terms",
+      "width": 1280,
+      "textSize": "200% with increased spacing",
+      "issues": []
+    },
+    {
+      "route": "/workspace",
+      "width": 1280,
+      "textSize": "200% with increased spacing",
+      "issues": []
+    }
+  ]
+}

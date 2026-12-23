@@ -2,6 +2,30 @@ import { test, expect } from '@playwright/test';
 import { findLayoutIssues } from '../../scripts/layout-checks';
 
 const character = '.manifesto-art .brio-companion';
+test('homepage keeps the voice banner alongside token benefits and its interactive character', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const banner = page.locator('#made-for-you');
+  await expect(banner.getByRole('heading', { name: 'Your voice isn’t a bug to fix.' })).toHaveCount(
+    1,
+  );
+  await expect(page.getByRole('heading', { name: /Less back-and-forth/ })).toHaveCount(1);
+  const root = banner.locator('.brio-companion');
+  const button = root.getByRole('button', { name: 'Say hello to Brio' });
+  await button.hover();
+  await expect(root).toHaveAttribute('data-expression', 'wink-right');
+  await page.mouse.move(0, 0);
+  await button.focus();
+  await page.keyboard.press('Enter');
+  await expect(root).toHaveAttribute('data-expression', 'delighted');
+  await expect(root.getByRole('status')).toHaveText('Brio looks delighted.');
+  await expect(banner.getByRole('link', { name: 'Meet your new sidekick' })).toHaveAttribute(
+    'href',
+    '/workspace',
+  );
+});
+
 test('banner character greets once when visible, then rests', async ({ page }) => {
   await page.clock.install();
   await page.goto('/why-brio');

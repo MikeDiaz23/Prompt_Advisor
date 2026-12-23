@@ -4,6 +4,7 @@ import { Spark } from '../../../packages/ui/Brand';
 import { Workspace } from '../../../packages/ui/Workspace';
 import { HeroDemo } from './HeroDemo';
 import { TokenValue } from './TokenValue';
+import { WhySection } from './PageSections';
 import { AmbientBackdrop } from './AmbientBackdrop';
 import { Nav, Footer } from './SiteChrome';
 import { MarketingPage, HomeExplore } from './MarketingPages';
@@ -200,6 +201,7 @@ function Landing({ account }: { account: () => void }) {
         </section>
 
         <TokenValue />
+        <WhySection />
         <HomeExplore />
         <section className="closing-section">
           <div className="page-width">

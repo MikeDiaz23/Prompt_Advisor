@@ -54,6 +54,9 @@ reduce text sizes to make an overflow report pass.
 
 ## Illustrated banners
 
+Preserve existing homepage sections when refining their illustration or interaction;
+adding a dedicated page does not authorize removing the homepage section.
+
 Illustrations in marketing banners should have a thoughtful animated and
 interactive treatment rather than remain static. Reuse `BrioCompanion` for
 character-led banners: bounded one-time greetings, varied hover/focus/tap

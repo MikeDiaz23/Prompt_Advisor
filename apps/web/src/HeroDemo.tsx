@@ -16,7 +16,20 @@ import { Spark } from '../../../packages/ui/Brand';
 import { samples } from '../../../packages/core/review';
 
 const scenes = [
-  { sample: samples[0], label: 'A little structure', title: 'Same idea. Clearer direction.' },
+  {
+    sample: {
+      ...samples[0],
+      prompt:
+        'Need an Orbit launch email. Freelance designers. Friendly. Under 150 words. Don’t invent features.',
+      review: {
+        ...samples[0].review,
+        revisedPrompt:
+          'Write a friendly launch email introducing Orbit to freelance designers. Keep it under 150 words. Do not invent features.',
+      },
+    },
+    label: 'A little structure',
+    title: 'Same idea. Clearer direction.',
+  },
   {
     sample: samples[1],
     label: 'A better question',
@@ -63,6 +76,7 @@ export function HeroDemo() {
   const [active, setActive] = useState(0);
   const [elapsed, setElapsed] = useState(() => (reducedMotion ? demoTiming.revealed : 0));
   const [paused, setPaused] = useState(false);
+  const [focused, setFocused] = useState(false);
   const [visible, setVisible] = useState(!document.hidden);
   const [inView, setInView] = useState(true);
   const card = useRef<HTMLDivElement>(null);
@@ -127,7 +141,7 @@ export function HeroDemo() {
   }, [reducedMotion]);
 
   useEffect(() => {
-    if (paused || reducedMotion || !visible || !inView) return;
+    if (paused || focused || reducedMotion || !visible || !inView) return;
     let frame = 0;
     let previous: number | undefined;
     const tick = (now: number) => {
@@ -148,7 +162,7 @@ export function HeroDemo() {
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [paused, reducedMotion, visible, inView]);
+  }, [paused, focused, reducedMotion, visible, inView]);
 
   function jump(time: number) {
     elapsedRef.current = time;
@@ -156,14 +170,14 @@ export function HeroDemo() {
   }
   function choose(index: number) {
     setActive(index);
-    jump(reducedMotion || paused ? demoTiming.revealed : 0);
+    jump(reducedMotion || paused || focused ? demoTiming.revealed : 0);
   }
   function replay() {
     jump(0);
     if (!reducedMotion) setPaused(false);
   }
   function reviewNow() {
-    jump(reducedMotion || paused ? demoTiming.revealed : demoTiming.review);
+    jump(reducedMotion || paused || focused ? demoTiming.revealed : demoTiming.review);
   }
   function usePrompt() {
     jump(demoTiming.complete);
@@ -174,7 +188,13 @@ export function HeroDemo() {
       className="hero-preview hero-demo"
       ref={card}
       data-phase={phase}
-      data-paused={paused || !visible || !inView}
+      data-paused={paused || focused || !visible || !inView}
+      onFocusCapture={(event) =>
+        setFocused(!(event.target as HTMLElement).closest('[data-playback-control]'))
+      }
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+      }}
       data-example={sample.id}
       role="region"
       aria-label="Animated Prompt Brio example"
@@ -186,23 +206,31 @@ export function HeroDemo() {
         message. With reduced motion, click Review and Use to step through.
       </p>
       <div className="preview-titlebar">
-        <span className="window-dots">
-          <i />
-          <i />
-          <i />
-        </span>
-        <span>A LITTLE BRIO IN YOUR CHAT</span>
-        <ShieldCheck size={12} />
+        <span>Sample demo</span>{' '}
+        <div className="demo-controls">
+          <span className="sr-only">
+            {reducedMotion ? 'Click through at your pace' : 'Animated example · no AI call'}
+          </span>
+          <div>
+            {!reducedMotion && (
+              <button
+                onClick={() => setPaused(!paused)}
+                data-playback-control
+                aria-label={paused ? 'Resume demo' : 'Pause demo'}
+              >
+                {paused ? <Play size={11} /> : <Pause size={11} />}
+                <span className="sr-only">{paused ? 'Resume' : 'Pause'}</span>
+              </button>
+            )}
+            <button onClick={replay} aria-label="Replay demo" data-playback-control>
+              <RotateCcw size={11} />
+              <span className="sr-only">Replay</span>
+            </button>
+          </div>
+        </div>
       </div>
       <div className="preview-content">
-        <div className="demo-heading">
-          <div className="preview-chat-label">
-            <Spark />
-            Your next good idea
-          </div>
-          <span className="demo-sample-label">ILLUSTRATIVE DEMO</span>
-        </div>
-        <div className="demo-steps" aria-label="Demo progress">
+        <div className="demo-steps sr-only" role="group" aria-label="Demo progress">
           {['Your draft', 'A little brio', 'Your choice'].map((label, index) => (
             <span
               key={label}
@@ -241,7 +269,7 @@ export function HeroDemo() {
           <button
             onClick={reviewNow}
             className={phase === 'reviewing' ? 'demo-review-active' : ''}
-            aria-label="Review this demo draft"
+            aria-label={`Review this demo draft: ${phase === 'reviewing' ? 'Finding the right shape…' : showingResult ? 'A little brio, added' : 'Give it a little brio'}`}
           >
             {phase === 'reviewing' ? (
               <LoaderCircle className="spin" size={13} />
@@ -385,26 +413,6 @@ export function HeroDemo() {
               {scene.label}
             </button>
           ))}
-        </div>
-        <div className="demo-controls">
-          <span>
-            {reducedMotion ? 'Click through at your pace' : 'Animated example · no AI call'}
-          </span>
-          <div>
-            {!reducedMotion && (
-              <button
-                onClick={() => setPaused(!paused)}
-                aria-label={paused ? 'Resume demo' : 'Pause demo'}
-              >
-                {paused ? <Play size={11} /> : <Pause size={11} />}
-                <span>{paused ? 'Resume' : 'Pause'}</span>
-              </button>
-            )}
-            <button onClick={replay} aria-label="Replay demo">
-              <RotateCcw size={11} />
-              <span>Replay</span>
-            </button>
-          </div>
         </div>
       </div>
       <div className="preview-sticker sticker-round">

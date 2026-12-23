@@ -29,9 +29,9 @@
   color: var(--coral);
 }
 .demo-sample-label {
-  font-size: 6px;
+  font-size: 1rem;
   letter-spacing: 0.8px;
-  color: #929b83;
+  color: #5a6050;
   white-space: nowrap;
 }
 .demo-steps {
@@ -44,8 +44,8 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 8px;
-  color: #9ca38f;
+  font-size: 1rem;
+  color: #5a5f52;
   transition: color 0.2s;
 }
 .demo-steps > span > span {
@@ -56,17 +56,17 @@
   height: 16px;
   border: 1px solid #dce1d1;
   border-radius: 50%;
-  font-size: 6px;
+  font-size: 1rem;
 }
 .demo-steps .current {
-  color: #9e634d;
+  color: #845141;
 }
 .demo-steps .current > span {
   background: #f4e8dc;
   border-color: #e6c9b5;
 }
 .demo-steps .finished {
-  color: #798b68;
+  color: #536149;
 }
 .demo-steps .finished > span {
   border-color: #c9d7b8;
@@ -90,16 +90,16 @@
   align-items: center;
   justify-content: space-between;
   margin-bottom: 9px;
-  color: #8b947e;
-  font-size: 6px;
+  color: #585f4f;
+  font-size: 1rem;
   letter-spacing: 1px;
   min-height: 13px;
 }
 .demo-field-label > svg {
-  color: #7e9566;
+  color: #516243;
 }
 .demo-draft > p {
-  font-size: 10px;
+  font-size: 1rem;
   line-height: 1.75;
   margin: 0;
   white-space: pre-line;
@@ -112,8 +112,8 @@
   gap: 10px;
   margin-top: auto;
   padding-top: 7px;
-  font-size: 6px;
-  color: #a1a791;
+  font-size: 1rem;
+  color: #5a5e51;
 }
 .demo-send {
   display: grid;
@@ -122,14 +122,14 @@
   height: 21px;
   border-radius: 50%;
   background: #e7e9de;
-  color: #a3ab95;
+  color: #5c6053;
   transition:
     color 0.3s,
     background 0.3s;
 }
 .demo-send.ready {
   background: #d8e2c9;
-  color: #697e54;
+  color: #516343;
 }
 .demo-caret {
   display: inline-block;
@@ -165,12 +165,12 @@
 }
 .hero-demo .demo-result > p {
   flex: 1;
-  font-size: 10px;
+  font-size: 1rem;
   line-height: 1.7;
   overflow-wrap: anywhere;
 }
 .hero-demo .mini-result-heading strong {
-  font-size: 15px;
+  font-size: 1rem;
 }
 .hero-demo .mini-result-footer {
   position: relative;
@@ -187,14 +187,14 @@
   color: var(--paper);
   background: var(--ink);
   border-radius: 4px;
-  font-size: 7px;
+  font-size: 1rem;
   min-height: 27px;
 }
 .hero-demo .mini-result-footer > button:disabled {
   opacity: 1;
   cursor: default;
   background: #e5ebdb;
-  color: #70845a;
+  color: #526243;
 }
 .hero-demo .demo-footer-pending {
   opacity: 0;
@@ -211,9 +211,9 @@
   margin: 1px 0 12px;
   display: grid;
   gap: 16px;
-  font-size: 10px;
+  font-size: 1rem;
   line-height: 1.7;
-  color: #596d4a;
+  color: #516444;
   flex: 1;
 }
 .demo-questions li {
@@ -234,19 +234,19 @@
 .demo-waiting > svg {
   width: 38px;
   height: 38px;
-  color: #c1cbb0;
+  color: #5a5f51;
   transform: rotate(-12deg);
   margin-bottom: 12px;
 }
 .demo-waiting p {
-  font-size: 11px;
+  font-size: 1rem;
   line-height: 1.8;
-  color: #929c81;
+  color: #5a604f;
   margin: 0;
 }
 .demo-waiting em {
-  font-size: 17px;
-  color: #889876;
+  font-size: 1.0625rem;
+  color: #56614b;
 }
 .demo-thinking > svg {
   width: 37px;
@@ -257,15 +257,15 @@
 }
 .demo-thinking strong {
   font-family: var(--serif);
-  font-size: 17px;
+  font-size: 1.0625rem;
   font-weight: 400;
   letter-spacing: -0.3px;
-  color: #70805f;
+  color: #556249;
 }
 .demo-thinking > span {
-  font-size: 8px;
+  font-size: 1rem;
   margin-top: 7px;
-  color: #9aa48a;
+  color: #595f4f;
 }
 .demo-thinking-dots {
   display: flex;
@@ -291,10 +291,10 @@
   justify-content: center;
   gap: 6px;
   min-height: 25px;
-  font-size: 7px;
+  font-size: 1rem;
   line-height: 1.4;
   margin: 7px 0 0;
-  color: #939d84;
+  color: #5b6151;
   text-align: center;
 }
 .demo-status .status-dot {
@@ -302,7 +302,7 @@
   height: 4px;
 }
 .demo-status-done {
-  color: #72895c;
+  color: #516243;
 }
 .hero-demo .preview-switcher {
   margin-top: 9px;
@@ -319,8 +319,8 @@
   padding-top: 10px;
   margin-top: 9px;
   border-top: 1px solid #e9e9de;
-  font-size: 6px;
-  color: #a0a791;
+  font-size: 1rem;
+  color: #5a5e51;
 }
 .demo-controls > div {
   display: flex;
@@ -330,8 +330,8 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  font-size: 7px;
-  color: #7b876a;
+  font-size: 1rem;
+  color: #58614c;
   padding: 3px 0;
   min-height: 22px;
 }
@@ -362,12 +362,12 @@
   bottom: 47px;
   width: 80px;
   height: 80px;
-  font-size: 10px;
+  font-size: 1rem;
   text-align: center;
   pointer-events: none;
 }
 .hero-demo .preview-sticker em {
-  font-size: 14px;
+  font-size: 1rem;
 }
 .hero-demo .preview-sticker svg {
   width: 15px;
@@ -430,7 +430,7 @@
     gap: 11px;
   }
   .demo-steps > span {
-    font-size: 7px;
+    font-size: 1rem;
   }
   .demo-draft {
     height: 151px;
@@ -440,16 +440,16 @@
     height: 240px;
   }
   .hero-demo .mini-result-heading strong {
-    font-size: 14px;
+    font-size: 1rem;
   }
   .hero-demo .preview-sticker {
     right: -19px;
     width: 70px;
     height: 70px;
-    font-size: 9px;
+    font-size: 1rem;
   }
   .hero-demo .preview-sticker em {
-    font-size: 12px;
+    font-size: 1rem;
   }
 }
 @media (max-width: 800px) and (min-width: 541px) {
@@ -468,11 +468,11 @@
     margin-bottom: 12px;
   }
   .demo-sample-label {
-    font-size: 5px;
+    font-size: 1rem;
     letter-spacing: 0.5px;
   }
   .demo-heading .preview-chat-label {
-    font-size: 8px;
+    font-size: 1rem;
     gap: 6px;
   }
   .demo-heading .preview-chat-label > svg {
@@ -484,19 +484,19 @@
     margin-bottom: 12px;
   }
   .demo-steps > span {
-    font-size: 6px;
+    font-size: 1rem;
     gap: 4px;
   }
   .demo-steps > span > span {
     width: 14px;
     height: 14px;
-    font-size: 5px;
+    font-size: 1rem;
   }
   .demo-draft {
     height: 157px;
   }
   .demo-draft > p {
-    font-size: 9px;
+    font-size: 1rem;
     line-height: 1.75;
   }
   .demo-result-slot {
@@ -506,24 +506,24 @@
     padding: 12px;
   }
   .hero-demo .mini-result-heading strong {
-    font-size: 13px;
+    font-size: 1rem;
   }
   .hero-demo .mini-result-heading span {
-    font-size: 6px;
+    font-size: 1rem;
   }
   .hero-demo .demo-result > p,
   .demo-questions {
-    font-size: 9px;
+    font-size: 1rem;
   }
   .hero-demo .mini-result-footer {
     gap: 5px;
-    font-size: 6px;
+    font-size: 1rem;
   }
   .hero-demo .mini-result-footer > button {
-    font-size: 6px;
+    font-size: 1rem;
   }
   .demo-status {
-    font-size: 6px;
+    font-size: 1rem;
     padding-inline: 8px;
     min-height: 29px;
   }
@@ -532,10 +532,10 @@
     height: 58px;
     right: -10px;
     bottom: 55px;
-    font-size: 7px;
+    font-size: 1rem;
   }
   .hero-demo .preview-sticker em {
-    font-size: 10px;
+    font-size: 1rem;
   }
   .hero-demo .preview-sticker svg {
     width: 12px;
@@ -543,11 +543,11 @@
     margin-top: 3px;
   }
   .demo-controls {
-    font-size: 5px;
+    font-size: 1rem;
     gap: 8px;
   }
   .demo-controls button {
-    font-size: 6px;
+    font-size: 1rem;
     gap: 3px;
   }
   .demo-controls > div {

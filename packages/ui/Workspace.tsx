@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useState, type KeyboardEvent } from 'react';
 import {
   ArrowDown,
   ArrowRight,
@@ -42,6 +42,7 @@ export type WorkspaceProps = {
   onAccount?: () => void;
   storage?: Storage;
   getToken?: () => Promise<string | null>;
+  homeUrl?: string;
 };
 
 export function Workspace({
@@ -55,7 +56,9 @@ export function Workspace({
   onAccount,
   storage,
   getToken,
+  homeUrl = '/',
 }: WorkspaceProps) {
+  const workspaceId = useId();
   const [tab, setTab] = useState<'review' | 'saved' | 'preferences'>('review');
   const [prompt, setPrompt] = useState(initialPrompt || (extension ? '' : samples[0].prompt));
   const [site, setSite] = useState<(typeof sites)[number]>(initialSite);
@@ -200,22 +203,62 @@ export function Workspace({
         ? 'A quick question'
         : 'Your idea, with a little brio';
 
+  function moveTab(event: KeyboardEvent<HTMLElement>) {
+    const names = ['review', 'saved', 'preferences'] as const;
+    const current = names.indexOf(tab);
+    const index =
+      event.key === 'Home'
+        ? 0
+        : event.key === 'End'
+          ? 2
+          : event.key === 'ArrowRight'
+            ? (current + 1) % 3
+            : event.key === 'ArrowLeft'
+              ? (current + 2) % 3
+              : undefined;
+    if (index === undefined) return;
+    event.preventDefault();
+    setTab(names[index]);
+    event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]')[index]?.focus();
+  }
+
   return (
     <div className={`workspace ${extension ? 'extension-workspace' : ''}`}>
       <header className="workspace-header">
-        <Brand small />
+        <Brand small href={homeUrl} />
         <span className="version-chip">EARLY PREVIEW</span>
       </header>
-      <nav className="workspace-tabs" aria-label="Workspace">
-        <button className={tab === 'review' ? 'active' : ''} onClick={() => setTab('review')}>
+      <nav className="workspace-tabs" role="tablist" aria-label="Workspace" onKeyDown={moveTab}>
+        <button
+          id={`${workspaceId}-tab-review`}
+          role="tab"
+          aria-selected={tab === 'review'}
+          aria-controls={`${workspaceId}-panel-review`}
+          tabIndex={tab === 'review' ? 0 : -1}
+          className={tab === 'review' ? 'active' : ''}
+          onClick={() => setTab('review')}
+        >
           <Sparkles size={15} />
           Review
         </button>
-        <button className={tab === 'saved' ? 'active' : ''} onClick={() => setTab('saved')}>
+        <button
+          id={`${workspaceId}-tab-saved`}
+          role="tab"
+          aria-selected={tab === 'saved'}
+          aria-controls={`${workspaceId}-panel-saved`}
+          tabIndex={tab === 'saved' ? 0 : -1}
+          className={tab === 'saved' ? 'active' : ''}
+          onClick={() => setTab('saved')}
+        >
           <Bookmark size={15} />
           Saved{saved.length > 0 && <span className="count">{saved.length}</span>}
         </button>
         <button
+          id={`${workspaceId}-tab-preferences`}
+          role="tab"
+          aria-selected={tab === 'preferences'}
+          aria-controls={`${workspaceId}-panel-preferences`}
+          tabIndex={tab === 'preferences' ? 0 : -1}
           className={tab === 'preferences' ? 'active' : ''}
           onClick={() => setTab('preferences')}
         >
@@ -224,281 +267,302 @@ export function Workspace({
         </button>
       </nav>
 
-      {tab === 'review' && (
-        <div className="workspace-body">
-          <div className="workspace-heading">
-            <div>
-              <span className="eyebrow">A CLEARER ASK STARTS HERE</span>
-              <h1>
-                A little clarity.
-                <br />A lot more possibility.
-              </h1>
-            </div>
-            <Spark className="workspace-spark" />
+      <div
+        hidden={tab !== 'review'}
+        className="workspace-body"
+        role="tabpanel"
+        id={`${workspaceId}-panel-review`}
+        aria-labelledby={`${workspaceId}-tab-review`}
+        tabIndex={0}
+      >
+        <div className="workspace-heading">
+          <div>
+            <span className="eyebrow">A CLEARER ASK STARTS HERE</span>
+            <h1>
+              A little clarity.
+              <br />A lot more possibility.
+            </h1>
           </div>
-          <div className="mode-strip">
-            <span className={`status-dot ${sampleMode ? '' : 'live-dot'}`} />
-            <span>
-              {sampleMode ? 'Sample review · no AI call' : 'Live review · account required'}
-            </span>
-            <button
-              onClick={() => {
-                setSampleMode(!sampleMode);
-                setResult(null);
-                setError('');
-              }}
+          <Spark className="workspace-spark" />
+        </div>
+        <div className="mode-strip">
+          <span className={`status-dot ${sampleMode ? '' : 'live-dot'}`} />
+          <span>
+            {sampleMode ? 'Sample review · no AI call' : 'Live review · account required'}
+          </span>
+          <button
+            onClick={() => {
+              setSampleMode(!sampleMode);
+              setResult(null);
+              setError('');
+            }}
+          >
+            {sampleMode ? 'Use my own prompt' : 'Try samples'}
+            <ArrowUpRight size={13} />
+          </button>
+        </div>
+        <div className="destination">
+          <label htmlFor="destination">I’m working in</label>
+          <span className="select-wrap">
+            <select
+              id="destination"
+              value={site}
+              onChange={(event) => setSite(event.target.value as typeof site)}
             >
-              {sampleMode ? 'Use my own prompt' : 'Try samples'}
-              <ArrowUpRight size={13} />
+              {sites.map((name) => (
+                <option key={name}>{name}</option>
+              ))}
+            </select>
+            <ChevronDown size={13} />
+          </span>
+          {onCapture && (
+            <button
+              className="capture-button"
+              onClick={() => onCapture().catch((err) => setError(err.message))}
+            >
+              <ArrowDown size={13} /> Get draft
+            </button>
+          )}
+        </div>
+        <div className={`prompt-editor ${busy ? 'editor-busy' : ''}`}>
+          <div className="editor-label">
+            <label htmlFor="draft">Your draft</label>
+            <span id={`${workspaceId}-draft-help`}>Think out loud. We’ll help with the shape.</span>
+          </div>
+          <textarea
+            id="draft"
+            aria-describedby={`${workspaceId}-draft-help ${workspaceId}-draft-limit`}
+            value={prompt}
+            maxLength={12000}
+            placeholder="What would you like AI to help you with?"
+            onChange={(event) => {
+              setPrompt(event.target.value);
+              setNotice('');
+            }}
+          />
+          <div className="editor-footer">
+            <span id={`${workspaceId}-draft-limit`}>
+              {prompt.length.toLocaleString()} / 12,000 characters
+            </span>
+            <span>
+              <ShieldCheck size={12} /> You’re in control
+            </span>
+          </div>
+        </div>
+        {sampleMode && (
+          <div className="sample-chips" role="group" aria-label="Sample prompts">
+            <span>TRY AN IDEA</span>
+            {samples.map((sample, index) => (
+              <button
+                aria-pressed={prompt === sample.prompt}
+                key={sample.id}
+                className={prompt === sample.prompt ? 'selected' : ''}
+                onClick={() => loadSample(index)}
+              >
+                {sample.label}
+                <ArrowUpRight size={11} />
+              </button>
+            ))}
+          </div>
+        )}
+        <button
+          className="button button-dark review-button"
+          aria-busy={busy}
+          disabled={busy || !prompt.trim()}
+          onClick={review}
+        >
+          {busy ? <LoaderCircle size={17} className="spin" /> : <Sparkles size={17} />}{' '}
+          {busy ? 'Finding the right shape…' : 'Give it a little brio'}
+          {!busy && <ArrowRight size={17} />}
+        </button>
+        <p className="review-caption">A thoughtful review. Never an automatic send.</p>
+
+        {error && (
+          <div role="alert" className="message error-message">
+            <HelpCircle size={16} />
+            <span>{error}</span>
+          </div>
+        )}
+        {result && (
+          <section
+            className={`review-result result-${result.status}`}
+            aria-label="Review result"
+            aria-live="polite"
+          >
+            <div className="result-header">
+              <span className="result-icon">
+                {result.status === 'ready' ? (
+                  <CheckCheck size={19} />
+                ) : result.status === 'clarify' ? (
+                  <HelpCircle size={19} />
+                ) : (
+                  <Sparkles size={19} />
+                )}
+              </span>
+              <div>
+                <span className="eyebrow">
+                  {result.source === 'sample' ? 'ILLUSTRATIVE SAMPLE' : 'PROMPT REVIEW'}
+                </span>
+                <h2>{label}</h2>
+              </div>
+            </div>
+            <p className="result-summary">{result.summary}</p>
+            {result.questions.length > 0 && (
+              <ol className="questions">
+                {result.questions.map((question) => (
+                  <li key={question}>{question}</li>
+                ))}
+              </ol>
+            )}
+            {result.revisedPrompt && <div className="revised-prompt">{result.revisedPrompt}</div>}
+            {result.changes.length > 0 && (
+              <div className="change-list">
+                {result.changes.map((change) => (
+                  <span key={change}>
+                    <Check size={13} />
+                    {change}
+                  </span>
+                ))}
+              </div>
+            )}
+            {stale && (
+              <p className="stale-message">
+                Your draft changed. Review it again before applying this version.
+              </p>
+            )}
+            <div className="result-actions">
+              {onApply && result.status !== 'clarify' && result.source !== 'sample' && (
+                <button className="button button-dark" disabled={stale} onClick={apply}>
+                  Use in {site}
+                  <CornerDownLeft size={15} />
+                </button>
+              )}
+              {result.status !== 'clarify' && (
+                <>
+                  <button
+                    className="button button-outline"
+                    onClick={() => copy(result.revisedPrompt || reviewedPrompt)}
+                  >
+                    <Clipboard size={14} />
+                    Copy
+                  </button>
+                  <button
+                    className="icon-button"
+                    aria-label="Save prompt on this device"
+                    disabled={!storageReady}
+                    onClick={() => savePrompt(result.revisedPrompt || reviewedPrompt)}
+                  >
+                    <Bookmark size={16} />
+                  </button>
+                </>
+              )}
+              {applied && onUndo && (
+                <button
+                  className="text-button"
+                  onClick={() =>
+                    onUndo()
+                      .then(() => {
+                        setApplied(false);
+                        setNotice('Original draft restored.');
+                      })
+                      .catch((err) => setError(err.message))
+                  }
+                >
+                  <Undo2 size={14} />
+                  Undo
+                </button>
+              )}
+            </div>
+          </section>
+        )}
+        {notice && (
+          <div className="message success-message" role="status">
+            <Check size={15} />
+            {notice}
+          </div>
+        )}
+        {!result && !busy && (
+          <div className="quiet-note">
+            <div className="tiny-spark">✳</div>
+            <p>
+              Good prompts don’t have to be longer.
+              <br />
+              <strong>Just a little more you.</strong>
+            </p>
+          </div>
+        )}
+      </div>
+
+      <div
+        hidden={tab !== 'saved'}
+        className="workspace-body secondary-pane"
+        role="tabpanel"
+        id={`${workspaceId}-panel-saved`}
+        aria-labelledby={`${workspaceId}-tab-saved`}
+        tabIndex={0}
+      >
+        <span className="eyebrow">KEEP THE GOOD ONES</span>
+        <h1>Your little library.</h1>
+        <p className="muted">Only prompts you choose to save. Stored on this device.</p>
+        {saved.length === 0 ? (
+          <div className="empty-library">
+            <Bookmark size={34} strokeWidth={1.2} />
+            <h2>A good idea deserves a second outing.</h2>
+            <p>Save a prompt after a review and find it here.</p>
+            <button className="button button-dark" onClick={() => setTab('review')}>
+              Review a prompt
+              <ArrowRight size={15} />
             </button>
           </div>
-          <div className="destination">
-            <label htmlFor="destination">I’m working in</label>
-            <span className="select-wrap">
-              <select
-                id="destination"
-                value={site}
-                onChange={(event) => setSite(event.target.value as typeof site)}
-              >
-                {sites.map((name) => (
-                  <option key={name}>{name}</option>
-                ))}
-              </select>
-              <ChevronDown size={13} />
-            </span>
-            {onCapture && (
-              <button
-                className="capture-button"
-                onClick={() => onCapture().catch((err) => setError(err.message))}
-              >
-                <ArrowDown size={13} /> Get draft
-              </button>
-            )}
-          </div>
-          <div className={`prompt-editor ${busy ? 'editor-busy' : ''}`}>
-            <label htmlFor="draft">
-              Your draft<span>Think out loud. We’ll help with the shape.</span>
-            </label>
-            <textarea
-              id="draft"
-              value={prompt}
-              maxLength={12000}
-              placeholder="What would you like AI to help you with?"
-              onChange={(event) => {
-                setPrompt(event.target.value);
-                setNotice('');
-              }}
-            />
-            <div className="editor-footer">
-              <span>{prompt.length.toLocaleString()} / 12,000</span>
-              <span>
-                <ShieldCheck size={12} /> You’re in control
-              </span>
-            </div>
-          </div>
-          {sampleMode && (
-            <div className="sample-chips" aria-label="Sample prompts">
-              <span>TRY AN IDEA</span>
-              {samples.map((sample, index) => (
-                <button
-                  key={sample.id}
-                  className={prompt === sample.prompt ? 'selected' : ''}
-                  onClick={() => loadSample(index)}
-                >
-                  {sample.label}
-                  <ArrowUpRight size={11} />
-                </button>
-              ))}
-            </div>
-          )}
-          <button
-            className="button button-dark review-button"
-            disabled={busy || !prompt.trim()}
-            onClick={review}
-          >
-            {busy ? <LoaderCircle size={17} className="spin" /> : <Sparkles size={17} />}{' '}
-            {busy ? 'Finding the right shape…' : 'Give it a little brio'}
-            {!busy && <ArrowRight size={17} />}
-          </button>
-          <p className="review-caption">A thoughtful review. Never an automatic send.</p>
-
-          {error && (
-            <div role="alert" className="message error-message">
-              <HelpCircle size={16} />
-              <span>{error}</span>
-            </div>
-          )}
-          {result && (
-            <section
-              className={`review-result result-${result.status}`}
-              aria-label="Review result"
-              aria-live="polite"
-            >
-              <div className="result-header">
-                <span className="result-icon">
-                  {result.status === 'ready' ? (
-                    <CheckCheck size={19} />
-                  ) : result.status === 'clarify' ? (
-                    <HelpCircle size={19} />
-                  ) : (
-                    <Sparkles size={19} />
-                  )}
-                </span>
+        ) : (
+          <div className="saved-list">
+            {saved.map((item) => (
+              <article key={item.id}>
+                <span className="eyebrow">SAVED {item.date}</span>
+                <p>{item.text}</p>
                 <div>
-                  <span className="eyebrow">
-                    {result.source === 'sample' ? 'ILLUSTRATIVE SAMPLE' : 'PROMPT REVIEW'}
-                  </span>
-                  <h2>{label}</h2>
-                </div>
-              </div>
-              <p className="result-summary">{result.summary}</p>
-              {result.questions.length > 0 && (
-                <ol className="questions">
-                  {result.questions.map((question) => (
-                    <li key={question}>{question}</li>
-                  ))}
-                </ol>
-              )}
-              {result.revisedPrompt && <div className="revised-prompt">{result.revisedPrompt}</div>}
-              {result.changes.length > 0 && (
-                <div className="change-list">
-                  {result.changes.map((change) => (
-                    <span key={change}>
-                      <Check size={13} />
-                      {change}
-                    </span>
-                  ))}
-                </div>
-              )}
-              {stale && (
-                <p className="stale-message">
-                  Your draft changed. Review it again before applying this version.
-                </p>
-              )}
-              <div className="result-actions">
-                {onApply && result.status !== 'clarify' && result.source !== 'sample' && (
-                  <button className="button button-dark" disabled={stale} onClick={apply}>
-                    Use in {site}
-                    <CornerDownLeft size={15} />
-                  </button>
-                )}
-                {result.status !== 'clarify' && (
-                  <>
-                    <button
-                      className="button button-outline"
-                      onClick={() => copy(result.revisedPrompt || reviewedPrompt)}
-                    >
-                      <Clipboard size={14} />
-                      Copy
-                    </button>
-                    <button
-                      className="icon-button"
-                      aria-label="Save prompt on this device"
-                      disabled={!storageReady}
-                      onClick={() => savePrompt(result.revisedPrompt || reviewedPrompt)}
-                    >
-                      <Bookmark size={16} />
-                    </button>
-                  </>
-                )}
-                {applied && onUndo && (
                   <button
                     className="text-button"
-                    onClick={() =>
-                      onUndo()
-                        .then(() => {
-                          setApplied(false);
-                          setNotice('Original draft restored.');
-                        })
-                        .catch((err) => setError(err.message))
-                    }
+                    onClick={() => {
+                      setPrompt(item.text);
+                      setSampleMode(!!samples.find((sample) => sample.prompt === item.text));
+                      setResult(null);
+                      setTab('review');
+                    }}
                   >
-                    <Undo2 size={14} />
-                    Undo
+                    Open in reviewer
+                    <ArrowUpRight size={14} />
                   </button>
-                )}
-              </div>
-            </section>
-          )}
-          {notice && (
-            <div className="message success-message" role="status">
-              <Check size={15} />
-              {notice}
-            </div>
-          )}
-          {!result && !busy && (
-            <div className="quiet-note">
-              <div className="tiny-spark">✳</div>
-              <p>
-                Good prompts don’t have to be longer.
-                <br />
-                <strong>Just a little more you.</strong>
-              </p>
-            </div>
-          )}
-        </div>
-      )}
+                  <button
+                    className="icon-button"
+                    aria-label="Delete saved prompt"
+                    onClick={async () => {
+                      const next = saved.filter((savedItem) => savedItem.id !== item.id);
+                      if (await persist({ saved: next })) setSaved(next);
+                    }}
+                  >
+                    <Trash2 size={15} />
+                  </button>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
+      </div>
 
-      {tab === 'saved' && (
-        <div className="workspace-body secondary-pane">
-          <span className="eyebrow">KEEP THE GOOD ONES</span>
-          <h1>Your little library.</h1>
-          <p className="muted">Only prompts you choose to save. Stored on this device.</p>
-          {saved.length === 0 ? (
-            <div className="empty-library">
-              <Bookmark size={34} strokeWidth={1.2} />
-              <h2>A good idea deserves a second outing.</h2>
-              <p>Save a prompt after a review and find it here.</p>
-              <button className="button button-dark" onClick={() => setTab('review')}>
-                Review a prompt
-                <ArrowRight size={15} />
-              </button>
-            </div>
-          ) : (
-            <div className="saved-list">
-              {saved.map((item) => (
-                <article key={item.id}>
-                  <span className="eyebrow">SAVED {item.date}</span>
-                  <p>{item.text}</p>
-                  <div>
-                    <button
-                      className="text-button"
-                      onClick={() => {
-                        setPrompt(item.text);
-                        setSampleMode(!!samples.find((sample) => sample.prompt === item.text));
-                        setResult(null);
-                        setTab('review');
-                      }}
-                    >
-                      Open in reviewer
-                      <ArrowUpRight size={14} />
-                    </button>
-                    <button
-                      className="icon-button"
-                      aria-label="Delete saved prompt"
-                      onClick={async () => {
-                        const next = saved.filter((savedItem) => savedItem.id !== item.id);
-                        if (await persist({ saved: next })) setSaved(next);
-                      }}
-                    >
-                      <Trash2 size={15} />
-                    </button>
-                  </div>
-                </article>
-              ))}
-            </div>
-          )}
-        </div>
-      )}
-
-      {tab === 'preferences' && (
-        <div className="workspace-body secondary-pane">
-          <span className="eyebrow">MAKE ROOM FOR YOUR VOICE</span>
-          <h1>Sound like yourself.</h1>
-          <p className="muted">Small preferences, better context. Saved only when you choose.</p>
-          <label className="field-label" htmlFor="voice">
-            How should your prompts feel?
-          </label>
+      <div
+        hidden={tab !== 'preferences'}
+        className="workspace-body secondary-pane"
+        role="tabpanel"
+        id={`${workspaceId}-panel-preferences`}
+        aria-labelledby={`${workspaceId}-tab-preferences`}
+        tabIndex={0}
+      >
+        <span className="eyebrow">MAKE ROOM FOR YOUR VOICE</span>
+        <h1>Sound like yourself.</h1>
+        <p className="muted">Small preferences, better context. Saved only when you choose.</p>
+        <fieldset className="voice-fieldset">
+          <legend className="field-label">How should your prompts feel?</legend>
           <div className="voice-options">
             {(
               [
@@ -507,62 +571,65 @@ export function Workspace({
                 ['detailed', 'Room for detail', 'Keep useful context and nuance.'],
               ] as const
             ).map(([value, title, description]) => (
-              <button
-                key={value}
-                className={preferences.voice === value ? 'chosen' : ''}
-                onClick={() => setPreferences({ ...preferences, voice: value })}
-              >
-                <span className="radio-dot" />
+              <label key={value} className={preferences.voice === value ? 'chosen' : ''}>
+                <input
+                  type="radio"
+                  name={`${workspaceId}-voice`}
+                  value={value}
+                  checked={preferences.voice === value}
+                  onChange={() => setPreferences({ ...preferences, voice: value })}
+                />
                 <span>
                   <strong>{title}</strong>
                   <small>{description}</small>
                 </span>
-              </button>
+              </label>
             ))}
           </div>
-          <label className="field-label" htmlFor="context">
-            Context you want to share <span>Optional</span>
-          </label>
-          <textarea
-            className="context-input"
-            id="context"
-            maxLength={3000}
-            value={preferences.context}
-            onChange={(event) => setPreferences({ ...preferences, context: event.target.value })}
-            placeholder="For example: Keep technical acronyms. Ask before making big assumptions."
-          />
-          <p className="field-hint">
-            Included with live reviews. Leave out private or sensitive details.
-          </p>
-          <button
-            className="button button-dark"
-            disabled={!storageReady}
-            onClick={async () => {
-              if (await persist({ preferences })) setNotice('Preferences saved on this device.');
-            }}
-          >
-            Save preferences
+        </fieldset>
+        <label className="field-label" htmlFor="context">
+          Context you want to share <span>Optional</span>
+        </label>
+        <textarea
+          className="context-input"
+          id="context"
+          aria-describedby={`${workspaceId}-context-help`}
+          maxLength={3000}
+          value={preferences.context}
+          onChange={(event) => setPreferences({ ...preferences, context: event.target.value })}
+          placeholder="For example: Keep technical acronyms. Ask before making big assumptions."
+        />
+        <p className="field-hint" id={`${workspaceId}-context-help`}>
+          Included with live reviews. Leave out private or sensitive details.
+        </p>
+        <button
+          className="button button-dark"
+          disabled={!storageReady}
+          onClick={async () => {
+            if (await persist({ preferences })) setNotice('Preferences saved on this device.');
+          }}
+        >
+          Save preferences
+          <Check size={15} />
+        </button>
+        <button
+          className="text-button reset-preferences"
+          onClick={async () => {
+            const cleared: Preferences = { voice: 'original', context: '' };
+            setPreferences(cleared);
+            if (await persist({ preferences: cleared }))
+              setNotice('Preferences cleared on this device.');
+          }}
+        >
+          Reset preferences
+        </button>
+        {notice && (
+          <div className="message success-message" role="status">
             <Check size={15} />
-          </button>
-          <button
-            className="text-button reset-preferences"
-            onClick={async () => {
-              const cleared: Preferences = { voice: 'original', context: '' };
-              setPreferences(cleared);
-              if (await persist({ preferences: cleared }))
-                setNotice('Preferences cleared on this device.');
-            }}
-          >
-            Reset preferences
-          </button>
-          {notice && (
-            <div className="message success-message" role="status">
-              <Check size={15} />
-              {notice}
-            </div>
-          )}
-        </div>
-      )}
+            {notice}
+          </div>
+        )}
+      </div>
       {tab !== 'review' && error && (
         <div role="alert" className="message error-message">
           <HelpCircle size={16} />

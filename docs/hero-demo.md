@@ -10,10 +10,10 @@ chat box. It explicitly leaves sending to the user. The next two examples
 demonstrate consequential questions and a sufficient request left unchanged.
 The clarification example never invents the user's answers.
 
-Visitors can pause/resume, replay, select an example, click Review, and accept a
+Visitors can pause/resume from the top of the demo, replay, select an example, click Review, and accept a
 revision or keep the original. The frame stays the same height across stages
 and examples. Playback pauses when the hero is outside the viewport or the tab
-is hidden; no background time accumulates. Reduced-motion preference disables
+is hidden or an interaction inside the demo has focus; no background time accumulates. The launch draft is shortened for this illustrative walkthrough. Reduced-motion preference disables
 autoplay and typing effects, and offers a manual walkthrough instead.
 
 Four focused browser checks cover the timed sequence, absence of API calls,

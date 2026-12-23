@@ -4,6 +4,7 @@ import { Workspace } from '../../../packages/ui/Workspace';
 import { type sites } from '../../../packages/core/review';
 import { siteForUrl } from './adapters';
 import '../../../packages/ui/styles.css';
+import '../../../packages/ui/accessibility.css';
 
 declare const BRIO_API_ORIGIN: string;
 declare const BRIO_WEBSITE_ORIGIN: string;
@@ -110,18 +111,21 @@ function Panel() {
     setApplied(undefined);
   }
   return (
-    <Workspace
-      key={`${tabId}:${generation}`}
-      extension
-      initialPrompt={draft.prompt}
-      initialSite={draft.site}
-      apiBase={BRIO_API_ORIGIN}
-      storage={storage}
-      onCapture={capture}
-      onApply={apply}
-      onUndo={undo}
-      onAccount={() => chrome.tabs.create({ url: `${BRIO_WEBSITE_ORIGIN}/account` })}
-    />
+    <main id="main-content">
+      <Workspace
+        key={`${tabId}:${generation}`}
+        extension
+        homeUrl={BRIO_WEBSITE_ORIGIN}
+        initialPrompt={draft.prompt}
+        initialSite={draft.site}
+        apiBase={BRIO_API_ORIGIN}
+        storage={storage}
+        onCapture={capture}
+        onApply={apply}
+        onUndo={undo}
+        onAccount={() => chrome.tabs.create({ url: `${BRIO_WEBSITE_ORIGIN}/account` })}
+      />
+    </main>
   );
 }
 

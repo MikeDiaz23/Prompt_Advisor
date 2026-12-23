@@ -1,0 +1,139 @@
+{
+  "date": "2026-12-23",
+  "standard": "Automated WCAG 2.2 A/AA rule checks; not a conformance certification",
+  "checks": [
+    {
+      "name": "Desktop /",
+      "url": "http://127.0.0.1:5173/",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "help": "Elements must meet minimum color contrast ratio thresholds",
+          "nodes": [
+            {
+              "target": [
+                ".floating-note > span[aria-hidden=\"true\"]"
+              ],
+              "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Desktop /workspace",
+      "url": "http://127.0.0.1:5173/workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "name": "Desktop /extension",
+      "url": "http://127.0.0.1:5173/extension",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "name": "Desktop /privacy",
+      "url": "http://127.0.0.1:5173/privacy",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "name": "Desktop /terms",
+      "url": "http://127.0.0.1:5173/terms",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "name": "Review result",
+      "url": "http://127.0.0.1:5173/workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "name": "Saved prompt",
+      "url": "http://127.0.0.1:5173/workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "name": "Preferences",
+      "url": "http://127.0.0.1:5173/workspace",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "name": "Account dialog",
+      "url": "http://127.0.0.1:5173/",
+      "viewport": {
+        "width": 1440,
+        "height": 1100
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "name": "Mobile 320px homepage",
+      "url": "http://127.0.0.1:5173/",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "name": "Mobile navigation",
+      "url": "http://127.0.0.1:5173/",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "violations": [],
+      "incomplete": []
+    },
+    {
+      "name": "Mobile 320px workspace",
+      "url": "http://127.0.0.1:5173/workspace",
+      "viewport": {
+        "width": 320,
+        "height": 900
+      },
+      "violations": [],
+      "incomplete": []
+    }
+  ]
+}

@@ -38,6 +38,11 @@ function AccountDialog({ close }: { close: () => void }) {
   const dialog = useRef<HTMLElement>(null);
   useEffect(() => {
     const previouslyFocused = document.activeElement as HTMLElement | null;
+    const background = document.querySelector<HTMLElement>('[data-page-content]');
+    const wasInert = background?.inert || false;
+    const previousOverflow = document.body.style.overflow;
+    if (background) background.inert = true;
+    document.body.style.overflow = 'hidden';
     dialog.current?.querySelector<HTMLButtonElement>('button')?.focus();
     const listener = (event: KeyboardEvent) => {
       if (event.key === 'Escape') close();
@@ -60,6 +65,8 @@ function AccountDialog({ close }: { close: () => void }) {
     document.addEventListener('keydown', listener);
     return () => {
       document.removeEventListener('keydown', listener);
+      if (background) background.inert = wasInert;
+      document.body.style.overflow = previousOverflow;
       previouslyFocused?.focus();
     };
   }, [close]);
@@ -110,11 +117,32 @@ function AccountDialog({ close }: { close: () => void }) {
 
 function Nav({ account }: { account: () => void }) {
   const [open, setOpen] = useState(false);
+  const menu = useRef<HTMLButtonElement>(null);
+  const navigation = useRef<HTMLElement>(null);
+  useEffect(() => {
+    if (open) navigation.current?.querySelector<HTMLAnchorElement>('a')?.focus();
+  }, [open]);
   return (
-    <header className="site-header">
+    <header
+      className="site-header"
+      onKeyDown={(event) => {
+        if (event.key === 'Escape' && open) {
+          setOpen(false);
+          menu.current?.focus();
+        }
+      }}
+    >
       <div className="site-nav">
         <Brand />
-        <nav className={open ? 'nav-links nav-open' : 'nav-links'} aria-label="Main">
+        <nav
+          ref={navigation}
+          id="primary-navigation"
+          className={open ? 'nav-links nav-open' : 'nav-links'}
+          aria-label="Main"
+          onClick={(event) => {
+            if ((event.target as HTMLElement).closest('a')) setOpen(false);
+          }}
+        >
           <a href="/#how-it-works">How it works</a>
           <a href="/#made-for-you">Why Brio</a>
           <a href="/#plans">Plans</a>
@@ -130,8 +158,10 @@ function Nav({ account }: { account: () => void }) {
           </a>
           <button
             className="icon-button mobile-menu"
+            ref={menu}
             aria-label="Toggle navigation"
             aria-expanded={open}
+            aria-controls="primary-navigation"
             onClick={() => setOpen(!open)}
           >
             {open ? <X /> : <Menu />}
@@ -169,7 +199,7 @@ function Landing({ account }: { account: () => void }) {
   return (
     <>
       <Nav account={account} />
-      <main>
+      <main id="main-content" tabIndex={-1}>
         <section className="hero page-width">
           <div className="hero-copy">
             <div className="launch-label">
@@ -204,7 +234,7 @@ function Landing({ account }: { account: () => void }) {
             </div>
             <div className="hero-fine">
               <Check size={13} />
-              Explore the sample preview. No sign-up needed.
+              <span>Explore the sample preview. No sign-up needed.</span>
             </div>
             <div className="hand-note">
               Less second-guessing.
@@ -220,7 +250,7 @@ function Landing({ account }: { account: () => void }) {
             <div className="orbit-word">a thought, well put.</div>
             <HeroDemo />
             <div className="floating-note">
-              <span>✦</span> A sidekick, not a scriptwriter.
+              <span aria-hidden="true">✦</span> A sidekick, not a scriptwriter.
             </div>
           </div>
         </section>
@@ -485,6 +515,7 @@ function Landing({ account }: { account: () => void }) {
             {faqs.map(([question, answer], index) => (
               <article key={question}>
                 <button
+                  id={`faq-trigger-${index}`}
                   aria-expanded={faq === index}
                   aria-controls={`faq-${index}`}
                   onClick={() => setFaq(faq === index ? null : index)}
@@ -492,7 +523,9 @@ function Landing({ account }: { account: () => void }) {
                   {question}
                   {faq === index ? <X size={17} /> : <Plus size={17} />}
                 </button>
-                {faq === index && <p id={`faq-${index}`}>{answer}</p>}
+                <p id={`faq-${index}`} hidden={faq !== index}>
+                  {answer}
+                </p>
               </article>
             ))}
           </div>
@@ -548,7 +581,7 @@ function ExtensionPage({ account }: { account: () => void }) {
   return (
     <>
       <Nav account={account} />
-      <main className="info-page page-width">
+      <main id="main-content" tabIndex={-1} className="info-page page-width">
         <span className="eyebrow">YOUR BROWSER. A LITTLE MORE BRIO.</span>
         <h1>
           Meet your
@@ -619,7 +652,7 @@ function PolicyPage({ type, account }: { type: 'privacy' | 'terms'; account: () 
   return (
     <>
       <Nav account={account} />
-      <main className="info-page policy-page page-width">
+      <main id="main-content" tabIndex={-1} className="info-page policy-page page-width">
         <span className="eyebrow">DEVELOPMENT PREVIEW</span>
         <h1>{type === 'privacy' ? 'Your ideas.\nYour choice.' : 'A little context.'}</h1>
         {type === 'privacy' ? (
@@ -685,42 +718,60 @@ function PolicyPage({ type, account }: { type: 'privacy' | 'terms'; account: () 
 export function App() {
   const [account, setAccount] = useState(window.location.pathname === '/account');
   const path = window.location.pathname;
+  useEffect(() => {
+    const names: Record<string, string> = {
+      '/workspace': 'Prompt reviewer',
+      '/extension': 'Install the local extension',
+      '/privacy': 'Privacy notes',
+      '/terms': 'Terms and product status',
+      '/account': 'Account preview',
+    };
+    document.title = `${names[path] || 'A little clarity. A lot more possibility.'} — Prompt Brio`;
+  }, [path]);
   return (
     <>
-      {path === '/workspace' ? (
-        <div className="workspace-page">
-          <aside className="workspace-side">
-            <a href="/" className="back-home">
-              ← Back to Brio
-            </a>
-            <Spark />
-            <h2>
-              Big thought?
-              <br />
-              Little nudge.
-            </h2>
-            <p>Try a prepared example, save a favorite, or explore your voice preferences.</p>
-            <a className="text-link" href="/extension">
-              Load the local extension
-              <ArrowUpRight size={15} />
-            </a>
-            <span className="side-note">Same idea. A clearer way to ask.</span>
-          </aside>
-          <main className="workspace-main">
-            <Workspace
-              apiBase={import.meta.env.VITE_API_ORIGIN || ''}
-              storage={localStore}
-              onAccount={() => setAccount(true)}
-            />
-          </main>
-        </div>
-      ) : path === '/extension' ? (
-        <ExtensionPage account={() => setAccount(true)} />
-      ) : path === '/privacy' || path === '/terms' ? (
-        <PolicyPage type={path.slice(1) as 'privacy' | 'terms'} account={() => setAccount(true)} />
-      ) : (
-        <Landing account={() => setAccount(true)} />
-      )}{' '}
+      <div data-page-content>
+        <a className="skip-link" href="#main-content">
+          Skip to content
+        </a>
+        {path === '/workspace' ? (
+          <div className="workspace-page">
+            <aside className="workspace-side">
+              <a href="/" className="back-home">
+                ← Back to Brio
+              </a>
+              <Spark />
+              <h2>
+                Big thought?
+                <br />
+                Little nudge.
+              </h2>
+              <p>Try a prepared example, save a favorite, or explore your voice preferences.</p>
+              <a className="text-link" href="/extension">
+                Load the local extension
+                <ArrowUpRight size={15} />
+              </a>
+              <span className="side-note">Same idea. A clearer way to ask.</span>
+            </aside>
+            <main id="main-content" tabIndex={-1} className="workspace-main">
+              <Workspace
+                apiBase={import.meta.env.VITE_API_ORIGIN || ''}
+                storage={localStore}
+                onAccount={() => setAccount(true)}
+              />
+            </main>
+          </div>
+        ) : path === '/extension' ? (
+          <ExtensionPage account={() => setAccount(true)} />
+        ) : path === '/privacy' || path === '/terms' ? (
+          <PolicyPage
+            type={path.slice(1) as 'privacy' | 'terms'}
+            account={() => setAccount(true)}
+          />
+        ) : (
+          <Landing account={() => setAccount(true)} />
+        )}
+      </div>
       {account && <AccountDialog close={() => setAccount(false)} />}
     </>
   );

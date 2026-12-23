@@ -29,19 +29,19 @@ test('explicitly saved prompts persist and can be deleted', async ({ page }) => 
   await page.getByRole('button', { name: 'Save prompt on this device' }).click();
   await expect(page.getByRole('status')).toContainText('Saved on this device');
   await page.reload();
-  await page.getByRole('button', { name: /Saved/ }).click();
+  await page.getByRole('tab', { name: /Saved/ }).click();
   await expect(page.locator('.saved-list article')).toHaveCount(1);
   await page.getByRole('button', { name: 'Delete saved prompt' }).click();
   await expect(page.locator('.saved-list article')).toHaveCount(0);
 });
 test('preferences persist locally and reset without a memory claim', async ({ page }) => {
   await page.goto('/workspace');
-  await page.getByRole('button', { name: 'Preferences', exact: true }).click();
-  await page.getByRole('button', { name: /A little leaner/ }).click();
+  await page.getByRole('tab', { name: 'Preferences', exact: true }).click();
+  await page.getByRole('radio', { name: /A little leaner/ }).click();
   await page.getByLabel('Context you want to share').fill('Preserve ARR.');
   await page.getByRole('button', { name: 'Save preferences', exact: true }).click();
   await page.reload();
-  await page.getByRole('button', { name: 'Preferences', exact: true }).click();
+  await page.getByRole('tab', { name: 'Preferences', exact: true }).click();
   await expect(page.getByLabel('Context you want to share')).toHaveValue('Preserve ARR.');
   await page.getByRole('button', { name: 'Reset preferences' }).click();
   await expect(page.getByLabel('Context you want to share')).toHaveValue('');

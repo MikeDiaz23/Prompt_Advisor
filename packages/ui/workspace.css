@@ -18,10 +18,10 @@
   gap: 10px;
 }
 .version-chip {
-  font-size: 7px;
+  font-size: 1rem;
   letter-spacing: 1px;
   font-weight: 600;
-  color: #8b937d;
+  color: #5b6151;
   border: 1px solid #dde2d1;
   border-radius: 4px;
   background: #f0f3e8;
@@ -41,8 +41,8 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #8c9382;
-  font-size: 11px;
+  color: #595e51;
+  font-size: 1rem;
   white-space: nowrap;
 }
 .workspace-tabs > button.active {
@@ -61,7 +61,7 @@
   width: 14px;
 }
 .count {
-  font-size: 8px;
+  font-size: 1rem;
   background: #e9eddf;
   padding: 2px 5px;
   border-radius: 4px;
@@ -78,13 +78,13 @@
   margin-bottom: 22px;
 }
 .workspace-heading .eyebrow {
-  font-size: 7px;
+  font-size: 1rem;
   letter-spacing: 1.2px;
-  color: #8b927d;
+  color: #5b6051;
 }
 .workspace h1 {
   font-family: var(--serif);
-  font-size: 32px;
+  font-size: 2rem;
   line-height: 1.1;
   margin: 11px 0 0;
   letter-spacing: -1px;
@@ -105,8 +105,8 @@
   border-radius: 5px;
   padding: 9px 10px;
   margin-bottom: 19px;
-  font-size: 8px;
-  color: #7d896d;
+  font-size: 1rem;
+  color: #59624e;
 }
 .mode-strip button {
   margin-left: auto;
@@ -114,8 +114,8 @@
   gap: 3px;
   align-items: center;
   padding: 0;
-  font-size: 8px;
-  color: #657451;
+  font-size: 1rem;
+  color: #536245;
 }
 .mode-strip .status-dot {
   width: 5px;
@@ -129,8 +129,8 @@
   align-items: center;
   gap: 8px;
   margin-bottom: 12px;
-  font-size: 9px;
-  color: #8c927f;
+  font-size: 1rem;
+  color: #5c6052;
 }
 .select-wrap {
   position: relative;
@@ -141,16 +141,16 @@
   position: absolute;
   right: 7px;
   pointer-events: none;
-  color: #737c65;
+  color: #585f4d;
 }
 .select-wrap select {
   appearance: none;
   border: 1px solid #dedfd3;
   border-radius: 4px;
   padding: 5px 25px 5px 8px;
-  color: #5b654f;
+  color: #58624d;
   background: #fffdf8;
-  font-size: 9px;
+  font-size: 1rem;
   cursor: pointer;
 }
 .capture-button {
@@ -158,8 +158,8 @@
   align-items: center;
   gap: 4px;
   margin-left: auto;
-  color: #737f63;
-  font-size: 9px;
+  color: #58614b;
+  font-size: 1rem;
 }
 .prompt-editor {
   border: 1px solid #dcded0;
@@ -177,14 +177,14 @@
   justify-content: space-between;
   gap: 10px;
   padding: 13px 13px 0;
-  font-size: 9px;
+  font-size: 1rem;
   font-weight: 600;
-  color: #5f6a52;
+  color: #56614c;
 }
 .prompt-editor label > span {
-  font-size: 8px;
+  font-size: 1rem;
   font-weight: 400;
-  color: #a0a491;
+  color: #5d5f53;
 }
 .prompt-editor textarea {
   display: block;
@@ -193,17 +193,17 @@
   max-height: 400px;
   width: 100%;
   padding: 13px 13px 7px;
-  font-size: 12px;
+  font-size: 1rem;
   line-height: 1.8;
-  color: #5c6553;
+  color: #565f4f;
   background: transparent;
   border: 0;
   border-radius: 6px;
-  outline: none !important;
+
   box-shadow: none;
 }
 .prompt-editor textarea::placeholder {
-  color: #a3aa96;
+  color: #5c6054;
 }
 .editor-footer {
   display: flex;
@@ -211,8 +211,8 @@
   justify-content: space-between;
   gap: 8px;
   padding: 7px 12px 11px;
-  font-size: 7px;
-  color: #a0a68f;
+  font-size: 1rem;
+  color: #5d6052;
 }
 .editor-footer > span:last-child {
   display: flex;
@@ -227,32 +227,32 @@
   margin: 13px 0 17px;
 }
 .sample-chips > span {
-  font-size: 6px;
+  font-size: 1rem;
   font-weight: 600;
   letter-spacing: 1px;
-  color: #a1a68f;
+  color: #5d6052;
   margin-right: 2px;
 }
 .sample-chips button {
   display: flex;
   align-items: center;
   gap: 3px;
-  font-size: 7px;
+  font-size: 1rem;
   padding: 5px 6px;
   border: 1px solid #e2e4d7;
   border-radius: 4px;
-  color: #858f76;
+  color: #59614f;
   background: #fcfcf5;
 }
 .sample-chips button.selected {
   border-color: #bbc8a6;
   background: #eff3e5;
-  color: #63764f;
+  color: #516343;
 }
 .review-button {
   width: 100%;
   min-height: 45px;
-  font-size: 11px;
+  font-size: 1rem;
   margin-top: 15px;
 }
 .sample-chips + .review-button {
@@ -266,8 +266,8 @@
 }
 .review-caption {
   text-align: center;
-  font-size: 8px;
-  color: #a1a68f;
+  font-size: 1rem;
+  color: #5d6052;
   margin: 11px 0 0;
 }
 .quiet-note {
@@ -279,12 +279,12 @@
   padding-bottom: 15px;
 }
 .tiny-spark {
-  color: #b4bda6;
-  font-size: 32px;
+  color: #5a5f51;
+  font-size: 2rem;
 }
 .quiet-note p {
-  font-size: 10px;
-  color: #949c85;
+  font-size: 1rem;
+  color: #5c6051;
   margin: 0;
   line-height: 1.6;
 }
@@ -292,8 +292,8 @@
   font-family: var(--serif);
   font-weight: 400;
   font-style: italic;
-  font-size: 15px;
-  color: #8c9779;
+  font-size: 1rem;
+  color: #59604d;
 }
 .workspace-footer {
   display: flex;
@@ -303,8 +303,8 @@
   padding: 15px 25px;
   background: #f5f5eb;
   border-top: 1px solid var(--line);
-  font-size: 8px;
-  color: #939d82;
+  font-size: 1rem;
+  color: #5b614f;
   margin-top: auto;
 }
 .workspace-footer > span {
@@ -316,8 +316,8 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  font-size: 8px;
-  color: #778764;
+  font-size: 1rem;
+  color: #556148;
   padding: 0;
 }
 .workspace-footer .status-dot {
@@ -330,7 +330,7 @@
   display: flex;
   align-items: start;
   gap: 8px;
-  font-size: 10px;
+  font-size: 1rem;
   line-height: 1.65;
   margin-top: 16px;
 }
@@ -339,12 +339,12 @@
 }
 .error-message {
   background: #f8e9e3;
-  color: #a75b47;
+  color: #8b4c3b;
   border: 1px solid #edcfc3;
 }
 .success-message {
   background: #eef2e5;
-  color: #657c4d;
+  color: #4f623d;
   border: 1px solid #dce6cc;
 }
 .review-result {
@@ -353,7 +353,7 @@
   border-radius: 7px;
   padding: 18px;
   margin-top: 23px;
-  animation: appear 0.25s ease;
+  animation: none;
 }
 .result-header {
   display: flex;
@@ -364,31 +364,31 @@
   width: 32px;
   height: 32px;
   background: #e4ebd8;
-  color: #7b8b64;
+  color: #556146;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 6px;
 }
 .result-header .eyebrow {
-  font-size: 6px;
+  font-size: 1rem;
   letter-spacing: 1px;
-  color: #91a07d;
+  color: #56604b;
 }
 .result-header h2 {
   font-family: var(--serif);
-  font-size: 20px;
+  font-size: 1.25rem;
   letter-spacing: -0.5px;
   margin: 5px 0 0;
 }
 .result-summary {
-  font-size: 10px;
-  color: #7f8a71;
+  font-size: 1rem;
+  color: #58604f;
   margin: 14px 0;
 }
 .revised-prompt {
   white-space: pre-wrap;
-  font-size: 11px;
+  font-size: 1rem;
   line-height: 1.8;
   border: 1px solid #e0e5d6;
   background: #fffdf6;
@@ -405,8 +405,8 @@
   display: flex;
   gap: 6px;
   align-items: start;
-  font-size: 8px;
-  color: #889879;
+  font-size: 1rem;
+  color: #56614d;
   line-height: 1.6;
 }
 .change-list svg {
@@ -420,17 +420,17 @@
   flex-wrap: wrap;
 }
 .result-actions .button {
-  font-size: 9px;
+  font-size: 1rem;
   padding: 8px 12px;
   min-height: 32px;
   gap: 7px;
 }
 .result-actions .text-button {
-  font-size: 9px;
-  color: #7b886b;
+  font-size: 1rem;
+  color: #58624d;
 }
 .result-actions .icon-button {
-  color: #82936e;
+  color: #546149;
   border: 1px solid #d8e0ca;
   width: 33px;
   height: 32px;
@@ -438,8 +438,8 @@
 .questions {
   padding-left: 19px;
   margin: 17px 0 0;
-  font-size: 11px;
-  color: #667856;
+  font-size: 1rem;
+  color: #516247;
   display: grid;
   gap: 15px;
   line-height: 1.8;
@@ -448,20 +448,20 @@
   padding-left: 5px;
 }
 .stale-message {
-  font-size: 9px;
-  color: #a37748;
+  font-size: 1rem;
+  color: #785834;
   padding-top: 12px;
 }
 .secondary-pane > .eyebrow {
-  font-size: 7px;
-  color: #8d987d;
+  font-size: 1rem;
+  color: #59614f;
 }
 .secondary-pane h1 {
-  font-size: 34px;
+  font-size: 2.125rem;
   margin: 12px 0 14px;
 }
 .secondary-pane > .muted {
-  font-size: 11px;
+  font-size: 1rem;
   line-height: 1.8;
   margin-bottom: 27px;
 }
@@ -471,23 +471,23 @@
   margin-top: 40px;
   text-align: center;
   padding: 35px 20px;
-  color: #9ba88a;
+  color: #575f4d;
 }
 .empty-library h2 {
-  font-size: 23px;
+  font-size: 1.4375rem;
   line-height: 1.2;
   margin: 20px auto 13px;
   max-width: 270px;
-  color: #687958;
+  color: #536248;
 }
 .empty-library p {
-  font-size: 11px;
+  font-size: 1rem;
   max-width: 230px;
   margin: 0 auto 22px;
-  color: #8f9d7d;
+  color: #58614d;
 }
 .empty-library .button {
-  font-size: 10px;
+  font-size: 1rem;
 }
 .saved-list {
   display: grid;
@@ -500,13 +500,13 @@
   background: #f9faf3;
 }
 .saved-list .eyebrow {
-  font-size: 6px;
-  color: #99a388;
+  font-size: 1rem;
+  color: #595f4f;
 }
 .saved-list p {
-  font-size: 11px;
+  font-size: 1rem;
   line-height: 1.8;
-  color: #6a7958;
+  color: #556248;
   margin: 10px 0 17px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -517,23 +517,23 @@
   justify-content: space-between;
 }
 .saved-list .text-button {
-  font-size: 9px;
-  color: #7a8e63;
+  font-size: 1rem;
+  color: #546345;
 }
 .saved-list .icon-button {
-  color: #9a9f8b;
+  color: #5c5f52;
 }
 .field-label {
-  font-size: 10px;
+  font-size: 1rem;
   font-weight: 600;
   display: flex;
   justify-content: space-between;
   margin: 22px 0 11px;
-  color: #657754;
+  color: #536447;
 }
 .field-label > span {
   font-weight: 400;
-  color: #9ca78d;
+  color: #5a6151;
 }
 .voice-options {
   display: grid;
@@ -567,14 +567,14 @@
   background-color: #7c9266;
 }
 .voice-options strong {
-  font-size: 11px;
+  font-size: 1rem;
   font-weight: 600;
-  color: #687b56;
+  color: #536447;
   display: block;
 }
 .voice-options small {
-  font-size: 9px;
-  color: #94a183;
+  font-size: 1rem;
+  color: #59604e;
   display: block;
   margin-top: 5px;
 }
@@ -586,28 +586,28 @@
   border: 1px solid #dbe2ce;
   background: #fffdf6;
   padding: 13px;
-  font-size: 11px;
+  font-size: 1rem;
   line-height: 1.7;
-  color: #6a7d56;
+  color: #526245;
   border-radius: 5px;
 }
 .context-input::placeholder {
-  color: #a0ac90;
+  color: #5a6151;
 }
 .field-hint {
-  font-size: 8px;
-  color: #98a788;
+  font-size: 1rem;
+  color: #58614f;
   line-height: 1.7;
   margin: 9px 0 18px;
 }
 .secondary-pane > .button-dark {
-  font-size: 10px;
+  font-size: 1rem;
   min-height: 38px;
 }
 .reset-preferences {
   margin-left: 14px;
-  font-size: 9px;
-  color: #91a17d;
+  font-size: 1rem;
+  color: #56604b;
 }
 .workspace-page {
   display: grid;
@@ -631,8 +631,8 @@
   position: absolute;
   top: 10px;
   left: 0;
-  font-size: 11px;
-  color: #849273;
+  font-size: 1rem;
+  color: #56604c;
 }
 .workspace-side > svg {
   color: var(--coral);
@@ -642,26 +642,26 @@
   margin-bottom: 30px;
 }
 .workspace-side h2 {
-  font-size: 61px;
+  font-size: 3.8125rem;
   line-height: 1.04;
   margin-bottom: 23px;
 }
 .workspace-side > p {
-  font-size: 13px;
+  font-size: 1rem;
   max-width: 280px;
-  color: #839076;
+  color: #58624f;
 }
 .workspace-side > .text-link {
   width: fit-content;
-  font-size: 11px;
+  font-size: 1rem;
   gap: 10px;
   margin-top: 15px;
 }
 .side-note {
   font-family: var(--serif);
   font-style: italic;
-  font-size: 14px;
-  color: #a4ae98;
+  font-size: 1rem;
+  color: #595f52;
   margin-top: auto;
   padding-top: 60px;
   padding-bottom: 10px;
@@ -692,7 +692,7 @@
   padding-inline: 20px;
 }
 .extension-workspace .workspace-heading h1 {
-  font-size: 31px;
+  font-size: 1.9375rem;
 }
 .spin {
   animation: spin 1s linear infinite;
@@ -719,10 +719,10 @@
     grid-template-columns: 1fr 1.5fr;
   }
   .workspace-side h2 {
-    font-size: 45px;
+    font-size: 2.8125rem;
   }
   .workspace-side > p {
-    font-size: 11px;
+    font-size: 1rem;
   }
   .workspace-side > svg {
     width: 75px;
@@ -732,7 +732,7 @@
     gap: 18px;
   }
   .workspace-tabs > button {
-    font-size: 10px;
+    font-size: 1rem;
   }
   .workspace-body {
     padding-inline: 20px;
@@ -769,13 +769,13 @@
     gap: 22px;
   }
   .workspace-tabs > button {
-    font-size: 10px;
+    font-size: 1rem;
   }
   .workspace-heading h1 {
-    font-size: 31px;
+    font-size: 1.9375rem;
   }
   .prompt-editor label > span {
-    font-size: 7px;
+    font-size: 1rem;
   }
   .workspace-footer {
     padding-inline: 18px;
@@ -784,16 +784,16 @@
     width: 13px;
   }
   .mode-strip {
-    font-size: 8px;
+    font-size: 1rem;
   }
   .mode-strip > button {
-    font-size: 8px;
+    font-size: 1rem;
   }
   .brand-small > span {
-    font-size: 23px;
+    font-size: 1.4375rem;
   }
   .workspace .eyebrow {
-    font-size: 7px;
+    font-size: 1rem;
   }
 }
 @media (max-width: 360px) {
@@ -801,10 +801,10 @@
     gap: 15px;
   }
   .workspace-tabs > button {
-    font-size: 9px;
+    font-size: 1rem;
   }
   .workspace-heading h1 {
-    font-size: 28px;
+    font-size: 1.75rem;
   }
   .workspace-spark {
     width: 34px;
@@ -820,7 +820,7 @@
     padding-inline: 15px;
   }
   .version-chip {
-    font-size: 6px;
+    font-size: 1rem;
   }
   .sample-chips {
     gap: 5px;
@@ -829,18 +829,18 @@
     display: none;
   }
   .workspace-footer {
-    font-size: 7px;
+    font-size: 1rem;
   }
   .workspace-footer button {
-    font-size: 7px;
+    font-size: 1rem;
   }
   .mode-strip {
     gap: 5px;
   }
   .mode-strip > span:not(.status-dot) {
-    font-size: 7px;
+    font-size: 1rem;
   }
   .mode-strip button {
-    font-size: 7px;
+    font-size: 1rem;
   }
 }

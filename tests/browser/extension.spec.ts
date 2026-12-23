@@ -1,5 +1,6 @@
 import { test, expect, chromium } from '@playwright/test';
 import path from 'node:path';
+import AxeBuilder from '@axe-core/playwright';
 
 test('unpacked extension loads and captures only the requested draft', async () => {
   const extensionPath = path.resolve('dist/extension');
@@ -38,12 +39,30 @@ test('unpacked extension loads and captures only the requested draft', async () 
     const id = worker.url().split('/')[2];
     const panel = await context.newPage();
     await panel.goto(`chrome-extension://${id}/panel.html`);
+    await panel.setViewportSize({ width: 320, height: 900 });
+    expect(
+      (
+        await new AxeBuilder({ page: panel })
+          .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+          .analyze()
+      ).violations,
+    ).toEqual([]);
+    expect(await panel.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(
+      true,
+    );
     await expect(panel.getByRole('button', { name: 'Give it a little brio' })).toBeVisible();
     await panel.getByRole('button', { name: 'Keep it simple' }).click();
     await panel.getByRole('button', { name: 'Give it a little brio' }).click();
     await expect(panel.getByRole('region', { name: 'Review result' })).toContainText(
       'Ready as written.',
     );
+    expect(
+      (
+        await new AxeBuilder({ page: panel })
+          .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+          .analyze()
+      ).violations,
+    ).toEqual([]);
     expect(errors).toEqual([]);
   } finally {
     await context.close();

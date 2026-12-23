@@ -17,9 +17,16 @@ export function Spark({ className = '' }: { className?: string }) {
   );
 }
 
-export function Brand({ small = false }: { small?: boolean }) {
+export function Brand({ small = false, href = '/' }: { small?: boolean; href?: string }) {
+  const external = href.startsWith('http');
   return (
-    <a href="/" className={`brand ${small ? 'brand-small' : ''}`} aria-label="Prompt Brio home">
+    <a
+      href={href}
+      className={`brand ${small ? 'brand-small' : ''}`}
+      aria-label={`promptbrio. home${external ? ' (opens in a new tab)' : ''}`}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noreferrer' : undefined}
+    >
       <Spark />
       <span>
         prompt<span className="brand-brio">brio</span>

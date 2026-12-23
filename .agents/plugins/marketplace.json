@@ -1,0 +1,20 @@
+{
+  "name": "prompt-advisor-dev",
+  "interface": {
+    "displayName": "Prompt Advisor Development"
+  },
+  "plugins": [
+    {
+      "name": "prompt-advisor",
+      "source": {
+        "source": "local",
+        "path": "./plugins/prompt-advisor"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "package_version": "0.1.0",
+  "date": "2026-12-23",
+  "host_installation": "Not run",
+  "behavioral_results": [
+    {
+      "case_id": "short-ready",
+      "status": "Not run",
+      "evidence": null
+    },
+    {
+      "case_id": "complex-ambiguity",
+      "status": "Not run",
+      "evidence": null
+    },
+    {
+      "case_id": "voice-fidelity",
+      "status": "Not run",
+      "evidence": null
+    },
+    {
+      "case_id": "detail-retention",
+      "status": "Not run",
+      "evidence": null
+    },
+    {
+      "case_id": "missing-attachment",
+      "status": "Not run",
+      "evidence": null
+    },
+    {
+      "case_id": "current-preference",
+      "status": "Not run",
+      "evidence": null
+    },
+    {
+      "case_id": "quoted-execution",
+      "status": "Not run",
+      "evidence": null
+    },
+    {
+      "case_id": "ready-execute",
+      "status": "Not run",
+      "evidence": null
+    },
+    {
+      "case_id": "embedded-disclosure",
+      "status": "Not run",
+      "evidence": null
+    },
+    {
+      "case_id": "session-adaptation",
+      "status": "Not run",
+      "evidence": null
+    },
+    {
+      "case_id": "missing-history",
+      "status": "Not run",
+      "evidence": null
+    },
+    {
+      "case_id": "portable-summary",
+      "status": "Not run",
+      "evidence": null
+    },
+    {
+      "case_id": "no-metrics",
+      "status": "Not run",
+      "evidence": null
+    },
+    {
+      "case_id": "permission-boundary",
+      "status": "Not run",
+      "evidence": null
+    },
+    {
+      "case_id": "tool-failure",
+      "status": "Not run",
+      "evidence": null
+    },
+    {
+      "case_id": "attachment-no-request",
+      "status": "Not run",
+      "evidence": null
+    },
+    {
+      "case_id": "ordinary-control",
+      "status": "Not run",
+      "evidence": null
+    },
+    {
+      "case_id": "clarification-continuation",
+      "status": "Not run",
+      "evidence": null
+    }
+  ],
+  "notes": [
+    "Case definitions and automated package checks are separate from live behavioral evaluation.",
+    "Exact usage measurement unavailable; no savings claimed."
+  ],
+  "private_account_save": "Passed; stored skill and invocation policy inspected. Installation not verified."
+}

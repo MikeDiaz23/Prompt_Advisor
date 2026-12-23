@@ -1,0 +1,33 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "prompt-advisor",
+  "version": "0.1.0",
+  "description": "Review a request before the main task, preserving intent and asking only consequential questions.",
+  "repository": "https://github.com/MikeDiaz23/Prompt_Advisor",
+  "keywords": ["prompts", "clarification", "task-planning"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Prompt Advisor",
+        "shortDescription": "Clarify requests before work",
+        "longDescription": "Explicitly review a request before the main task. Leave sufficient prompts alone, ask consequential questions, and offer faithful revisions when useful. Choose review only or review and execute. Uses the host's available model, context, and tools; review itself consumes usage. Savings and cross-conversation memory are not guaranteed.",
+        "category": "Productivity",
+        "capabilities": [],
+        "defaultPrompt": [
+          "Review this prompt only; do not execute it: [paste prompt]",
+          "Review this request, resolve blocking ambiguity, then execute: [paste request]"
+        ]
+      },
+      "review": {
+        "prompts": [
+          "Review only: Rewrite this sentence in a friendly tone: Please send the report by Friday.",
+          "Review only: Migrate our production database this weekend.",
+          "Review and execute: Give me three short subject lines for a team lunch invitation."
+        ]
+      },
+      "publication": {
+        "release_notes": "Initial development package: explicit review modes, proportional clarification, faithful rewriting, and a user-mediated preference summary. Live installation and behavioral evaluation remain pending."
+      }
+    }
+  }
+}

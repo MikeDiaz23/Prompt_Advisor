@@ -1,0 +1,6 @@
+interface:
+  display_name: Prompt Advisor
+  short_description: Clarify requests before work
+  default_prompt: "Review this prompt only; preserve my intent and ask only material questions: [paste prompt]"
+policy:
+  allow_implicit_invocation: false

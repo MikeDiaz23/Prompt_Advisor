@@ -17,20 +17,20 @@
   inset: -12%;
   pointer-events: none;
 }
-.ambient-tone-warm {
+.ambient-tone-violet {
   background: radial-gradient(
     ellipse 60% 64% at 77% 32%,
-    rgb(206 153 127 / 13%) 0%,
-    rgb(206 153 127 / 5%) 45%,
+    rgb(139 112 255 / 13%) 0%,
+    rgb(139 112 255 / 5%) 45%,
     transparent 78%
   );
   transform: translate3d(var(--wash-x), var(--wash-y), 0);
 }
-.ambient-tone-sage {
+.ambient-tone-cyan {
   background: radial-gradient(
     ellipse 60% 64% at 24% 68%,
-    rgb(150 177 131 / 15%) 0%,
-    rgb(150 177 131 / 5%) 45%,
+    rgb(73 200 228 / 15%) 0%,
+    rgb(73 200 228 / 5%) 45%,
     transparent 78%
   );
   transform: translate3d(calc(var(--wash-x) * -0.65), calc(var(--wash-y) * -0.75), 0);

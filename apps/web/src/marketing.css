@@ -56,14 +56,14 @@
   display: flex;
   flex-direction: column;
   padding: 1.75rem;
-  border: 1px solid #87917b;
-  background: #f6f5ec;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-soft);
   border-radius: 10px;
   min-width: 0;
 }
 .editorial-card:hover,
 .integration-card:hover {
-  background: #efeee2;
+  background: var(--tint);
 }
 .editorial-card .eyebrow {
   display: flex;
@@ -104,9 +104,9 @@
   flex-direction: column;
   align-items: flex-start;
   padding: 2rem;
-  border: 1px solid #87917b;
+  border: 1px solid var(--border-strong);
   border-radius: 12px;
-  background: #f6f5ec;
+  background: var(--surface-soft);
   min-width: 0;
 }
 .integration-card img {
@@ -125,8 +125,8 @@
 .editorial-note {
   padding: 2rem;
   margin-block: 3rem;
-  border: 1px solid #87917b;
-  background: #f0f0e5;
+  border: 1px solid var(--border-strong);
+  background: var(--tint);
   border-radius: 10px;
 }
 .marketing-main h2 {
@@ -178,15 +178,15 @@
   margin-block: 2rem;
 }
 .worked-example {
-  border: 1px solid #87917b;
+  border: 1px solid var(--border-strong);
   border-radius: 12px;
   overflow: hidden;
-  background: #fffdf7;
+  background: var(--surface-soft);
   margin-block: 2rem;
 }
 .example-heading {
   padding: 1.5rem 2rem;
-  border-bottom: 1px solid #87917b;
+  border-bottom: 1px solid var(--border-strong);
 }
 .example-heading p {
   font-size: 0.875rem;
@@ -201,8 +201,8 @@
   padding: 2rem;
 }
 .example-pair > div:last-child {
-  background: #edf0e4;
-  border-left: 1px solid #87917b;
+  background: var(--tint);
+  border-left: 1px solid var(--border-strong);
 }
 .example-pair h3 {
   margin: 0 0 1rem;
@@ -217,7 +217,7 @@
   font-size: 1rem;
   line-height: 1.8;
   margin: 0;
-  border-top: 1px solid #87917b;
+  border-top: 1px solid var(--border-strong);
   color: var(--muted);
 }
 .advice-grid {
@@ -236,14 +236,14 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 2rem;
-  border-top: 1px solid #87917b;
+  border-top: 1px solid var(--border-strong);
   margin-top: 4rem;
   padding-block: 3rem;
 }
 .editorial-next > svg {
   width: 3rem;
   height: 3rem;
-  color: var(--coral);
+  color: var(--brand);
 }
 .editorial-next h2,
 .editorial-next p {
@@ -266,7 +266,7 @@
 }
 .guide-contents {
   max-width: 800px;
-  border-block: 1px solid #87917b;
+  border-block: 1px solid var(--border-strong);
   padding: 1.5rem 0;
 }
 .guide-contents h2 {
@@ -332,7 +332,7 @@
   }
   .example-pair > div:last-child {
     border-left: 0;
-    border-top: 1px solid #87917b;
+    border-top: 1px solid var(--border-strong);
   }
   .integration-card,
   .editorial-card,

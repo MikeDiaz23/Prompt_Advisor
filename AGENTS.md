@@ -24,15 +24,16 @@ content card; do not wait for the user to ask again.
 
 ## Primary calls to action
 
-Use the shared `button-primary` class and Brio coral color tokens for primary
+Use the shared `button-primary` class and Brio violet color tokens for primary
 actions across the site and extension. Preserve accessible foreground contrast,
 hover and focus treatment, and distinct disabled states.
 
 ## Website visual direction
 
-Keep the site inviting and refined: warm ivory canvas, white product surfaces,
-coral actions, DM Sans for interface/body text, and Instrument Serif for the
-main editorial headings. Use `apps/web/src/site-theme.css` as the website theme.
+Keep the site inviting and refined: cool off-white canvas, ink navy text, white
+product surfaces, electric violet actions, and restrained cyan accents. Use
+`packages/ui/palette.css` as the shared color source. Keep DM Sans for
+interface/body text and Instrument Serif for the main editorial headings. Use `apps/web/src/site-theme.css` as the website theme.
 Keep product/card headings precise, avoid floating slogans and decorative
 clutter, and preserve the grouped footer and multipage hierarchy. Self-host
 fonts and retain their license notices. All visual changes must preserve the
@@ -91,7 +92,7 @@ word and line spacing, and verify wrapping at narrow widths when changing type.
 
 ## Brand identity
 
-Use the plum lowercase b with its rising accent from `packages/ui/Brand.tsx`
+Use the violet lowercase b with its rising accent from `packages/ui/Brand.tsx`
 and `packages/ui/brand-mark.ts`. Keep the favicon and extension icons consistent.
 Avoid radial asterisk marks that resemble Claude. The interactive star companion
 is a separate illustration; preserve it and its existing sections.

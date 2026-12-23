@@ -100,8 +100,8 @@ export function AmbientBackdrop() {
       aria-hidden="true"
       data-motion-skip
     >
-      <div className="ambient-tone ambient-tone-warm" />
-      <div className="ambient-tone ambient-tone-sage" />
+      <div className="ambient-tone ambient-tone-violet" />
+      <div className="ambient-tone ambient-tone-cyan" />
     </div>
   );
 }

@@ -1,0 +1,24 @@
+/* Shared color system for the marketing website and extension workspace. */
+:root {
+  --paper: #f7f8ff;
+  --surface: #ffffff;
+  --surface-soft: #f5f6fc;
+  --ink: #141a31;
+  --muted: #566078;
+  --line: #dce1f0;
+  --border-strong: #8893ad;
+  --tint: #edf0fc;
+  --brand: #5b3df5;
+  --brand-hover: #4828d6;
+  --brand-text: #4830bd;
+  --brand-soft: #eeeaff;
+  --brand-line: #c8bcff;
+  --brand-light: #d4caff;
+  --cyan-soft: #e9f9fc;
+  --cyan-line: #b5e6f0;
+  --cyan-text: #08677a;
+  --error: #a52a46;
+  --error-soft: #fff0f3;
+  --error-line: #efb7c5;
+  --brio-ink: #5b3df5;
+}

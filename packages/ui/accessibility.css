@@ -25,9 +25,9 @@ a.button {
 }
 button:disabled {
   opacity: 1;
-  background: #eeeee4;
-  color: #535d49;
-  border-color: #78836b;
+  background: var(--tint);
+  color: var(--muted);
+  border-color: var(--border-strong);
 }
 button,
 a,
@@ -42,7 +42,7 @@ input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 [role='tabpanel']:focus-visible {
-  outline: 3px solid #873721;
+  outline: 3px solid var(--brand);
   outline-offset: 4px;
 }
 input,
@@ -51,14 +51,14 @@ select {
   font-size: 1rem;
 }
 textarea::placeholder {
-  color: #59634f;
+  color: var(--muted);
   opacity: 1;
 }
 .button-outline,
 .select-wrap select,
 .prompt-editor,
 .context-input {
-  border-color: #78836b;
+  border-color: var(--border-strong);
 }
 .button,
 .text-button,
@@ -75,8 +75,8 @@ textarea::placeholder {
   left: 0.75rem;
   z-index: 1000;
   padding: 0.75rem 1rem;
-  color: #fffdf6;
-  background: #292e29;
+  color: var(--surface-soft);
+  background: var(--ink);
   border-radius: 4px;
   transform: translateY(-180%);
 }
@@ -185,7 +185,7 @@ textarea::placeholder {
   margin-inline: auto;
 }
 .spark-orbit {
-  background: #e8ecdf;
+  background: var(--tint);
   padding: 0.2rem 0.45rem;
   border-radius: 3px;
   z-index: 1;
@@ -228,7 +228,7 @@ textarea::placeholder {
   position: static;
   width: fit-content;
   margin-bottom: 1rem;
-  background: #586449;
+  background: var(--muted);
 }
 .plan-card h3 {
   line-height: 1.3;
@@ -292,7 +292,7 @@ textarea::placeholder {
   white-space: normal;
 }
 .workspace-tabs > button.active {
-  border-bottom-color: #536742;
+  border-bottom-color: var(--muted);
 }
 .workspace-tabs > button.active::after {
   display: none;
@@ -341,7 +341,7 @@ textarea::placeholder {
 .editor-label > span {
   font-size: 0.875rem;
   line-height: 1.6;
-  color: #535d49;
+  color: var(--muted);
 }
 .prompt-editor textarea {
   font-size: 1rem;
@@ -446,17 +446,17 @@ textarea::placeholder {
   align-items: flex-start;
   gap: 0.875rem;
   padding: 1rem;
-  border: 1px solid #78836b;
+  border: 1px solid var(--border-strong);
   border-radius: 5px;
-  background: #fffdf7;
+  background: var(--surface-soft);
   cursor: pointer;
 }
 .voice-options label:has(input:focus-visible) {
-  outline: 3px solid #873721;
+  outline: 3px solid var(--brand);
   outline-offset: 3px;
 }
 .voice-options input {
-  accent-color: #3f602e;
+  accent-color: var(--muted);
   width: 1.25rem;
   height: 1.25rem;
   margin: 0.2rem 0 0;
@@ -591,13 +591,13 @@ textarea::placeholder {
 .hero-demo .preview-switcher button {
   font-size: 0.875rem;
   padding: 0.5rem;
-  border: 1px solid #89957b;
+  border: 1px solid var(--border-strong);
   border-radius: 5px;
 }
 .hero-demo .preview-switcher button.active {
-  color: #3b512a;
-  background: #edf2e5;
-  border-color: #667b51;
+  color: var(--ink);
+  background: var(--tint);
+  border-color: var(--muted);
 }
 .hero-demo .demo-thinking strong {
   font-size: 1.125rem;

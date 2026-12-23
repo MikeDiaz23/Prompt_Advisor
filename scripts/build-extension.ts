@@ -82,7 +82,7 @@ for (const size of [16, 32, 48, 128]) {
         for (let dx = 0; dx < 4; dx++) {
           const px = ((x + (dx + 0.5) / 4) / size) * 44 - 2;
           const py = ((y + (dy + 0.5) / 4) / size) * 44 - 2;
-          const color = inside(px, py) ? ink : [250, 249, 246];
+          const color = inside(px, py) ? ink : [247, 248, 255];
           color.forEach((value, index) => (colors[index] += value / 16));
         }
       const offset = y * (size * 4 + 1) + 1 + x * 4;

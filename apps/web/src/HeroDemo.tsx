@@ -292,7 +292,7 @@ export function HeroDemo() {
             <MousePointer2
               className="demo-pointer demo-pointer-review"
               size={23}
-              fill="#292e29"
+              fill="currentColor"
               aria-hidden="true"
             />
           )}
@@ -373,7 +373,7 @@ export function HeroDemo() {
                   <MousePointer2
                     className="demo-pointer demo-pointer-apply"
                     size={23}
-                    fill="#292e29"
+                    fill="currentColor"
                     aria-hidden="true"
                   />
                 )}

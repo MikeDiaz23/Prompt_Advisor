@@ -1,5 +1,5 @@
 .brio-companion {
-  --face-color: #fffaf0;
+  --face-color: var(--surface);
   width: 100%;
   aspect-ratio: 1;
   position: relative;
@@ -22,10 +22,10 @@
   touch-action: manipulation;
 }
 .companion-button:hover {
-  background: #ffffff24;
+  background: rgb(255 255 255 / 14.12%);
 }
 .companion-button:focus-visible {
-  outline: 3px solid var(--coral);
+  outline: 3px solid var(--brand);
   outline-offset: 4px;
 }
 .companion-stage {
@@ -41,11 +41,11 @@
   height: 100%;
 }
 .companion-shadow {
-  fill: #cdd7bf;
+  fill: var(--cyan-line);
 }
 .companion-shape {
-  fill: var(--coral);
-  stroke: var(--coral);
+  fill: var(--brand);
+  stroke: var(--brand);
   stroke-width: 2;
 }
 .companion-tilt {
@@ -83,7 +83,7 @@
   opacity: 0;
 }
 .companion-cheek {
-  fill: #f0ae92;
+  fill: var(--brand-light);
   opacity: 0;
 }
 .eye-dot,
@@ -114,17 +114,17 @@
   gap: 0.5rem;
   max-width: 100%;
   padding: 0.375rem 0.875rem;
-  border: 1px solid #9ba88d;
+  border: 1px solid var(--border-strong);
   border-radius: 2rem;
-  background: #f8faf3;
+  background: var(--surface-soft);
   font-size: 0.875rem;
   line-height: 1.5;
   font-weight: 500;
-  color: #43513b;
+  color: var(--muted);
 }
 .companion-button:hover .companion-label {
-  border-color: var(--coral);
-  color: var(--coral);
+  border-color: var(--brand);
+  color: var(--brand);
 }
 .brio-companion[data-intro='playing'][data-in-view='true'] .companion-welcome {
   animation: companion-hello 2400ms cubic-bezier(0.2, 0.8, 0.3, 1) both;

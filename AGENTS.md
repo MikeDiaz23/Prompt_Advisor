@@ -68,3 +68,6 @@ Use right arrows for internal forward navigation, left arrows for back links,
 and remove outward-link indicators from in-place actions such as sign-in,
 switching samples, or reacting to the character. Keep external/new-tab behavior clear in accessible
 link names. Apply this convention to new buttons and cards by default.
+
+Use play/pause icons only for controls that actually start or pause media or
+an animation. Links to written guides or steps should use navigation icons.

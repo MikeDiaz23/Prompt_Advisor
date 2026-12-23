@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, Play, ShieldCheck, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, ShieldCheck, X } from 'lucide-react';
 import { Spark } from '../../../packages/ui/Brand';
 import { Workspace } from '../../../packages/ui/Workspace';
 import { HeroDemo } from './HeroDemo';
@@ -127,10 +127,8 @@ function Landing({ account }: { account: () => void }) {
                 <ArrowRight size={18} />
               </a>
               <a className="hero-secondary" href="/how-it-works">
-                <span className="play-circle">
-                  <Play size={12} fill="currentColor" />
-                </span>
                 See how it works
+                <ArrowRight size={18} aria-hidden="true" />
               </a>
             </div>
             <div className="hero-fine">

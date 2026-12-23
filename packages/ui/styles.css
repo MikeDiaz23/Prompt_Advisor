@@ -327,16 +327,6 @@ em {
   gap: 9px;
   font-size: 1rem;
 }
-.play-circle {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 1px solid #babcad;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding-left: 2px;
-}
 .hero-fine {
   display: flex;
   align-items: center;
@@ -1509,10 +1499,6 @@ em {
   .hero-secondary {
     font-size: 1rem;
     gap: 6px;
-  }
-  .play-circle {
-    width: 25px;
-    height: 25px;
   }
   .hero-fine {
     font-size: 1rem;

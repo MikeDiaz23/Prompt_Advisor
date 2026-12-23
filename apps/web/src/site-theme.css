@@ -164,11 +164,6 @@ p {
   gap: 0.625rem;
   color: var(--ink);
 }
-.play-circle {
-  width: 2rem;
-  height: 2rem;
-  border-color: #a7aaa0;
-}
 .hero-fine {
   font-size: 0.875rem;
   margin-top: 1.125rem;

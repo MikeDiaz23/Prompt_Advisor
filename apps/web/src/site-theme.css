@@ -18,6 +18,7 @@ h1,
 h2,
 h3 {
   text-wrap: balance;
+  letter-spacing: 0;
 }
 p {
   text-wrap: pretty;
@@ -43,7 +44,10 @@ p {
   font-family: var(--serif);
   font-size: 2rem;
   font-weight: 400;
-  letter-spacing: -0.05em;
+  letter-spacing: 0.005em;
+}
+.brand-brio {
+  margin-inline-start: 0.04em;
 }
 .brand-dot {
   font-size: inherit;
@@ -92,7 +96,7 @@ p {
   padding: 0.875rem 1.25rem;
   font-weight: 600;
   font-size: 0.9375rem;
-  letter-spacing: -0.015em;
+  letter-spacing: 0;
   gap: 0.75rem;
 }
 .button-primary {
@@ -140,8 +144,9 @@ p {
   font-family: var(--serif);
   font-weight: 400;
   font-size: clamp(4rem, 6.2vw, 5.75rem);
-  line-height: 0.98;
-  letter-spacing: -0.045em;
+  line-height: 1.08;
+  letter-spacing: 0;
+  word-spacing: 0.05em;
   margin: 0 0 1.75rem;
   max-width: 100%;
 }
@@ -284,7 +289,7 @@ p {
   font-weight: 400;
   font-size: 1.625rem;
   line-height: 1.2;
-  letter-spacing: -0.015em;
+  letter-spacing: 0;
 }
 .hero-demo .demo-result > p,
 .hero-demo .demo-questions {
@@ -372,7 +377,7 @@ p {
   font-size: clamp(2.25rem, 4vw, 3.5rem);
   font-weight: 400;
   line-height: 1.08;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
   margin: 0.75rem 0 0;
 }
 .section-top > p {
@@ -407,7 +412,7 @@ p {
   font-family: var(--serif);
   font-size: 2rem;
   line-height: 1.15;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   margin: 2rem 0 1rem;
 }
 .editorial-card p {
@@ -435,8 +440,8 @@ p {
   font-family: var(--serif);
   font-weight: 400;
   font-size: clamp(3rem, 5vw, 4.75rem);
-  line-height: 1.05;
-  letter-spacing: -0.025em;
+  line-height: 1.1;
+  letter-spacing: 0;
   margin: 1.25rem auto 2rem;
 }
 .closing-section h2 > svg {
@@ -543,9 +548,9 @@ p {
 .editorial-intro h1 {
   font-family: var(--serif);
   font-size: clamp(3rem, 5.5vw, 4.75rem);
-  line-height: 1.02;
+  line-height: 1.1;
   font-weight: 400;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
   margin: 1.125rem 0 1.5rem;
 }
 .editorial-lead {
@@ -558,12 +563,12 @@ p {
   font-family: var(--serif);
   font-size: clamp(2rem, 3.2vw, 3rem);
   line-height: 1.15;
-  letter-spacing: -0.025em;
+  letter-spacing: 0;
 }
 .marketing-main h3 {
   font-family: var(--serif);
   font-size: 1.75rem;
-  letter-spacing: -0.015em;
+  letter-spacing: 0;
 }
 .integration-grid {
   gap: 1.5rem;
@@ -757,7 +762,7 @@ p {
 .manifesto-copy h2 {
   font-family: var(--serif);
   font-size: 3.5rem;
-  letter-spacing: -0.025em;
+  letter-spacing: 0;
 }
 .plan-card {
   background: #fffefa;
@@ -776,7 +781,7 @@ p {
 .plan-price {
   font-family: var(--serif);
   font-size: 3rem;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 .plan-price span {
   font-family: 'DM Sans Variable', Arial, sans-serif;
@@ -802,7 +807,7 @@ p {
 .info-page > h1 {
   font-family: var(--serif);
   font-size: 4.5rem;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
 }
 .info-lead {
   font-size: 1.125rem;
@@ -827,7 +832,7 @@ p {
   font-family: var(--serif);
   font-size: 2.75rem;
   line-height: 1.1;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 .workspace-header {
   padding: 1.25rem 1.5rem;
@@ -1128,7 +1133,7 @@ p {
   font-size: 1.25rem;
   font-weight: 500;
   line-height: 1.45;
-  letter-spacing: -0.025em;
+  letter-spacing: 0;
 }
 
 /* Labels speak in the same calm sentence case as the rest of the product. */
@@ -1199,7 +1204,7 @@ p {
   font-family: var(--serif);
   font-size: clamp(2.5rem, 4vw, 3.5rem);
   line-height: 1.1;
-  letter-spacing: -0.025em;
+  letter-spacing: 0;
   margin: 1rem 0 1.5rem;
 }
 .token-value-copy h2 em {

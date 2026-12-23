@@ -202,7 +202,7 @@ em {
   font-family: var(--serif);
   font-size: 1.6875rem;
   font-weight: 600;
-  letter-spacing: -1.5px;
+  letter-spacing: 0;
 }
 .brand-brio {
   font-style: italic;

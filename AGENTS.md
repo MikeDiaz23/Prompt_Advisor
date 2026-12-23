@@ -79,3 +79,9 @@ cost for usage-billed AI. Keep the benefit visible without claiming guaranteed
 savings or factual accuracy. A richer prompt may add input tokens; compare the
 full workflow, including review costs. Distinguish token-based API charges from
 a fixed chatbot subscription, and cite current provider sources in guides.
+
+## Typography spacing
+
+Keep Instrument Serif and DM Sans, with natural, open spacing. Avoid negative
+letter spacing that compresses the headings or wordmark. Preserve comfortable
+word and line spacing, and verify wrapping at narrow widths when changing type.

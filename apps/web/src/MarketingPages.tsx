@@ -74,7 +74,7 @@ function PlatformCards() {
       {platforms.map((p) => (
         <a key={p.slug} className="integration-card" href={`/for/${p.slug}`}>
           <img src={`/platform-logos/${p.logo}`} alt="" width="44" height="44" />
-          <span className="eyebrow">BROWSER INTEGRATION IN DEVELOPMENT</span>
+          <span className="eyebrow">IN DEVELOPMENT</span>
           <h2>Prompt Brio for {p.name}</h2>
           <p>{p.intro}</p>
           <span className="editorial-card-action">
@@ -107,7 +107,7 @@ function Example({ before, after, reason }: { before: string; after: string; rea
     <section className="worked-example">
       <div className="example-heading">
         <span className="eyebrow">A WORKED EXAMPLE</span>
-        <p>Illustrative wording you can adapt. No AI response or result is being claimed.</p>
+        <p>A practical before and after. Adapt the details to your own work.</p>
       </div>
       <div className="example-pair">
         <div>

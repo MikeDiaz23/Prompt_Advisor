@@ -44,7 +44,8 @@ read chat history or send your message automatically. Live reviews will require
 the later account and AI connections; an unconfigured service is reported
 honestly instead of returning a pretend AI review.
 
-See [shared page entrances](docs/page-motion.md),
+See [website design system](docs/design-system.md),
+[shared page entrances](docs/page-motion.md),
 [website pages and SEO setup](docs/seo-pages.md),
 [local setup](docs/brio-development.md),
 [backend connection plan](docs/brio-backend.md), and

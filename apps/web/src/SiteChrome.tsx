@@ -70,22 +70,43 @@ export function Nav({ account, currentPath = '/' }: { account: () => void; curre
 export function Footer() {
   return (
     <footer className="site-footer page-width">
-      <Brand />
-      <span>Thoughtfully in development.</span>
-      <nav aria-label="Footer">
-        <a href="/how-it-works">How it works</a>
-        <a href="/why-brio">Why Brio</a>
-        <a href="/pricing">Plans</a>
-        <a href="/integrations">Integrations</a>
-        <a href="/guides">Guides</a>
-        <a href="/extension">Local extension</a>
-        <a href="/privacy">Privacy</a>
-        <a href="/terms">Terms</a>
-        <a href="https://github.com/MikeDiaz23/Prompt_Advisor" target="_blank" rel="noreferrer">
-          GitHub
-          <ArrowUpRight size={12} />
-        </a>
-      </nav>
+      <div className="footer-intro">
+        <Brand />
+        <p>
+          A little clarity.
+          <br />A lot more possibility.
+        </p>
+        <span className="footer-status">
+          <span className="status-dot" /> Thoughtfully in development.
+        </span>
+      </div>
+      <div className="footer-links">
+        <nav aria-label="Product">
+          <h2>Product</h2>
+          <a href="/how-it-works">How it works</a>
+          <a href="/why-brio">Why Brio</a>
+          <a href="/pricing">Plans</a>
+          <a href="/extension">Chrome extension</a>
+        </nav>
+        <nav aria-label="Resources">
+          <h2>Explore</h2>
+          <a href="/integrations">Integrations</a>
+          <a href="/guides">Prompt guides</a>
+          <a href="/workspace">Try the preview</a>
+        </nav>
+        <nav aria-label="Company">
+          <h2>A little context</h2>
+          <a href="/privacy">Privacy</a>
+          <a href="/terms">Terms</a>
+          <a href="https://github.com/MikeDiaz23/Prompt_Advisor" target="_blank" rel="noreferrer">
+            GitHub <ArrowUpRight size={14} />
+          </a>
+        </nav>
+      </div>
+      <div className="footer-bottom">
+        <span>Prompt Brio</span>
+        <span>For your next good idea.</span>
+      </div>
     </footer>
   );
 }

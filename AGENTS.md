@@ -27,3 +27,13 @@ content card; do not wait for the user to ask again.
 Use the shared `button-primary` class and Brio coral color tokens for primary
 actions across the site and extension. Preserve accessible foreground contrast,
 hover and focus treatment, and distinct disabled states.
+
+## Website visual direction
+
+Keep the site inviting and refined: warm ivory canvas, white product surfaces,
+coral actions, DM Sans for interface/body text, and Instrument Serif for the
+main editorial headings. Use `apps/web/src/site-theme.css` as the website theme.
+Keep product/card headings precise, avoid floating slogans and decorative
+clutter, and preserve the grouped footer and multipage hierarchy. Self-host
+fonts and retain their license notices. All visual changes must preserve the
+existing readability, enlarged-text reflow, keyboard access, and shared motion.

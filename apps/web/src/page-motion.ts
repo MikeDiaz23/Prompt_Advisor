@@ -171,6 +171,9 @@ export function installPageMotion(page: HTMLElement) {
   window.addEventListener('beforeprint', showAll);
   media.addEventListener('change', preference);
   hash();
+  if (document.activeElement instanceof HTMLElement && page.contains(document.activeElement)) {
+    focus({ target: document.activeElement } as unknown as FocusEvent);
+  }
   return () => {
     disposed = true;
     observer.disconnect();
@@ -194,10 +197,31 @@ export function usePageMotion() {
   useLayoutEffect(() => {
     const page = document.querySelector<HTMLElement>('[data-page-content]');
     if (!page) return;
-    try {
-      return installPageMotion(page);
-    } catch {
-      delete document.documentElement.dataset.motion;
-    }
+    let disposed = false;
+    let initialized = false;
+    let cleanup: (() => void) | undefined;
+    const initialize = () => {
+      if (disposed || initialized) return;
+      initialized = true;
+      clearTimeout(fallback);
+      try {
+        cleanup = installPageMotion(page);
+      } catch {
+        delete document.documentElement.dataset.motion;
+      }
+    };
+    // Start the entrance with the actual type metrics. A bounded wait preserves
+    // the readable fallback when fonts are unavailable or the network is slow.
+    const fallback = setTimeout(initialize, 900);
+    Promise.all([
+      document.fonts.load('400 16px "DM Sans Variable"'),
+      document.fonts.load('400 48px "Instrument Serif"'),
+      document.fonts.load('italic 400 48px "Instrument Serif"'),
+    ]).then(initialize, initialize);
+    return () => {
+      disposed = true;
+      clearTimeout(fallback);
+      cleanup?.();
+    };
   }, []);
 }

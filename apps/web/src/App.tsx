@@ -107,7 +107,7 @@ function Landing({ account }: { account: () => void }) {
         <section className="hero page-width">
           <div className="hero-copy">
             <div className="launch-label">
-              <span className="status-dot" />A NEW LITTLE COMPANION FOR BIG IDEAS
+              <span className="status-dot" />A THOUGHTFUL PROMPT COMPANION
               <span className="label-line" />
             </div>
             <h1>
@@ -116,13 +116,10 @@ function Landing({ account }: { account: () => void }) {
               Better asks.
               <br />
               <span className="hero-italic">A little brio.</span>
-              <Spark className="hero-spark" />
             </h1>
             <p className="hero-description">
-              You bring the thought. We help it land.
-              <br />
-              Clearer prompts for the AI tools you already love,
-              <br className="desktop-break" /> without losing what makes them <em>you.</em>
+              Turn a first thought into a clearer request. A thoughtful companion for the AI tools
+              you already use, with your voice at the center.
             </p>
             <div className="hero-actions">
               <a className="button button-primary button-large" href="/workspace">
@@ -140,32 +137,15 @@ function Landing({ account }: { account: () => void }) {
               <Check size={13} />
               <span>Explore the sample preview. No sign-up needed.</span>
             </div>
-            <div className="hand-note">
-              Less second-guessing.
-              <br />
-              More getting somewhere.
-              <svg viewBox="0 0 70 40" aria-hidden="true">
-                <path d="M2 5C45 0 63 10 57 33m-8-8 9 10 9-10" />
-              </svg>
-            </div>
           </div>
           <div className="hero-art">
-            <div className="art-dot-grid" />
-            <div className="orbit-word">a thought, well put.</div>
             <HeroDemo />
-            <div className="floating-note">
-              <span aria-hidden="true">✦</span> A sidekick, not a scriptwriter.
-            </div>
           </div>
         </section>
 
         <section className="platform-band">
           <div className="page-width platform-inner">
-            <span>
-              ONE LITTLE SPARK.
-              <br />
-              <strong>FOUR PLACES TO THINK.</strong>
-            </span>
+            <span>MADE FOR THE WAY YOU THINK</span>
             <a className="platform-name" href="/for/chatgpt">
               <span className="platform-mark">
                 <img

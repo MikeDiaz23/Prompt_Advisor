@@ -30,6 +30,8 @@ the animation hints so the page does not retain unnecessary compositing layers.
 ## Accessibility, content, and resilience
 
 The bootstrap in `apps/web/index.html` prevents a content flash before hydration.
+The controller also waits for the self-hosted typefaces, bounded to 900ms, so
+entrances start with stable text metrics.
 If application scripts fail or are slow, it releases the initial gate after
 1.8 seconds. If the page was already painted by that fallback, initialization
 leaves visible content alone rather than hiding it again.

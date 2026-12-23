@@ -10,20 +10,7 @@
         "height": 1100
       },
       "violations": [],
-      "incomplete": [
-        {
-          "id": "color-contrast",
-          "help": "Elements must meet minimum color contrast ratio thresholds",
-          "nodes": [
-            {
-              "target": [
-                ".floating-note > span[aria-hidden=\"true\"]"
-              ],
-              "failureSummary": "Fix any of the following:\n  Element content contains only non-text characters"
-            }
-          ]
-        }
-      ]
+      "incomplete": []
     },
     {
       "name": "Desktop /how-it-works",

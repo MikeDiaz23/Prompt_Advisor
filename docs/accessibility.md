@@ -51,11 +51,12 @@ preferences, account dialog, mobile homepage, mobile navigation, and mobile work
 Browser coverage includes 10 dedicated accessibility regressions and checks on
 the actual unpacked extension at 320px, before and after reviewing a sample.
 Existing tests also exercise reduced motion and pause/replay behavior.
-All 46 browser tests and 12 unit tests passed, along with type checking,
+All 70 browser tests and 12 unit tests passed, along with type checking,
 format checking, production builds, and whitespace validation.
 
-The scanner requests human review for a decorative non-text star on desktop.
-It is marked `aria-hidden`, conveys no information, and is not a control.
+After the visual-system refinement, all 24 scanned states report zero automatic
+violations and zero incomplete checks. The decorative floating star and
+background overlays that previously required manual contrast review were removed.
 
 Updated desktop, mobile, workspace, extension screenshots and the hero recording
 are in `artifacts/`.

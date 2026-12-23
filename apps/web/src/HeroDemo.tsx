@@ -207,7 +207,11 @@ export function HeroDemo() {
         message. With reduced motion, click Review and Use to step through.
       </p>
       <div className="preview-titlebar">
-        <span>Brio in action</span>{' '}
+        <div className="preview-identity">
+          <Spark />
+          <span>Brio in action</span>
+          <span className="preview-session">Prompt workspace</span>
+        </div>
         <div className="demo-controls">
           <span className="sr-only">
             {reducedMotion ? 'Click through at your pace' : 'Animated example · no AI call'}

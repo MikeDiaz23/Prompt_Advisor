@@ -16,6 +16,14 @@ html[data-motion='ready'] [data-reveal='entering'] {
   transition-delay: var(--reveal-delay, 0ms);
   will-change: opacity, translate;
 }
+html[data-motion] [data-reveal='settled'] {
+  opacity: 1;
+  translate: none;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+  will-change: auto;
+}
 html[data-motion] [data-reveal]:focus-within {
   opacity: 1 !important;
   translate: none !important;

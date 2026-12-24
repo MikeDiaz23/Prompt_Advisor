@@ -66,6 +66,12 @@ examples, refine tablet grids and footer groups, and preserve every existing
 section. Run responsive geometry tests, the expanded layout audit, and visual
 captures when changing shared layouts.
 
+On phones, prioritize the product in the first viewport: use the balanced
+two-line hero, compact copy, and one row of actions. Verify short screens too;
+the Brio in action title and at least the first draft line must be visible
+without scrolling at ordinary text size, with and without motion. Preserve
+natural reflow for enlarged text rather than clipping content to force a fit.
+
 ## Illustrated banners
 
 Preserve existing homepage sections when refining their illustration or interaction;

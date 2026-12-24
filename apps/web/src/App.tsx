@@ -115,29 +115,30 @@ function Landing({ account }: { account: () => void }) {
               <span className="label-line" />
             </div>
             <h1>
-              Good ideas.
-              <br />
-              Better asks.
+              <span className="hero-opening">
+                Good ideas. <br className="hero-first-break" />
+                Better asks.
+              </span>
               <br />
               <span className="hero-italic">A little brio.</span>
             </h1>
             <p className="hero-description">
-              Turn a first thought into a clearer request. Useful context can mean fewer retries,
-              less wasted output, and a better use of your AI budget.
+              A clearer prompt can mean fewer retries, less wasted output, and a better use of your
+              AI budget.
             </p>
             <div className="hero-actions">
               <a className="button button-primary button-large" href="/workspace">
-                Try a little brio
+                Try Brio
                 <ArrowRight size={18} />
               </a>
               <a className="hero-secondary" href="/how-it-works">
-                See how it works
+                How it works
                 <ArrowRight size={18} aria-hidden="true" />
               </a>
             </div>
             <div className="hero-fine">
               <Check size={13} />
-              <span>Explore the sample preview. No sign-up needed.</span>
+              <span>Free sample preview. No sign-up.</span>
             </div>
           </div>
           <div className="hero-art">

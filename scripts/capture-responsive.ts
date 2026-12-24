@@ -10,6 +10,17 @@ try {
     await page.evaluate(() => document.fonts.ready);
     await page.screenshot({ path: `artifacts/responsive/home-${width}.png`, fullPage: true });
   }
+  for (const [width, height] of [
+    [320, 568],
+    [390, 844],
+    [475, 680],
+    [600, 680],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('http://127.0.0.1:5173/');
+    await page.evaluate(() => document.fonts.ready);
+    await page.screenshot({ path: `artifacts/responsive/first-screen-${width}x${height}.png` });
+  }
   for (const [route, name, width] of [
     ['/how-it-works', 'walkthrough', 768],
     ['/pricing', 'pricing', 768],

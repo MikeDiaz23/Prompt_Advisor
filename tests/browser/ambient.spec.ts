@@ -67,7 +67,7 @@ test('touch keeps the tones static and the overlay never blocks the CTA', async 
     const wash = page.locator('.ambient-wash');
     await expect(wash).toHaveAttribute('data-mode', 'static');
     await expect(wash).toHaveCSS('pointer-events', 'none');
-    await page.getByRole('link', { name: 'Try a little brio', exact: true }).tap();
+    await page.getByRole('link', { name: 'Try Brio', exact: true }).tap();
     await expect(page).toHaveURL(/\/workspace$/);
   } finally {
     await context.close();

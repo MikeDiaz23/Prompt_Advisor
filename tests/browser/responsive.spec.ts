@@ -3,6 +3,42 @@ import AxeBuilder from '@axe-core/playwright';
 
 test.use({ reducedMotion: 'reduce' });
 
+for (const motion of ['reduce', 'no-preference'] as const) {
+  test(`phone first view balances the headline and shows the product draft (${motion})`, async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: motion });
+    for (const [width, height] of [
+      [320, 568],
+      [360, 640],
+      [390, 664],
+      [390, 844],
+      [475, 680],
+      [600, 680],
+      [699, 600],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await page.goto('/');
+      await page.evaluate(() => document.fonts.ready);
+      await expect(page.locator('.hero-art')).toHaveCSS('opacity', '1');
+      const opening = (await page.locator('.hero-opening').boundingBox())!;
+      const accent = (await page.locator('.hero-italic').boundingBox())!;
+      expect(Math.abs(opening.x + opening.width / 2 - width / 2)).toBeLessThan(2);
+      expect(Math.abs(accent.x + accent.width / 2 - width / 2)).toBeLessThan(2);
+      const firstDraftLineBottom = await page
+        .locator('.demo-draft > p')
+        .evaluate(
+          (p) => p.getBoundingClientRect().top + parseFloat(getComputedStyle(p).lineHeight),
+        );
+      expect(firstDraftLineBottom, `${width}×${height}: product draft above the fold`).toBeLessThan(
+        height - 8,
+      );
+      await expect(page.getByRole('link', { name: 'Try Brio', exact: true })).toBeInViewport();
+      expect(await page.evaluate(() => scrollY)).toBe(0);
+    }
+  });
+}
+
 test('header stays on one row through intermediate widths and enlarged text', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => document.fonts.ready);

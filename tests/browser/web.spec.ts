@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 test('landing page routes to a working sample review', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Good ideas.');
-  await page.getByRole('link', { name: 'Try a little brio' }).click();
+  await page.getByRole('link', { name: 'Try Brio' }).click();
   await page.getByRole('button', { name: 'Give it a little brio' }).click();
   await expect(page.getByRole('region', { name: 'Review result' })).toContainText('Prompt review');
   await expect(page.locator('.revised-prompt')).toContainText('Do not invent features');

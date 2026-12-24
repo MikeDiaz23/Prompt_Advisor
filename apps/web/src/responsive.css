@@ -392,23 +392,51 @@
   }
 }
 @media (max-width: 699px) {
+  .hero {
+    padding-block: 1.5rem 2.5rem;
+    gap: 1.5rem;
+  }
   .hero-copy {
     display: block;
+    text-align: center;
+  }
+  .launch-label {
+    justify-content: center;
+    margin-bottom: 1rem;
   }
   .hero h1 {
-    font-size: clamp(2.9rem, 12vw, 4.5rem);
-    margin-bottom: 1.5rem;
+    font-size: clamp(1.75rem, 8.4vw, 3.5rem);
+    line-height: 1.12;
+    margin-bottom: 1rem;
+    word-spacing: 0.025em;
+  }
+  .hero-first-break {
+    display: none;
+  }
+  .hero-italic {
+    font-size: 1.2em;
   }
   .hero-description {
-    max-width: 38rem;
-    margin-bottom: 1.5rem;
+    max-width: 40ch;
+    margin: 0 auto 1rem;
+    line-height: 1.6;
   }
   .hero-actions {
-    gap: 0.75rem 1.25rem;
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem 1rem;
     align-items: center;
   }
+  .hero-actions .button {
+    padding: 0.75rem 1rem;
+  }
+  .hero-actions .hero-secondary {
+    gap: 0.5rem;
+  }
   .hero-fine {
-    margin-top: 1rem;
+    justify-content: center;
+    margin-top: 0.75rem;
+    text-align: left;
   }
   .editorial-grid,
   .guide-grid,
@@ -461,13 +489,8 @@
   }
 }
 @media (max-width: 480px) {
-  .hero-actions {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.5rem;
-  }
   .hero-actions > a {
-    width: 100%;
+    width: auto;
     justify-content: center;
   }
   .footer-links {
@@ -494,6 +517,27 @@
   .editorial-next > .button {
     flex-basis: 100%;
     width: 100%;
+  }
+}
+/* Short phone windows still show the product, without clipping or hiding copy. */
+@media (max-width: 699px) and (max-height: 740px) {
+  .hero {
+    padding-top: 1rem;
+    gap: 1rem;
+  }
+  .launch-label {
+    margin-bottom: 0.5rem;
+  }
+  .hero h1 {
+    font-size: clamp(1.75rem, 8.4vw, 2.75rem);
+    margin-bottom: 0.75rem;
+  }
+  .hero-description {
+    margin-bottom: 0.75rem;
+  }
+  .hero-fine {
+    margin-top: 0.5rem;
+    line-height: 1.4;
   }
 }
 @media (max-width: 359px) {

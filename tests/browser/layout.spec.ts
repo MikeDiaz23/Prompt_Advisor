@@ -64,6 +64,7 @@ test('saved counts, long prompts, preferences, and dialogs fit small screens', a
   await page.getByRole('tab', { name: 'Preferences' }).click();
   expect(await page.evaluate(findLayoutIssues)).toEqual([]);
   await page.goto('/');
+  await page.getByRole('button', { name: 'Toggle navigation' }).click();
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
   expect(await page.evaluate(findLayoutIssues)).toEqual([]);
 });

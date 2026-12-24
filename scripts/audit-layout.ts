@@ -7,7 +7,7 @@ const page = await browser.newPage({ reducedMotion: 'reduce' });
 const checks: unknown[] = [];
 let failures = 0;
 try {
-  for (const width of [320, 390, 768, 1024, 1440]) {
+  for (const width of [320, 360, 390, 480, 620, 700, 768, 900, 960, 1024, 1120, 1280, 1440]) {
     await page.setViewportSize({ width, height: 1000 });
     for (const route of [...publicRoutes, '/workspace']) {
       await page.goto('http://127.0.0.1:5173' + route);

@@ -27,6 +27,7 @@
     "preview:motion": "node --import tsx scripts/capture-motion.ts",
     "audit:layout": "node --import tsx scripts/audit-layout.ts",
     "preview:companion": "node --import tsx scripts/capture-companion.ts",
+    "preview:responsive": "node --import tsx scripts/capture-responsive.ts",
     "preview:ambient": "node --import tsx scripts/capture-ambient.ts"
   },
   "dependencies": {

@@ -41,6 +41,14 @@ export function Nav({ account, currentPath = '/' }: { account: () => void; curre
               {label}
             </a>
           ))}
+          <div className="nav-menu-actions">
+            <button className="button button-outline" onClick={account}>
+              Sign in
+            </button>
+            <a className="button button-primary" href="/workspace">
+              Find your brio <ArrowRight size={14} />
+            </a>
+          </div>
         </nav>
         <div className="nav-actions">
           <button className="text-button sign-in" onClick={account}>

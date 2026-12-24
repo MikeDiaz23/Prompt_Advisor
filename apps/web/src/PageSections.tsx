@@ -139,7 +139,9 @@ export function PlansSection({ account }: { account: () => void }) {
       </div>
       <div className="plan-grid">
         <article className="plan-card">
-          <span className="eyebrow">The first spark</span>
+          <div className="plan-label">
+            <span className="eyebrow">The first spark</span>
+          </div>
           <h3>Take a look around.</h3>
           <p className="plan-price">
             Free <span>sample preview</span>
@@ -163,8 +165,10 @@ export function PlansSection({ account }: { account: () => void }) {
           </a>
         </article>
         <article className="plan-card plan-plus">
-          <div className="plan-badge">On the drawing board</div>
-          <span className="eyebrow">A little extra brio</span>
+          <div className="plan-label">
+            <span className="eyebrow">A little extra brio</span>
+            <span className="plan-badge">On the drawing board</span>
+          </div>
           <h3>Your everyday sidekick.</h3>
           <p className="plan-price">
             Plus <span>pricing to be announced</span>

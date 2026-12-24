@@ -53,6 +53,19 @@ individual containers as well as whole-page scroll width with `audit:layout`
 and the layout browser tests. Do not conceal meaningful text with clipping or
 reduce text sizes to make an overflow report pass.
 
+## Responsive composition
+
+Website layout refinements belong in `apps/web/src/responsive.css`, loaded after
+the website theme and shared product styles. Review actual page composition at
+phone, tablet, intermediate desktop widths, and either side of changed breakpoints.
+Overflow checks alone do not verify spacing, hierarchy, or sensible stacking.
+Keep the header on one row before switching to its compact menu; retain sign-in
+and preview actions inside that menu on phones. Preserve text enlargement using
+container queries and flexible content widths. Keep the demo frame stable across
+examples, refine tablet grids and footer groups, and preserve every existing
+section. Run responsive geometry tests, the expanded layout audit, and visual
+captures when changing shared layouts.
+
 ## Illustrated banners
 
 Preserve existing homepage sections when refining their illustration or interaction;
